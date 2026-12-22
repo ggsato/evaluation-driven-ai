@@ -1,0 +1,15 @@
+{
+  "experiment": "009",
+  "files": [
+    {
+      "path": "experiment009_20261222_181751_583912.json",
+      "bytes": 38673,
+      "sha256": "e07c39a051ad01c35d6d3d352447addd3d97c6f18d579c62f7bc0a203c6c5cf6"
+    },
+    {
+      "path": "experiment009_20261222_181950_994315.json",
+      "bytes": 63521,
+      "sha256": "3888cabd7ca606e6b7da18b01e4aa0f00dac8b100ffbf66e683fad17fa504ffc"
+    }
+  ]
+}

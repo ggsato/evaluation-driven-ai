@@ -34,6 +34,14 @@ python studies/001-bicycle-rental/experiments/evaluate.py demo
 
 [実行方法・自分で仮説を評価する方法・実行結果の読み方 →](studies/001-bicycle-rental/README.md#quick-start)
 
+追加観測で未知をどれだけ減らせるかを比較する実験009も実行できます。
+
+```bash
+python studies/001-bicycle-rental/experiments/experiment009.py
+```
+
+[人工市場・評価条件・生成AIとの比較方法](studies/001-bicycle-rental/experiments/009_plan.md)
+
 ## Planned capability — 将来実現したいこと
 
 異なる研究対象やデータを用いながら、同じ評価の仕組みで仮説と問題解決方法を比較できるようにすることを目指します。人工環境では真値を使った検証、現実の公開データでは独立した証拠や追加観測による検証を行います。

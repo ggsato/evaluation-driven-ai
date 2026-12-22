@@ -1,3 +1,10 @@
 # Preserve the exact bytes of the historical executed scripts and raw JSON records.
 studies/001-bicycle-rental/experiments/experiment00[5-8].py -text whitespace=cr-at-eol
 studies/001-bicycle-rental/results/prior/**/*.json -text whitespace=cr-at-eol
+# Preserve M1 executed code and raw JSON bytes (Windows CRLF included).
+studies/001-bicycle-rental/experiments/experiment009.py -text whitespace=cr-at-eol
+studies/001-bicycle-rental/experiments/experiment010.py -text whitespace=cr-at-eol
+studies/001-bicycle-rental/results/009/**/*.json -text whitespace=cr-at-eol
+studies/001-bicycle-rental/results/010/**/*.json -text whitespace=cr-at-eol
+studies/001-bicycle-rental/experiments/experiment011.py -text whitespace=cr-at-eol
+studies/001-bicycle-rental/results/011/**/*.json -text whitespace=cr-at-eol
