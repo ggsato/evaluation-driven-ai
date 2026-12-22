@@ -10,6 +10,19 @@
 
 何が分かり、何が分からないのか、どんな調査や対応が役立つのかを、実験結果とともに説明する報告書を作ります。
 
+## 実行方法
+
+Python 3.10以上。次の操作はモデルや外部ライブラリを必要としない。リポジトリのルートから実行する。
+
+```bash
+python studies/001-bicycle-rental/experiments/evaluate.py demo
+python studies/001-bicycle-rental/experiments/evaluate.py replay
+```
+
+同じ観測と整合する複数の需要仮説を評価できる。保存済みAI出力の再評価では、当時の結果と一致するかも確認できる。
+
+[AIを使った実験・実行手順](experiments/README.md)
+
 ## 研究対象
 
 自転車がたくさん並んでいるのに、誰も乗っていないように見えることがあります。利用したい人がいないのか、必要な場所・時間に自転車がないのか、そもそも観測では分からないのか。
@@ -30,6 +43,8 @@
 
 Experiment 008では厳密評価で改善が見られたが、数値型を補正した事後診断では改善前も満点だった。仮説生成能力自体の改善や事業上の有用性は未確認である。
 
+- [M0の研究報告](reports/M0_findings.md)
+- [保存済み結果](results/README.md)
 - [研究計画](research_plan.md)
 - [研究記録](research_log.md)
 - [概念アーキテクチャ](architecture.md)

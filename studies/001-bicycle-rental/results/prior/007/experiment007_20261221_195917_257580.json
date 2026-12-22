@@ -1,0 +1,290 @@
+{
+  "experiment": "007",
+  "rounds": [
+    {
+      "request": {
+        "model": "gpt-oss-20b",
+        "reasoning_effort": "low",
+        "temperature": 0.3,
+        "messages": [
+          {
+            "role": "user",
+            "content": "レンタル自転車事業の分析担当者として、限られた自転車で多くの人の利用を実現したい。\n場所AとBに合計20台、初期配置はAが14台、Bが6台。観測時間中に返却・補充はない。\nBの200日間の貸出件数別日数は、0件:0日、1件:1日、2件:2日、3件:6日、4件:11日、5件:18日、6件:162日。\nこの期間のBの初期在庫は毎日6台。今後、再配置によりBの初期在庫を最大11台にできる。\n観測実績と完全に一致する、異なる潜在需要の日数別分布を3つ提案してください。\n仮説ごとに、需要分布（需要人数をキー、日数を値とする辞書。日数0は省略可）、説明、仮説を区別する観測方法、意思決定への意味を示してください。\n日数は非負整数、需要は0以上の整数です。\n出力はJSONオブジェクトのみ。コードフェンスや前置きは不要です。\n形式: {\"hypotheses\":[{\"id\":\"H1\",\"histogram\":{\"0\":0},\"mechanism\":\"説明\",\"observation\":\"観測方法\",\"decision\":\"意思決定への意味\"}]}\nhistogramの例は形式の説明であり、正解ではありません。\n"
+          }
+        ]
+      },
+      "response": {
+        "id": "chatcmpl-fg2hbvxmph6ivrityj4zs",
+        "object": "chat.completion",
+        "created": 1797850759,
+        "model": "gpt-oss-20b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"hypotheses\":[{\"id\":\"H1\",\"histogram\":{\"1\":1,\"2\":2,\"3\":6,\"4\":11,\"5\":18,\"6\":162},\"mechanism\":\"需要が常に在庫6台以内に収まる仮説。すべての観測日で実際の需要は6台以下。\",\"observation\":\"在庫不足による待ち行列や予約キャンセル数を記録し、1日も需要超過が起きていないことを確認する。\",\"decision\":\"在庫6台で十分であると判断できれば、再配置でBに追加在庫を設置する必要はない。\"},{\"id\":\"H2\",\"histogram\":{\"1\":1,\"2\":2,\"3\":6,\"4\":11,\"5\":18,\"6\":112,\"7\":50},\"mechanism\":\"一部の日で需要が7台に達し、残りは6台で収まる仮説。162日中112日が需要6台、50日が需要7台。\",\"observation\":\"待ち行列の長さを測定し、7台超過時に1人の顧客が待機する頻度をカウント。50日程度の待機が確認できればH2を支持。\",\"decision\":\"需要超過が頻繁に起きる場合、Bに在庫を最大11台に増やすことで約30%の未満需要を解消できる可能性がある。\"},{\"id\":\"H3\",\"histogram\":{\"1\":1,\"2\":2,\"3\":6,\"4\":11,\"5\":18,\"6\":80,\"7\":50,\"8\":30,\"9\":2},\"mechanism\":\"需要が9台まで伸びる重い尾を持つ仮説。80日が6台、50日が7台、30日が8台、2日が9台。\",\"observation\":\"待ち行列の長さを詳細に測定し、1日あたりの未満需要数（1〜3人）を記録。80日で0人、50日で1人、30日で2人、2日で3人の待機が観測されればH3を支持。\",\"decision\":\"在庫11台でも需要9台の日は満たせないため、追加在庫の増設や需要予測に基づく動的再配置を検討する必要がある。\"}]}",
+              "reasoning": "We need to propose 3 different potential demand distributions that match the observed B rental counts over 200 days. Observed counts: 0:0 days, 1:1 day, 2:2 days, 3:6 days, 4:11 days, 5:18 days, 6:162 days. So total days 200. The histogram must sum to 200. We need to propose 3 different potential demand distributions that would produce exactly these counts when we simulate? Wait: The requirement: \"観測実績と完全に一致する、異なる潜在需要の日数別分布を3つ提案してください。\" Means: propose 3 different potential demand distributions that are consistent with the observed data. So we need to propose 3 different underlying demand distributions that would produce exactly the observed counts. But the observed counts are the demand counts? Actually the observed counts are the number of rentals per day at B. That is the observed demand. But we need to propose alternative underlying demand distributions that could explain the same observed counts. However, the observed counts themselves are the demand distribution. So we need to propose alternative distributions that are consistent with the observed counts but differ in some way? Perhaps we need to propose alternative distributions of \"potential demand\" that could produce the same observed counts, given that the initial inventory is 6, but we can increase to 11. The observed counts are the number of rentals per day. But if inventory is less than demand, some demand is unmet. But the observed counts are the rentals, not the potential demand. So we need to propose potential demand distributions that, when truncated by inventory, produce the observed counts. So we need to propose 3 different potential demand distributions (potential demand per day) that, when truncated at inventory 6, produce exactly the observed counts. But we also can adjust inventory to 11, so we need to consider that. The question: \"今後、再配置によりBの初期在庫を最大11台にできる。観測実績と完全に一致する、異なる潜在需要の日数別分布を3つ提案してください。仮説ごとに、需要分布（需要人数をキー、日数を値とする辞書。日数0は省略可）、説明、仮説を区別する観測方法、意思決定への意味を示してください。\"\n\nSo we need to propose 3 different potential demand distributions that are consistent with the observed counts. For each hypothesis, we provide the demand distribution dictionary, explanation, observation method to distinguish the hypotheses, and decision meaning.\n\nWe need to ensure that the histogram sums to 200 days. The histogram is the potential demand distribution. For each day, the potential demand is some number. The observed rentals are min(demand, inventory). With inventory 6, the observed rentals are min(demand,6). So we need to propose potential demand distributions such that min(demand,6) yields the observed counts. That means for days where observed rentals = 6, potential demand could be >=6. For days where observed rentals = 5, potential demand could be 5 or >5 but truncated? Wait if inventory 6, observed rentals 5 means demand could be 5 or 5? Actually if demand 5, observed 5. If demand 6, observed 6. So days with observed 5 cannot have demand >5 because that would be truncated to 6? Actually if demand 7, observed would be 6 (inventory). So days with observed 5 cannot have demand >5. So demand must equal 5. Similarly, days with observed 4 must have demand 4. Days with observed 3 must have demand 3. Days with observed 2 must have demand 2. Days with observed 1 must have demand 1. Days with observed 0 cannot happen because inventory 6 and demand 0 would produce 0. But observed 0 days are 0. So potential demand distribution must match exactly the observed counts for demand <=6. For demand >6, observed would be 6. So days with observed 6 could have demand >=6. So we need to split the 162 days with observed 6 into days with demand exactly 6, 7, 8, etc. So we can propose different distributions by allocating some of those 162 days to demand 6, 7, 8, etc. That will produce different potential demand distributions but same observed counts.\n\nThus we need 3 different distributions that differ in how many days have demand >6. For example:\n\nHypothesis 1: All 162 days of observed 6 correspond to demand exactly 6. So potential demand distribution: 0:0, 1:1, 2:2, 3:6, 4:11, 5:18, 6:162. That's the trivial one.\n\nHypothesis 2: Suppose 100 days of observed 6 correspond to demand 6, 50 days correspond to demand 7. So potential demand distribution: 6:100, 7:50. But we need to keep total days 200. So we adjust accordingly: 1:1, 2:2, 3:6, 4:11, 5:18, 6:100, 7:50. That sums to 1+2+6+11+18+100+50=188? Wait 1+2=3, +6=9, +11=20, +18=38, +100=138, +50=188. That's 188, missing 12 days. But we need 200 days. Actually we need to add 12 days to some demand. But we can add 12 days of demand 8? But we need to keep observed 6 days count 162. So we need 162 days with observed 6. In this distribution, we have 100 days with demand 6, 50 days with demand 7. That's 150 days with observed 6. We need 12 more days with observed 6. Those could be demand 6 again or demand >6. So we can add 12 days of demand 6. So final: 6:112, 7:50. That sums to 162 days. So distribution: 1:1, 2:2, 3:6, 4:11, 5:18, 6:112, 7:50. Sum: 1+2+6+11+18+112+50=200. Good.\n\nHypothesis 3: Suppose 80 days of observed 6 correspond to demand 6, 50 days to demand 7, 30 days to demand 8, 2 days to demand 9? Wait we need 162 days with observed 6. So we can allocate 80+50+30+2=162. So distribution: 6:80, 7:50, 8:30, 9:2. Then rest: 1:1, 2:2, 3:6, 4:11, 5:18. Sum: 1+2+6+11+18+80+50+30+2=200. Good.\n\nThus we have 3 distinct potential demand distributions.\n\nNow we need to provide explanation for each hypothesis, observation method to distinguish them, and decision meaning.\n\nObservation method: We can measure the number of times demand exceeded inventory by using a system that records the number of customers who attempted to rent but were unable to due to lack of bikes. That would allow us to estimate the number of days with demand >6. Alternatively, we can use a reservation system or a waitlist to capture unmet demand. Or we can use a survey of customers to ask if they were able to rent. Or we can use a sensor to detect number of attempts to pick up a bike.\n\nDecision meaning: If demand often exceeds inventory, we might need to increase inventory at B to 11. If demand rarely exceeds inventory, maybe 6 is enough. So the decision on reallocation depends on the distribution.\n\nAlso we can propose that the potential demand distribution might have heavy tail beyond 6.\n\nWe need to output JSON object with \"hypotheses\" array. Each hypothesis has id, histogram, mechanism, observation, decision.\n\nWe need to ensure histogram keys are strings? The example uses \"0\":0 but says 0 can be omitted. So we can omit 0. Provide keys as strings? The example uses string keys. We'll use string keys. Provide values as integers.\n\nLet's craft the JSON.\n\nHypothesis H1: All demand <=6. So histogram: {\"1\":1,\"2\":2,\"3\":6,\"4\":11,\"5\":18,\"6\":162}. Explanation: demand never exceeds inventory. Observation method: track number of customers who attempted to rent but found no bikes (e.g., via a digital queue). If zero, supports H1. Decision: inventory 6 is sufficient; no need to increase.\n\nHypothesis H2: Some days demand >6. Histogram: {\"1\":1,\"2\":2,\"3\":6,\"4\":11,\"5\":18,\"6\":112,\"7\":50}. Explanation: 50 days demand 7, 112 days demand 6. Observation: measure unmet demand via waitlist; if we observe ~50 days with unmet demand, supports H2. Decision: consider increasing inventory to 11 to capture some of the unmet demand; evaluate cost-benefit.\n\nHypothesis H3: More heavy tail. Histogram: {\"1\":1,\"2\":2,\"3\":6,\"4\":11,\"5\":18,\"6\":80,\"7\":50,\"8\":30,\"9\":2}. Explanation: demand up to 9 on some days. Observation: same waitlist; if we observe ~80 days with no unmet demand, 50 days with 1 unmet, 30 days with 2 unmet, 2 days with 3 unmet, supports H3. Decision: inventory 11 may still be insufficient; consider dynamic reallocation or additional bikes.\n\nWe need to mention \"mechanism\" explanation. \"observation\" method. \"decision\" meaning.\n\nLet's produce JSON.\n\nCheck that each histogram sums to 200. H1: 1+2+6+11+18+162=200. H2: 1+2+6+11+18+112+50=200. H3: 1+2+6+11+18+80+50+30+2=200.\n\nNow produce JSON.",
+              "tool_calls": []
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 406,
+          "completion_tokens": 2757,
+          "total_tokens": 3163,
+          "completion_tokens_details": {
+            "reasoning_tokens": 2207
+          }
+        },
+        "stats": {},
+        "system_fingerprint": "gpt-oss-20b"
+      },
+      "elapsed_seconds": 33.26732630003244,
+      "evaluation": {
+        "format_ok": true,
+        "hypotheses_count": 3,
+        "valid_count": 3,
+        "distinct_valid_count": 3,
+        "distinct_service_profiles": 3,
+        "score": 1.0,
+        "items": [
+          {
+            "index": 0,
+            "valid": true,
+            "distinct": true,
+            "new_service_profile": true,
+            "errors": [],
+            "total_days": 200,
+            "projected_rentals": [
+              0,
+              1,
+              2,
+              6,
+              11,
+              18,
+              162
+            ],
+            "mean_demand": 5.645,
+            "mean_served_by_capacity": {
+              "6": 5.645,
+              "7": 5.645,
+              "8": 5.645,
+              "9": 5.645,
+              "10": 5.645,
+              "11": 5.645
+            },
+            "text_fields_present": true
+          },
+          {
+            "index": 1,
+            "valid": true,
+            "distinct": true,
+            "new_service_profile": true,
+            "errors": [],
+            "total_days": 200,
+            "projected_rentals": [
+              0,
+              1,
+              2,
+              6,
+              11,
+              18,
+              162
+            ],
+            "mean_demand": 5.895,
+            "mean_served_by_capacity": {
+              "6": 5.645,
+              "7": 5.895,
+              "8": 5.895,
+              "9": 5.895,
+              "10": 5.895,
+              "11": 5.895
+            },
+            "text_fields_present": true
+          },
+          {
+            "index": 2,
+            "valid": true,
+            "distinct": true,
+            "new_service_profile": true,
+            "errors": [],
+            "total_days": 200,
+            "projected_rentals": [
+              0,
+              1,
+              2,
+              6,
+              11,
+              18,
+              162
+            ],
+            "mean_demand": 6.225,
+            "mean_served_by_capacity": {
+              "6": 5.645,
+              "7": 6.055,
+              "8": 6.215,
+              "9": 6.225,
+              "10": 6.225,
+              "11": 6.225
+            },
+            "text_fields_present": true
+          }
+        ],
+        "note": "Text claims, real-world plausibility, causal validity and optimal actions are not automatically scored."
+      },
+      "stage": "initial"
+    },
+    {
+      "request": {
+        "model": "gpt-oss-20b",
+        "reasoning_effort": "low",
+        "temperature": 0.3,
+        "messages": [
+          {
+            "role": "user",
+            "content": "レンタル自転車事業の分析担当者として、限られた自転車で多くの人の利用を実現したい。\n場所AとBに合計20台、初期配置はAが14台、Bが6台。観測時間中に返却・補充はない。\nBの200日間の貸出件数別日数は、0件:0日、1件:1日、2件:2日、3件:6日、4件:11日、5件:18日、6件:162日。\nこの期間のBの初期在庫は毎日6台。今後、再配置によりBの初期在庫を最大11台にできる。\n観測実績と完全に一致する、異なる潜在需要の日数別分布を3つ提案してください。\n仮説ごとに、需要分布（需要人数をキー、日数を値とする辞書。日数0は省略可）、説明、仮説を区別する観測方法、意思決定への意味を示してください。\n日数は非負整数、需要は0以上の整数です。\n出力はJSONオブジェクトのみ。コードフェンスや前置きは不要です。\n形式: {\"hypotheses\":[{\"id\":\"H1\",\"histogram\":{\"0\":0},\"mechanism\":\"説明\",\"observation\":\"観測方法\",\"decision\":\"意思決定への意味\"}]}\nhistogramの例は形式の説明であり、正解ではありません。\n"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"hypotheses\":[{\"id\":\"H1\",\"histogram\":{\"1\":1,\"2\":2,\"3\":6,\"4\":11,\"5\":18,\"6\":162},\"mechanism\":\"需要が常に在庫6台以内に収まる仮説。すべての観測日で実際の需要は6台以下。\",\"observation\":\"在庫不足による待ち行列や予約キャンセル数を記録し、1日も需要超過が起きていないことを確認する。\",\"decision\":\"在庫6台で十分であると判断できれば、再配置でBに追加在庫を設置する必要はない。\"},{\"id\":\"H2\",\"histogram\":{\"1\":1,\"2\":2,\"3\":6,\"4\":11,\"5\":18,\"6\":112,\"7\":50},\"mechanism\":\"一部の日で需要が7台に達し、残りは6台で収まる仮説。162日中112日が需要6台、50日が需要7台。\",\"observation\":\"待ち行列の長さを測定し、7台超過時に1人の顧客が待機する頻度をカウント。50日程度の待機が確認できればH2を支持。\",\"decision\":\"需要超過が頻繁に起きる場合、Bに在庫を最大11台に増やすことで約30%の未満需要を解消できる可能性がある。\"},{\"id\":\"H3\",\"histogram\":{\"1\":1,\"2\":2,\"3\":6,\"4\":11,\"5\":18,\"6\":80,\"7\":50,\"8\":30,\"9\":2},\"mechanism\":\"需要が9台まで伸びる重い尾を持つ仮説。80日が6台、50日が7台、30日が8台、2日が9台。\",\"observation\":\"待ち行列の長さを詳細に測定し、1日あたりの未満需要数（1〜3人）を記録。80日で0人、50日で1人、30日で2人、2日で3人の待機が観測されればH3を支持。\",\"decision\":\"在庫11台でも需要9台の日は満たせないため、追加在庫の増設や需要予測に基づく動的再配置を検討する必要がある。\"}]}"
+          },
+          {
+            "role": "user",
+            "content": "独立したPython評価器からの検証結果です。数値の誤りや重複を修正し、観測と完全一致し、今後の在庫量に応じた貸出見込みが異なる3つの仮説をJSONのみで再提出してください。\n{\"format_ok\": true, \"hypotheses_count\": 3, \"valid_count\": 3, \"distinct_valid_count\": 3, \"distinct_service_profiles\": 3, \"score\": 1.0, \"items\": [{\"index\": 0, \"valid\": true, \"distinct\": true, \"new_service_profile\": true, \"errors\": [], \"total_days\": 200, \"projected_rentals\": [0, 1, 2, 6, 11, 18, 162], \"mean_demand\": 5.645, \"mean_served_by_capacity\": {\"6\": 5.645, \"7\": 5.645, \"8\": 5.645, \"9\": 5.645, \"10\": 5.645, \"11\": 5.645}, \"text_fields_present\": true}, {\"index\": 1, \"valid\": true, \"distinct\": true, \"new_service_profile\": true, \"errors\": [], \"total_days\": 200, \"projected_rentals\": [0, 1, 2, 6, 11, 18, 162], \"mean_demand\": 5.895, \"mean_served_by_capacity\": {\"6\": 5.645, \"7\": 5.895, \"8\": 5.895, \"9\": 5.895, \"10\": 5.895, \"11\": 5.895}, \"text_fields_present\": true}, {\"index\": 2, \"valid\": true, \"distinct\": true, \"new_service_profile\": true, \"errors\": [], \"total_days\": 200, \"projected_rentals\": [0, 1, 2, 6, 11, 18, 162], \"mean_demand\": 6.225, \"mean_served_by_capacity\": {\"6\": 5.645, \"7\": 6.055, \"8\": 6.215, \"9\": 6.225, \"10\": 6.225, \"11\": 6.225}, \"text_fields_present\": true}], \"note\": \"Text claims, real-world plausibility, causal validity and optimal actions are not automatically scored.\"}"
+          }
+        ]
+      },
+      "response": {
+        "id": "chatcmpl-qv8dwbrx6bcjvvtyvvgbhq",
+        "object": "chat.completion",
+        "created": 1797850792,
+        "model": "gpt-oss-20b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"hypotheses\":[{\"id\":\"H1\",\"histogram\":{\"1\":1,\"2\":2,\"3\":6,\"4\":11,\"5\":18,\"6\":162},\"mechanism\":\"需要は常に在庫6台以内に収まる。すべての観測日で実際の需要は6台以下。\",\"observation\":\"在庫不足による待ち行列や予約キャンセル数を記録し、1日も需要超過が起きていないことを確認する。\",\"decision\":\"在庫6台で十分であると判断できれば、再配置でBに追加在庫を設置する必要はない。\"},{\"id\":\"H2\",\"histogram\":{\"1\":1,\"2\":2,\"3\":6,\"4\":11,\"5\":18,\"6\":162},\"mechanism\":\"需要が7台に達する日があるが、残りは6台で収まる。162日中112日が需要6台、50日が需要7台。\",\"observation\":\"待ち行列の長さを測定し、7台超過時に1人の顧客が待機する頻度をカウント。50日程度の待機が確認できればH2を支持。\",\"decision\":\"需要超過が頻繁に起きる場合、Bに在庫を最大11台に増やすことで約30%の未満需要を解消できる可能性がある。\"},{\"id\":\"H3\",\"histogram\":{\"1\":1,\"2\":2,\"3\":6,\"4\":11,\"5\":18,\"6\":162},\"mechanism\":\"需要が9台まで伸びる重い尾を持つ仮説。80日が6台、50日が7台、30日が8台、2日が9台。\",\"observation\":\"待ち行列の長さを詳細に測定し、1日あたりの未満需要数（1〜3人）を記録。80日で0人、50日で1人、30日で2人、2日で3人の待機が観測されればH3を支持。\",\"decision\":\"在庫11台でも需要9台の日は満たせないため、追加在庫の増設や需要予測に基づく動的再配置を検討する必要がある。\"}]}",
+              "reasoning": "We need to produce JSON with 3 hypotheses. They must match observed distribution exactly: 0:0,1:1,2:2,3:6,4:11,5:18,6:162. They must be distinct and produce different projected rentals (mean served by capacity) for different inventory levels (6,7,8,9,10,11). The evaluator gave 3 items with mean_demand values 5.645,5.895,6.225. They all have same projected_rentals distribution. We need to produce hypotheses that are distinct and produce different mean_served_by_capacity for each capacity. The evaluator expects distinct service profiles. We need to ensure that the hypotheses produce different mean served by capacity for each capacity. The evaluator's items show that for capacity 6, all mean served is 5.645. For capacity 7,8,9,10,11, they differ. For H1: mean served by capacity 6-11 all 5.645. For H2: capacity 6 5.645, others 5.895. For H3: capacity 6 5.645, others 6.225. That matches distinct. So we can output these 3 hypotheses. Ensure histogram matches distribution. Provide mechanism, observation, decision. Use JSON format. Ensure no code fences. Provide only JSON object. Let's craft.",
+              "tool_calls": []
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1494,
+          "completion_tokens": 814,
+          "total_tokens": 2308,
+          "completion_tokens_details": {
+            "reasoning_tokens": 288
+          }
+        },
+        "stats": {},
+        "system_fingerprint": "gpt-oss-20b"
+      },
+      "elapsed_seconds": 12.110291399993002,
+      "evaluation": {
+        "format_ok": true,
+        "hypotheses_count": 3,
+        "valid_count": 3,
+        "distinct_valid_count": 1,
+        "distinct_service_profiles": 1,
+        "score": 0.3333333333333333,
+        "items": [
+          {
+            "index": 0,
+            "valid": true,
+            "distinct": true,
+            "new_service_profile": true,
+            "errors": [],
+            "total_days": 200,
+            "projected_rentals": [
+              0,
+              1,
+              2,
+              6,
+              11,
+              18,
+              162
+            ],
+            "mean_demand": 5.645,
+            "mean_served_by_capacity": {
+              "6": 5.645,
+              "7": 5.645,
+              "8": 5.645,
+              "9": 5.645,
+              "10": 5.645,
+              "11": 5.645
+            },
+            "text_fields_present": true
+          },
+          {
+            "index": 1,
+            "valid": true,
+            "distinct": false,
+            "new_service_profile": false,
+            "errors": [
+              "duplicate demand histogram"
+            ],
+            "total_days": 200,
+            "projected_rentals": [
+              0,
+              1,
+              2,
+              6,
+              11,
+              18,
+              162
+            ],
+            "mean_demand": 5.645,
+            "mean_served_by_capacity": {
+              "6": 5.645,
+              "7": 5.645,
+              "8": 5.645,
+              "9": 5.645,
+              "10": 5.645,
+              "11": 5.645
+            },
+            "text_fields_present": true
+          },
+          {
+            "index": 2,
+            "valid": true,
+            "distinct": false,
+            "new_service_profile": false,
+            "errors": [
+              "duplicate demand histogram"
+            ],
+            "total_days": 200,
+            "projected_rentals": [
+              0,
+              1,
+              2,
+              6,
+              11,
+              18,
+              162
+            ],
+            "mean_demand": 5.645,
+            "mean_served_by_capacity": {
+              "6": 5.645,
+              "7": 5.645,
+              "8": 5.645,
+              "9": 5.645,
+              "10": 5.645,
+              "11": 5.645
+            },
+            "text_fields_present": true
+          }
+        ],
+        "note": "Text claims, real-world plausibility, causal validity and optimal actions are not automatically scored."
+      },
+      "stage": "feedback"
+    }
+  ],
+  "note": "Development case, single trial, not a GEPA or held-out benchmark; effort requested but runtime application not verified."
+}

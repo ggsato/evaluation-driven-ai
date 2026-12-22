@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "path": "experiments/experiment005.py",
+      "bytes": 2394,
+      "sha256": "3d43b18c62972d02bd735671936aabeddd4c34f98d62f27f4a2c0f9e5d6fc79b",
+      "source": "User-uploaded EDA_prior_experiments_005_008.zip"
+    },
+    {
+      "path": "experiments/experiment006.py",
+      "bytes": 2929,
+      "sha256": "22d8eee2728d194c7bdfeb389a339ed09a7c7e34014b5dd10a1ea02850215a97",
+      "source": "User-uploaded EDA_prior_experiments_005_008.zip"
+    },
+    {
+      "path": "experiments/experiment007.py",
+      "bytes": 8294,
+      "sha256": "796719fcb031db36221b15e0e67ae5bd494c788eb187940419622dec1844e449",
+      "source": "User-uploaded EDA_prior_experiments_005_008.zip"
+    },
+    {
+      "path": "experiments/experiment008.py",
+      "bytes": 15418,
+      "sha256": "841e55e7e123c8cb50b90fbafee547fe4388fd7f7876a09e82a401881de6d196",
+      "source": "User-uploaded EDA_prior_experiments_005_008.zip"
+    },
+    {
+      "path": "results/prior/005/experiment005_result.json",
+      "bytes": 11680,
+      "sha256": "df896933eaaa1f78a596c3807177bd60c555bee44bb59b97d7d457b67b4d56e7",
+      "source": "Library: experiment005_result.json (first run)"
+    },
+    {
+      "path": "results/prior/006/experiment005_result.json",
+      "bytes": 14466,
+      "sha256": "7dabb1beb86610f42fa112f249d96608e3a6c22b771f6538515df6efdb465785",
+      "source": "User-uploaded EDA_prior_experiments_005_008.zip"
+    },
+    {
+      "path": "results/prior/007/experiment007_20261221_195917_257580.json",
+      "bytes": 26389,
+      "sha256": "b24c817f26ecfa9df99455114e2b7c36d3631b971ed34905e3c042ded0f265ec",
+      "source": "User-uploaded EDA_prior_experiments_005_008.zip"
+    },
+    {
+      "path": "results/prior/008/experiment008_20261221_201356_301031.json",
+      "bytes": 560236,
+      "sha256": "f8f699361c24ad975beac13dac897b442e308b1bfdc2e7a58388748be6d7584c",
+      "source": "User-uploaded EDA_prior_experiments_005_008.zip"
+    }
+  ]
+}

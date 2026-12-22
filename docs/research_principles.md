@@ -1,8 +1,4 @@
-# Research Principles
-
-## 目的と方法を分ける
-
-目的と成果物は小学6年生でも理解できる言葉で表す。技術用語や実装方法を目的の定義に混ぜない。技術導入、実験回数、スコア改善、機能数を研究のゴールにしない。
+# Evaluation and Reproducibility Guidelines
 
 ## 事実・仮説・未知を分ける
 

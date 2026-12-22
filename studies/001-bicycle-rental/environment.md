@@ -1,10 +1,23 @@
 # Environment and Reproduction
 
-> 旧Adaptive Intelligenceから引き継いだ先行実験の環境記録。新リポジトリの依存環境はまだ確定していない。
+> 旧Adaptive Intelligenceから引き継いだ先行実験の環境記録。現在は先行ソースと保存済み結果を移行済み。オフライン実行は標準ライブラリだけで動作する。
 
-2026-12-21時点の初期探索環境。既存の実験は別のローカル作業領域で実行された。まだ本リポジトリに移行・再現確認されていないため、以下は記録と移行時の手順案である。
+2026-12-21時点の初期探索環境。既存の実験は別のローカル作業領域で実行された。以下は当時の環境記録とライブ実行の参考条件である。ライブ推論・GEPA探索の再実行は未実施。
 
-## 確認できている構成
+## 今回の再検証
+
+- Python 3.12.16（移行作業環境）で007・008自己テスト、オフラインデモ、スコア、保存済み評価の再採点、5件のテストが成功。
+- オフライン操作の必要条件はPython 3.10以上のみ。追加パッケージ、モデルサーバー、GPUは不要。
+- 保存済み出力の再採点が一致したことは、当時のモデル推論を再実行したことを意味しない。
+
+```bash
+python studies/001-bicycle-rental/experiments/experiment007.py --self-test
+python studies/001-bicycle-rental/experiments/experiment008.py --self-test
+python studies/001-bicycle-rental/experiments/evaluate.py replay
+python -m unittest discover -s studies/001-bicycle-rental/tests -v
+```
+
+## 当時の構成
 
 | 項目 | 設定 |
 | --- | --- |
@@ -48,16 +61,9 @@ Invoke-RestMethod http://localhost:1234/v1/models | ConvertTo-Json -Depth 10
 
 モデルIDを実際の表示と照合する。Reasoning BudgetのUI操作とAPIの reasoning_effort は混同しない。実験ごとの設定を結果に保存する。ローカルAPIを外部公開する必要はない。
 
-## Experiment 008 の移行時確認
+## ライブ実験
 
-GEPA 0.1.4では設定クラスを gepa.optimize_anything からインポートする。新しい版の内部モジュール gepa.gepa_launcher は存在しない場合がある。実際に実行した版のスクリプトを保存し、自己テストと本実行を区別して記録する。
-
-```powershell
-& $labPython experiment008.py --self-test
-& $labPython experiment008.py
-```
-
-上記はローカルに同ファイルが存在するディレクトリで実行する。このリポジトリ内の実行パスは移行後に確定する。
+実行コマンド、必要な依存関係、モデルID、出力先の注意点は [実験の実行手順](experiments/README.md) を参照する。008のライブ実行にはGEPA 0.1.4を用いる。
 
 ## 再現性
 

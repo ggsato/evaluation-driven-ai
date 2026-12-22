@@ -2,93 +2,91 @@
 
 **評価から学ぶAI**
 
-Open research since 2026-12-22 (Winter Solstice)
+A research repository for evaluating AI-generated hypotheses and using the results to learn how to solve problems better.
 
-Research on learning from evaluation to help solve problems — through observation, modeling, hypotheses, verification, and improvement.
+データや観測から仮説を考え、仮説を評価・検証し、問題解決につなげる方法を研究するリポジトリです。実験コード、評価器、基準手法、実行結果を公開します。
 
-## 目的（Purpose）
+現在はレンタル自転車の人工市場を対象に、観測実績と整合する異なる需要仮説を評価する実装を利用できます。汎用AIフレームワークではなく、対象ごとに実験を追加する研究リポジトリです。
 
-まだ分かっていない大切なことを見つけ、AIとともに仮説を考え、確かめ、問題を解決する力を高める方法を研究します。
+## Quick Start
 
-## 成果物（Output）
+Python 3.10以上を用意してください。以下の三つの操作はPython標準ライブラリだけで動作します。AIモデル、GEPA、GPU、APIキーは不要です。
 
-何を調べ、何を試し、何が分かり、それがどのように問題解決に役立ったのかを、誰もが確かめられる研究記録と実験の仕組みを作ります。
+```bash
+git clone https://github.com/ggsato/evaluation-driven-ai.git
+cd evaluation-driven-ai
+python studies/001-bicycle-rental/experiments/evaluate.py demo
+```
 
-## 研究の問い（Research Question）
+### 1. 同じ観測から異なる仮説を評価する
 
-**How can AI learn from evaluation to help us solve problems better?**
+ある貸出場所には毎日6台の自転車があり、200日の観測のうち162日で6台すべて貸し出されました。実際の希望者が6人だったのか、もっと多かったのかは、貸出実績だけでは分かりません。
 
-モデルで説明できたと思っていても、現実にはまだ分かっていないことがあります。事業計画と実績、予測と観測、期待した動作と実際の動作の差異は、新しい知識を得るための手がかりです。差異だけでなく、観測の限界や、変化していない問題も扱います。
+デモでは同じ観測実績に整合する三つの需要仮説を作り、自転車を増やした場合の平均貸出台数を計算します。
 
-ここでいう「学ぶ」は、AIモデルの再学習に限りません。新しい事実や知識の獲得、仮説の修正、推論・観測・評価方法の改善も含みます。
+```
+Hypothesis  mean rentals at 6, 8, 11 bikes
+H1          5.645  5.645  5.645
+H2          5.645  7.265  7.265
+H3          5.645  7.265  9.695
+Different service profiles: 3
+Strict score: 1.000
+```
 
-## Philosophy and Methodology
+すべて数学的に有効でも、どの仮説が本当かは分かりません。異なる仮説が判断を変える可能性を、数値で確認できます。
 
-> Better conversations, before it’s urgent.
->
-> Making structural limits visible — so decisions stay calm.
+### 2. 自分で仮説を評価する
 
-**Optimization as Measurement**
+[サンプルJSON](studies/001-bicycle-rental/experiments/examples/hypotheses.json) の需要分布を変更し、日数・観測実績との一致・仮説間の貸出見込みの違いを評価できます。
 
-大切なのは、最適解を求めることだけではなく、現実の制約、余裕、分からないことを理解することです。
+```bash
+python studies/001-bicycle-rental/experiments/evaluate.py score --case T01 --input studies/001-bicycle-rental/experiments/examples/hypotheses.json
+```
 
-評価には二つの役割があります。
+評価結果には各仮説の整合性、予測される貸出、エラー内容とスコアが含まれます。スコアは原因の正しさ、現実の需要、最良の経営判断を保証しません。
 
-| 役割 | 問い |
+### 3. 過去のAI実験の結果を再評価する
+
+```bash
+python studies/001-bicycle-rental/experiments/evaluate.py replay
+```
+
+保存した原本8ファイルのバイト数・SHA-256を検証し、実験007・008の実際のAI出力を元のPython評価器で再採点します。保存済み評価と異なる場合はエラーになります。新たなモデル推論は行いません。
+
+## AIを使った実験
+
+ローカルでOpenAI互換APIを提供するモデル（先行実験ではLM Studioとgpt-oss-20b）を用意すれば、仮説生成・フィードバック・評価を実行できます。GEPAによる改善実験も収録しています。
+
+| 実験 | できること |
 | --- | --- |
-| 問題の評価（Evaluation of the problem） | 何に取り組むべきか？ |
-| 解決方法の評価（Evaluation of the solution） | どのように解決するか？ |
+| 005 / 006 | 観測データに対する仮説生成と、数値付き仮説の生成 |
+| 007 | AIが生成した仮説をPythonで採点し、結果をAIに返して再生成する |
+| 008 | GEPAで指示を改善し、別の人工市場で元の指示・改善後・数理的基準手法を比較する |
 
-本研究は後者を中心とし、必要に応じて前者と連携します。事業価値に関係する変数や制約から研究の問いを絞ることは有効ですが、事業モデルを作ること自体は本研究の必須条件ではありません。
+セットアップ、実行コマンド、出力先、依存関係は [実験の実行手順](studies/001-bicycle-rental/experiments/README.md) を参照してください。
 
-### 関連するOpen Research
+## 何が分かったか
 
-| 研究 | 主な役割 |
+| 実験 | 結果 |
 | --- | --- |
-| [Totsu（凸）](https://github.com/ggsato/totsu) | 数理最適化を使って、構造、制約、余裕、柔軟性を測る。 |
-| **Evaluation-Driven AI** | 評価から知識を獲得し、問題解決につなげる。 |
-| [明野データ実験フィールド](https://akeno-data-field.kenkoichiban.jp/) | 現実の世界を観測し、データ取得・通信・エッジ技術を実証する。 |
+| 007 | 初回1.000、フィードバック後0.333。改善の指示を出しても逆に悪化する例。 |
+| 008 | 最終評価の厳密スコア：初期75%、GEPA改善後100%、数理的基準手法100%。 |
+| 008の事後診断 | JSONの数値型だけを補正すると初期・改善後とも100%。仮説生成能力自体の改善は確認できなかった。 |
 
-それぞれ独立した研究であり、必要に応じて連携します。Evaluation-Driven AIはTMTの専門領域「AI Evaluation & Applied R&D」に対応するOpen Researchです。
+これらは人工市場の小規模な実験結果です。実市場の需要推定、因果推論、事業上の効果、AIの一般的な優位性は実証していません。
 
-[Optimization Alchemist / 株式会社TMT](https://kenkoichiban.jp/optimization_as_measurement)
+詳細は [M0研究報告](studies/001-bicycle-rental/reports/M0_findings.md) と [Experiment 008](studies/001-bicycle-rental/experiments/008_findings.md) を参照してください。
 
-## 進め方（Approach）
+## Studies
 
-観測する → 評価する → 仮説を考える → 確かめる → 改善する。
-
-そして、何が新しく分かり、何がまだ分からないかを記録して次の問いにつなげます。
-
-解決方法はあらかじめ決めません。数理モデル、統計、データ分析、人間の判断、生成AI、GEPAなどを、必要に応じて比較・利用します。評価スコアが上がったことと、問題解決の能力が高まったことは区別します。
-
-## Studies（個別研究）
-
-| ID | 研究 | 状態 |
+| ID | 研究 | 実装・公開結果 |
 | --- | --- | --- |
-| [001](studies/001-bicycle-rental/README.md) | Bicycle Rental Market — レンタル自転車の利用を増やすには、何を知ればよいのか？ | 先行実験の整理・次の実験の設計 |
+| [001 — Bicycle Rental Market](studies/001-bicycle-rental/README.md) | レンタル自転車の利用を増やすには、何を知ればよいのか？ | オフライン評価・再採点、AI仮説生成、GEPA実験 |
 
-最初から汎用的なシステムを作るのではなく、具体的な対象を一つずつ研究します。共通する方法や評価基盤は、実験から必要性が確認できた段階で整備します。
+- [研究ロードマップ](ROADMAP.md)
+- [評価・再現性のルール](docs/research_principles.md)
+- [テスト・再現環境](studies/001-bicycle-rental/environment.md)
 
-- [ロードマップ](ROADMAP.md)
-- [方法論](docs/methodology.md)
-- [研究原則](docs/research_principles.md)
-- [個別研究の管理](studies/README.md)
-- [研究移行記録](studies/001-bicycle-rental/migration.md)
+[Optimization Alchemist / 株式会社TMT](https://kenkoichiban.jp/optimization_as_measurement) — AI Evaluation & Applied R&D に対応するOpen Research。2026-12-22 開始。
 
-## 基本原則（Principles）
-
-**目的と成果物は、小学6年生でも理解できる言葉で定義する。**
-
-研究中に迷ったら、次の問いに立ち返ります。
-
-- 今まで分からなかった大切なことが分かるようになったか？
-- 本当にそうなのか、確かめられるか？
-- 問題解決に役立つか？
-
-**目的はシンプルに。方法は自由に。評価は厳密に。品質は継続的に高める。**
-
-## 公開方針
-
-実験の成功・失敗を問わず、公開可能な研究記録と再現条件を残します。人工環境の結果を実世界の実証として扱いません。
-
-ライセンスは未決定です。公開閲覧可能であることは、コード・データ・文章の再利用許諾を意味しません。外部資料は利用条件を確認します。
+ライセンスは未決定です。公開閲覧可能であることはコード・データ・文章の再利用許諾を意味しません。

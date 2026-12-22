@@ -33,3 +33,7 @@ local_runs/
 Thumbs.db
 .vscode/
 .idea/
+
+# Historical scripts write these live-run outputs; archived results live in results/prior.
+studies/001-bicycle-rental/experiments/experiment008_*.json
+studies/001-bicycle-rental/experiments/experiment008_*.tmp
