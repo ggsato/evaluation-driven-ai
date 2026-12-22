@@ -1,6 +1,6 @@
-"""Offline demo, JSON scoring, and replay of prior recorded evaluations.
+"""Explore demand hypotheses, score AI submissions, or replay recorded evaluations.
 
-Uses the unchanged historical evaluators from experiments 007 and 008.
+Uses the fixed evaluators from experiments 007 and 008.
 No model server, GEPA, other third-party dependencies, or network calls.
 """
 import argparse
@@ -134,32 +134,74 @@ def replay():
     }
 
 
+def analyze(raw, c):
+    """Check each candidate independently; no required count or benchmark score."""
+    report = {
+        "case": c["id"],
+        "observed_capacity": c["capacity"],
+        "observed_days": c["days"],
+        "observed_rentals": c["observed"],
+        "format_ok": False,
+        "items": [],
+    }
+    try:
+        hs = e8.parse(raw)["hypotheses"]
+        if not isinstance(hs, list) or not hs:
+            raise ValueError("hypotheses must be a nonempty list")
+    except (ValueError, KeyError, TypeError) as exc:
+        report["error"] = str(exc)
+        return report
+    report["format_ok"] = True
+    for i, h in enumerate(hs):
+        # Reuse the same numerical check, without the AI benchmark's count
+        # and cross-candidate diversity requirements.
+        item = e8.score(json.dumps({"hypotheses": [h]}),
+                        {**c, "target": 1})["items"][0]
+        result = {
+            "id": h.get("id", f"H{i+1}") if isinstance(h, dict) else f"H{i+1}",
+            "valid": item["valid"],
+            "errors": item["errors"],
+        }
+        for key in ("total_days", "projected_rentals", "mean_demand"):
+            if key in item:
+                result[key] = item[key]
+        if item["valid"]:
+            result["mean_served_by_capacity"] = dict(zip(
+                range(c["capacity"], c["max_demand"] + 1),
+                item["mean_served"]))
+        report["items"].append(result)
+    report["valid_count"] = sum(item["valid"] for item in report["items"])
+    report["count"] = len(hs)
+    return report
+
+
 def demo():
     c = cases_by_id()["T01"]
-    sample = read_json(HERE / "examples" / "hypotheses.json")
-    raw = json.dumps(sample, ensure_ascii=False)
-    report = e8.score(raw, c)
+    report = analyze((HERE / "examples" / "hypotheses.json").read_text(
+        encoding="utf-8"), c)
+    require(report["format_ok"], "Invalid demo input")
     print("Artificial market T01: observed rentals")
     print(f"Capacity: {c['capacity']}; observed days: {c['days']}")
     print(f"Days per rental count: {c['observed']}")
-    print("Hypothesis  mean rentals at 6, 8, 11 bikes")
-    for h, item in zip(sample["hypotheses"], report["items"]):
-        values = item.get("mean_served")
-        require(item["valid"] and values is not None, "Demo hypothesis failed")
-        indices = [n - c["capacity"] for n in (6, 8, 11)]
-        print(f"{h['id']:10}  " + "  ".join(f"{values[i]:.3f}" for i in indices))
-    print(f"Different service profiles: {report['distinct_service_profiles']}")
-    print(f"Strict score: {report['score']:.3f}")
-    print("The same observed data support different hypotheses.")
-    print("The score does not establish which hypothesis is true.")
+    print("Hypothesis  mean rentals at 6, 7, 8, 11 bikes")
+    for item in report["items"]:
+        require(item["valid"], "Demo hypothesis failed")
+        values = item["mean_served_by_capacity"]
+        print(f"{item['id']:10}  " + "  ".join(f"{values[n]:.3f}" for n in (6, 7, 8, 11)))
+    print(f"Valid hypotheses: {report['valid_count']}/{report['count']}")
+    print("Compatible hypotheses can imply different benefits from extra bikes.")
+    print("These calculations do not establish which hypothesis is true.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("demo", help="show three compatible demand hypotheses")
-    commands.add_parser("replay", help="verify archived bytes and re-score 007/008")
-    score = commands.add_parser("score", help="evaluate a JSON hypothesis file")
+    commands.add_parser("replay", help="verify and re-score recorded AI experiments")
+    exploration = commands.add_parser("analyze", help="check any number of hypotheses independently")
+    exploration.add_argument("--case", default="T01", choices=sorted(cases_by_id()))
+    exploration.add_argument("--input", required=True, type=Path)
+    score = commands.add_parser("score", help="score a submission against the fixed AI benchmark")
     score.add_argument("--case", default="T01", choices=sorted(cases_by_id()))
     score.add_argument("--input", required=True, type=Path)
     args = parser.parse_args()
@@ -169,7 +211,8 @@ def main():
         print(json.dumps(replay(), ensure_ascii=False, indent=2))
     else:
         c = cases_by_id()[args.case]
-        print(json.dumps(e8.score(args.input.read_text(encoding="utf-8"), c),
+        evaluate = analyze if args.command == "analyze" else e8.score
+        print(json.dumps(evaluate(args.input.read_text(encoding="utf-8-sig"), c),
                          ensure_ascii=False, indent=2))
 
 

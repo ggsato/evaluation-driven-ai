@@ -4,7 +4,7 @@
 
 | ID | Study | 問い | データ |
 | --- | --- | --- | --- |
-| [001](001-bicycle-rental/README.md) | Bicycle Rental Market | レンタル自転車の利用を増やすには、何を知ればよいのか？ | 人工市場 |
+| [001](001-bicycle-rental/README.md) | Bicycle Rental Market | 自転車を借りたくても借りられなかった人は、どれくらいいるのか？ | 人工市場 |
 
 ## 個別研究のREADME
 

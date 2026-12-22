@@ -1,6 +1,6 @@
 # Results
 
-## Prior experiments — recorded outputs
+## Recorded experiment outputs
 
 `prior/` に2026-12-21の実験005〜008の実行結果を保存している。原本のJSONは改変せず、取得元・バイト数・SHA-256を [manifest.json](prior/manifest.json) に記載している。
 

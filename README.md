@@ -16,7 +16,7 @@ Open research on evaluating problem-solving methods and learning from the result
 
 | Study | 課題 | 使用するデータ |
 | --- | --- | --- |
-| [001 — Bicycle Rental Market](studies/001-bicycle-rental/README.md) | 貸出実績だけでは分からない需要について、何を調べれば自転車の利用を増やせるか？ | 人工市場の観測データ |
+| [001 — Bicycle Rental Market](studies/001-bicycle-rental/README.md) | 自転車を借りたくても借りられなかった人は、どれくらいいるのか？ | 人工市場の観測データ |
 
 まず各StudyのREADMEで、何を知りたいのか、どのようなデータ・仮説・評価を使うのかを確認してください。実験の背景と評価結果の意味も、そこに記載しています。
 
@@ -30,7 +30,7 @@ cd evaluation-driven-ai
 python studies/001-bicycle-rental/experiments/evaluate.py demo
 ```
 
-このデモは、貸出実績だけでは区別できない需要仮説と、配置台数を変えた場合の利用見込みの違いを確認するものです。
+このデモは、毎日6台を置いた人工市場で、同じ貸出実績を説明する複数の需要仮説と、追加配置による利用見込みを比較します。自分で仮説を入力して検証する `analyze` も利用できます。AIモデルは必要ありません。
 
 [実行方法・自分で仮説を評価する方法・実行結果の読み方 →](studies/001-bicycle-rental/README.md#quick-start)
 
