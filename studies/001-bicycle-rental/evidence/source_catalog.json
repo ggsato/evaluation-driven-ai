@@ -1,0 +1,131 @@
+{
+  "status": "candidate_only",
+  "sources": [
+    {
+      "id": "NYC-001",
+      "title": "Citi Bike system data",
+      "url": "https://citibikenyc.com/system-data",
+      "topic": "貸出履歴・GBFS",
+      "prior_discussion": true,
+      "verification_status": "pending",
+      "role": "unassigned"
+    },
+    {
+      "id": "NYC-002",
+      "title": "Citi Bike operating reports",
+      "url": "https://citibikenyc.com/system-data/operating-reports",
+      "topic": "運営実績",
+      "prior_discussion": true,
+      "verification_status": "pending",
+      "role": "unassigned"
+    },
+    {
+      "id": "NYC-003",
+      "title": "NYC Comptroller — Riding Forward",
+      "url": "https://comptroller.nyc.gov/reports/riding-forward-overhauling-citi-bikes-contract-for-better-more-equitable-service/",
+      "topic": "独立事業評価",
+      "prior_discussion": true,
+      "verification_status": "pending",
+      "role": "unassigned"
+    },
+    {
+      "id": "NYC-004",
+      "title": "NYC IBO — Citi Bike lessons",
+      "url": "https://www.ibo.nyc.gov/content/publications/2025-november-citi-bike-lessons-for-the-future-of-nycs-bike-share",
+      "topic": "財務・都市比較",
+      "prior_discussion": true,
+      "verification_status": "pending",
+      "role": "unassigned"
+    },
+    {
+      "id": "NYC-005",
+      "title": "NYC Bike Sharing Network Dataset",
+      "url": "https://zenodo.org/records/13846868",
+      "topic": "在庫・OD",
+      "prior_discussion": true,
+      "verification_status": "pending",
+      "role": "unassigned"
+    },
+    {
+      "id": "NYC-006",
+      "title": "MTA Subway OD",
+      "url": "https://data.ny.gov/Transportation/MTA-Subway-Origin-Destination-Ridership-Estimate-2/y2qv-fytt",
+      "topic": "地下鉄OD推定",
+      "prior_discussion": true,
+      "verification_status": "pending",
+      "role": "unassigned"
+    },
+    {
+      "id": "NYC-007",
+      "title": "Citywide Mobility Survey",
+      "url": "https://www.nyc.gov/html/dot/html/about/citywide-mobility-survey.shtml",
+      "topic": "移動行動",
+      "prior_discussion": true,
+      "verification_status": "pending",
+      "role": "unassigned"
+    },
+    {
+      "id": "NYC-008",
+      "title": "Census LODES",
+      "url": "https://lehd.ces.census.gov/data/",
+      "topic": "居住地・勤務地",
+      "prior_discussion": true,
+      "verification_status": "pending",
+      "role": "unassigned"
+    },
+    {
+      "id": "NYC-009",
+      "title": "TLC Trip Record Data",
+      "url": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+      "topic": "タクシー・配車",
+      "prior_discussion": true,
+      "verification_status": "pending",
+      "role": "unassigned"
+    },
+    {
+      "id": "NYC-010",
+      "title": "DOT Traffic Speeds",
+      "url": "https://data.cityofnewyork.us/Transportation/DOT-Traffic-Speeds-NBE/i4gi-tjb9",
+      "topic": "道路速度",
+      "prior_discussion": true,
+      "verification_status": "pending",
+      "role": "unassigned"
+    },
+    {
+      "id": "NYC-011",
+      "title": "New York Best Practice Model",
+      "url": "https://www.nymtc.org/new-york-best-practice-model-nybpm",
+      "topic": "都市交通モデル",
+      "prior_discussion": true,
+      "verification_status": "pending",
+      "role": "unassigned"
+    },
+    {
+      "id": "NYC-012",
+      "title": "Bike Angels",
+      "url": "https://citibikenyc.com/bike-angels",
+      "topic": "利用者による再配置",
+      "prior_discussion": true,
+      "verification_status": "pending",
+      "role": "unassigned"
+    },
+    {
+      "id": "NYC-013",
+      "title": "Data sharing policy",
+      "url": "https://citibikenyc.com/data-sharing-policy",
+      "topic": "利用条件",
+      "prior_discussion": true,
+      "verification_status": "pending",
+      "role": "unassigned"
+    },
+    {
+      "id": "NYC-014",
+      "title": "Comptroller GBFS code",
+      "url": "https://github.com/NYCComptroller/citi-bike-gbfs",
+      "topic": "在庫収集コード",
+      "prior_discussion": true,
+      "verification_status": "pending",
+      "role": "unassigned"
+    }
+  ]
+}
