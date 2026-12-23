@@ -1,0 +1,110 @@
+{
+  "experiment": "012",
+  "description": "Original formal run archive received from the user, preserved byte-for-byte.",
+  "archive": {
+    "filename": "EDA_Experiment012_Results.zip",
+    "bytes": 1024379,
+    "sha256": "f56dcb9c448f5cb68c855df0886b864e443bdd0ecd144623b931fed3142a49a0"
+  },
+  "members": [
+    {
+      "filename": "result.json",
+      "bytes": 33111933,
+      "sha256": "6ef7b6f8388d06e1350fa9592a8e2611cc16d22565e40b2cb2d7f5080f8c5503"
+    },
+    {
+      "filename": "summary.csv",
+      "bytes": 32973,
+      "sha256": "4758bf3e41cb0b9543ba154d5883659993cc51765a14001ff7fcaddf322e7c2a"
+    },
+    {
+      "filename": "timeline.csv",
+      "bytes": 129493,
+      "sha256": "3b586e3d956ff048dea37a9cd47c0089d9859326b3f90fb1d525bb68045aabb5"
+    }
+  ],
+  "original_run": {
+    "status": "complete",
+    "started_at": "2026-12-23T03:00:13.946491+00:00",
+    "finished_at": "2026-12-23T03:00:21.514459+00:00",
+    "python": "3.15.2",
+    "platform": "Windows (user-reported)",
+    "source_sha256": {
+      "experiment012.py": "cc84710029021396e626d29dcae2a97680ca14d86e47b06eb3e8b5b56f23082a",
+      "experiment009.py": "04ba297c001bdab294dac2f5906a92e173f4af70eb5857851f69ad605b303e9d"
+    },
+    "settings": {
+      "market_seeds": [
+        20261222,
+        20261223,
+        20261224
+      ],
+      "path_seed": 12001,
+      "repeats": 10,
+      "costs": [
+        30,
+        60,
+        90
+      ],
+      "value": 100,
+      "initial_days": 200,
+      "horizon": 400,
+      "review_days": [
+        10,
+        30,
+        60,
+        100,
+        200,
+        400
+      ],
+      "max_trial_days": 200,
+      "alpha": 0.05,
+      "policies": [
+        "hold6",
+        "hold7",
+        "hold8",
+        "frozen",
+        "trial7_10",
+        "trial7_30",
+        "trial7_60",
+        "trial7_200",
+        "trial8_10",
+        "trial8_30",
+        "trial8_60",
+        "trial8_200",
+        "adaptive7",
+        "adaptive8"
+      ]
+    },
+    "counts": {
+      "static_reference": 36,
+      "paths": 120,
+      "runs": 5040,
+      "summary": 168,
+      "timeline": 1176
+    }
+  },
+  "reproduction": {
+    "date": "2026-12-23",
+    "python": "3.12.16",
+    "platform": "Linux",
+    "command": "python studies/001-bicycle-rental/experiments/experiment012.py",
+    "matched_json_sections": [
+      "settings",
+      "static_reference",
+      "paths",
+      "runs",
+      "summary",
+      "timeline"
+    ],
+    "matched_csv_rows": [
+      "summary.csv",
+      "timeline.csv"
+    ],
+    "source_sha256_lf": {
+      "experiment012.py": "d480b164e5cee09586458bad1fe3fd4201e1d94053214eeab2a8827251d45784",
+      "experiment009.py": "04ba297c001bdab294dac2f5906a92e173f4af70eb5857851f69ad605b303e9d"
+    },
+    "notes": "Original recorded SHA-256 for experiment012.py corresponds to CRLF checkout; LF bytes differ. Run timestamps, Python version and original source hashes are not part of numerical equality checks. Original archive is unchanged."
+  }
+}

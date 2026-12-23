@@ -42,6 +42,14 @@ python studies/001-bicycle-rental/experiments/experiment009.py
 
 [人工市場・評価条件・生成AIとの比較方法](studies/001-bicycle-rental/experiments/009_plan.md)
 
+M2の実験012は、配置の台数・観測期間・知識を使った次の判断について、事業価値を時間順に評価する数理比較です。既定条件の5,040比較を実行し、結果と問題解決への教訓を研究報告書に整理し、M2を完了しました。
+
+```bash
+python studies/001-bicycle-rental/experiments/experiment012.py
+```
+
+[実験012の研究報告書（M1の延長から段階的に説明）](studies/001-bicycle-rental/reports/M2_experiment012.md) · [実験条件・実行手順](studies/001-bicycle-rental/experiments/012_plan.md)
+
 ## Planned capability — 将来実現したいこと
 
 異なる研究対象やデータを用いながら、同じ評価の仕組みで仮説と問題解決方法を比較できるようにすることを目指します。人工環境では真値を使った検証、現実の公開データでは独立した証拠や追加観測による検証を行います。
@@ -75,6 +83,8 @@ python -m eda compare bicycle-rental
 ```
 
 この共通インターフェースは、まず具体的なStudyを実施し、他の研究対象にも共通して必要になる機能を見つけた段階で設計します。評価スコアが高ければ新しい知識を獲得したことになる、とは考えません。
+
+次のM3では、Study 001の事業全体の構造をモデル化し、現実の証拠を使って評価・改善する研究を計画しています。[研究ロードマップ](ROADMAP.md#m3--事業構造の探求)を参照してください（未実施）。
 
 ## Research
 

@@ -20,3 +20,13 @@ python studies/001-bicycle-rental/experiments/evaluate.py replay
 ```
 
 新たなライブ実行結果は原本と混ぜない。結果の公開可否、設定、環境、評価条件を確認してから追加する。
+
+## Experiment 012 — M2の正式比較
+
+2026-12-23の既定条件（5,040比較）の正式結果を受領し、原本ZIPを改変せず収録した。
+
+- [原本ZIP](012/EDA_Experiment012_Results.zip)：result.json、summary.csv、timeline.csv。
+- [manifest.json](012/manifest.json)：原本SHA-256、設定、ソースのハッシュと再現確認。
+- [研究報告書](../reports/M2_experiment012.md)：M1と同じ一例から段階的に比較を広げる。
+
+012の新規実行は [実験条件](../experiments/012_plan.md) に従い、日時付きの `local_runs/012/` へ保存する。正式原本は上書きしない。
