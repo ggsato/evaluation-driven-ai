@@ -1,0 +1,857 @@
+{
+  "protocol": "013-P1 / M3-T02",
+  "role": "D-only external documentary evaluation",
+  "plan_sha256": "24fcb3fb359b3bb13d8f593838bca1a393f5c208f0fa0a4bd9d3ff510fa53cb4",
+  "created_at": "2026-12-24T18:04:35.635705+09:00",
+  "source_count": 8,
+  "claim_count": 16,
+  "sources": [
+    {
+      "source_id": "S01",
+      "title": "NYC DOT — 2025 Report on Bike Share Financial Data",
+      "URL": "https://www.nyc.gov/html/dot/downloads/pdf/2025-report-bike-share-financial-data.pdf",
+      "source_family": "operator_year_end_GAAP_and_cash_revenue_share",
+      "publication_or_period": "2026-08-05",
+      "prior_exposure": "K-NYC-FIN original now verified; issuer compiles operator-provided report, not independent audit",
+      "role": "D",
+      "verification_status": "original_published_document_read_via_web_text; no raw file hash or dataset independently obtained",
+      "first_exposed_at": {
+        "date_jst": "2026-12-24",
+        "interval_start_after": "2026-12-24T18:01:59.611671+09:00",
+        "interval_end": "2026-12-24T18:04:35.635705+09:00",
+        "precision": "retrieval window only; exact per-document timestamp not exposed"
+      }
+    },
+    {
+      "source_id": "S02",
+      "title": "NYC DOT — 2024 Report on Bike Share Financial Data",
+      "URL": "https://www.nyc.gov/html/dot/downloads/pdf/2024-report-bike-share-financial-data.pdf",
+      "source_family": "operator_year_end_GAAP_and_cash_revenue_share",
+      "publication_or_period": "2026-08-05",
+      "prior_exposure": "not on prior catalog; same series as S01",
+      "role": "D",
+      "verification_status": "original_published_document_read_via_web_text; no raw file hash or dataset independently obtained",
+      "first_exposed_at": {
+        "date_jst": "2026-12-24",
+        "interval_start_after": "2026-12-24T18:01:59.611671+09:00",
+        "interval_end": "2026-12-24T18:04:35.635705+09:00",
+        "precision": "retrieval window only; exact per-document timestamp not exposed"
+      }
+    },
+    {
+      "source_id": "S03",
+      "title": "NYC IBO — Citi Bike: Lessons for the Future of New York City’s Bike Share",
+      "URL": "https://www.ibo.nyc.gov/assets/ibo/downloads/pdf/infrastructure/2025/2025-november-citi-bike-lessons-for-the-future-of-nycs-bike-share.pdf",
+      "source_family": "IBO_own_contract_price_analysis_and_operator_monthly_trip_financial_data",
+      "publication_or_period": "2025-11-19",
+      "prior_exposure": "NYC-004 prior metadata; PDF body verified; original government analysis but operator-derived measurements not independent of S04/S08",
+      "role": "D",
+      "verification_status": "original_published_document_read_via_web_text; no raw file hash or dataset independently obtained",
+      "first_exposed_at": {
+        "date_jst": "2026-12-24",
+        "interval_start_after": "2026-12-24T18:01:59.611671+09:00",
+        "interval_end": "2026-12-24T18:04:35.635705+09:00",
+        "precision": "retrieval window only; exact per-document timestamp not exposed"
+      }
+    },
+    {
+      "source_id": "S04",
+      "title": "NYC Comptroller — Riding Forward: Overhauling Citi Bike’s Contract for Better, More Equitable Service",
+      "URL": "https://comptroller.nyc.gov/reports/riding-forward-overhauling-citi-bikes-contract-for-better-more-equitable-service/",
+      "source_family": "Comptroller_own_GBFS_capture_JunJul2023_and_operator_monthly_contract_data",
+      "publication_or_period": "2023-11-15",
+      "prior_exposure": "NYC-003 prior metadata; original data analysis; history derived from operator and official records",
+      "role": "D",
+      "verification_status": "original_published_document_read_via_web_text; no raw file hash or dataset independently obtained",
+      "first_exposed_at": {
+        "date_jst": "2026-12-24",
+        "interval_start_after": "2026-12-24T18:01:59.611671+09:00",
+        "interval_end": "2026-12-24T18:04:35.635705+09:00",
+        "precision": "retrieval window only; exact per-document timestamp not exposed"
+      }
+    },
+    {
+      "source_id": "S05",
+      "title": "NYC DOT — NYC DOT, Alta and Citi Announce Agreement to Expand and Enhance Citi Bike Program in New York City",
+      "URL": "https://www.nyc.gov/html/dot/html/pr2014/pr14-087.shtml",
+      "source_family": "NYC_official_agreement_announcement_2014",
+      "publication_or_period": "2014-10-28",
+      "prior_exposure": "official issuer announcement; announced commitments are not audited transfers",
+      "role": "D",
+      "verification_status": "original_published_document_read_via_web_text; no raw file hash or dataset independently obtained",
+      "first_exposed_at": {
+        "date_jst": "2026-12-24",
+        "interval_start_after": "2026-12-24T18:01:59.611671+09:00",
+        "interval_end": "2026-12-24T18:04:35.635705+09:00",
+        "precision": "retrieval window only; exact per-document timestamp not exposed"
+      }
+    },
+    {
+      "source_id": "S06",
+      "title": "NYC Mayor — Mayor de Blasio Announces Dramatic Expansion of Citi Bike",
+      "URL": "https://www.nyc.gov/assets/queenscb2/downloads/pdf/mayor_de_blasio_announces_dramatic_expansion_of_citi_bike.pdf",
+      "source_family": "NYC_official_agreement_announcement_2018",
+      "publication_or_period": "2018-11-29",
+      "prior_exposure": "official press release archived by community board; not full signed contract",
+      "role": "D",
+      "verification_status": "original_published_document_read_via_web_text; no raw file hash or dataset independently obtained",
+      "first_exposed_at": {
+        "date_jst": "2026-12-24",
+        "interval_start_after": "2026-12-24T18:01:59.611671+09:00",
+        "interval_end": "2026-12-24T18:04:35.635705+09:00",
+        "precision": "retrieval window only; exact per-document timestamp not exposed"
+      }
+    },
+    {
+      "source_id": "S07",
+      "title": "NYC DOT — Bike Month: NYC DOT, Lyft to Expand On-Site Citi Bike E-Bike Charging Infrastructure to Support Growing Ridership",
+      "URL": "https://www.nyc.gov/html/dot/html/pr2025/nyc-dot-ebike-expansion.shtml",
+      "source_family": "NYC_DOT_charging_infrastructure_pilot_announcement",
+      "publication_or_period": "2025-05-05",
+      "prior_exposure": "government and operator announcement; distinct from impact evaluation",
+      "role": "D",
+      "verification_status": "original_published_document_read_via_web_text; no raw file hash or dataset independently obtained",
+      "first_exposed_at": {
+        "date_jst": "2026-12-24",
+        "interval_start_after": "2026-12-24T18:01:59.611671+09:00",
+        "interval_end": "2026-12-24T18:04:35.635705+09:00",
+        "precision": "retrieval window only; exact per-document timestamp not exposed"
+      }
+    },
+    {
+      "source_id": "S08",
+      "title": "Citi Bike — December 2025 Monthly Report",
+      "URL": "https://mot-marketing-whitelabel-prod.s3.us-east-1.amazonaws.com/nyc/December-2025-Citi-Bike-Monthly-Report.pdf",
+      "source_family": "operator_monthly_reports_and_SLA",
+      "publication_or_period": "2025-12 reporting period; release date not verified",
+      "prior_exposure": "NYC-002 prior metadata; direct operator self-report; operating figures not GAAP",
+      "role": "D",
+      "verification_status": "original_published_document_read_via_web_text; no raw file hash or dataset independently obtained",
+      "first_exposed_at": {
+        "date_jst": "2026-12-24",
+        "interval_start_after": "2026-12-24T18:01:59.611671+09:00",
+        "interval_end": "2026-12-24T18:04:35.635705+09:00",
+        "precision": "retrieval window only; exact per-document timestamp not exposed"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "D01",
+      "source_id": "S04",
+      "source_family": "Comptroller_own_GBFS_capture_JunJul2023_and_operator_monthly_contract_data",
+      "URL": "https://comptroller.nyc.gov/reports/riding-forward-overhauling-citi-bikes-contract-for-better-more-equitable-service/",
+      "locator": "Background and History / Alta Bikeshare, lines 182–188",
+      "period": "2013-05-27 / first 12 months",
+      "target": "initial NYC launch",
+      "definition": "installed bikes/stations, actual trips over first 12 months, not calendar 2013",
+      "summary": "2013年5月27日、Altaの子会社が6,000台・330拠点で開始。最初の12か月に800万回超の利用。自治体との契約下、スポンサーと利用者収入に依存し道路空間提供以外の運営補助なし。",
+      "first_exposed_at": {
+        "date_jst": "2026-12-24",
+        "interval_start_after": "2026-12-24T18:01:59.611671+09:00",
+        "interval_end": "2026-12-24T18:04:35.635705+09:00",
+        "precision": "retrieval window only; exact per-document timestamp not exposed"
+      },
+      "prior_exposure": "NYC-003 prior metadata; original data analysis; history derived from operator and official records",
+      "role": "D",
+      "verification_status": "source statement checked, not independently remeasured",
+      "used_in_model_versions": [],
+      "evaluated_against_model_version": "V0 (read-only)",
+      "relations": [
+        "R10",
+        "R15",
+        "R16",
+        "R17",
+        "R25"
+      ],
+      "decision_ids": [
+        "Q3",
+        "Q4",
+        "Q5"
+      ],
+      "fit": "REPRESENTABLE",
+      "limitations": "後年の事業範囲と同一ではない。運営補助なしと行政コストなしは別。歴史記述は原発表引用。",
+      "values": {
+        "launch_bikes": 6000,
+        "launch_stations": 330,
+        "first_12_month_trips_lower_bound": 8000000
+      },
+      "contradictions": []
+    },
+    {
+      "claim_id": "D02",
+      "source_id": "S05",
+      "source_family": "NYC_official_agreement_announcement_2014",
+      "URL": "https://www.nyc.gov/html/dot/html/pr2014/pr14-087.shtml",
+      "locator": "2014-10-28 release, announcement and funding paragraphs",
+      "period": "2014-10-28",
+      "target": "NYC expansion agreement",
+      "definition": "announced sponsorship increase, new loan facility, investment commitments",
+      "summary": "事業強化・拡張に合わせスポンサー増額70.5百万ドル、融資枠延長・増額、Partnership Fundから5百万ドルの投資を発表。",
+      "first_exposed_at": {
+        "date_jst": "2026-12-24",
+        "interval_start_after": "2026-12-24T18:01:59.611671+09:00",
+        "interval_end": "2026-12-24T18:04:35.635705+09:00",
+        "precision": "retrieval window only; exact per-document timestamp not exposed"
+      },
+      "prior_exposure": "official issuer announcement; announced commitments are not audited transfers",
+      "role": "D",
+      "verification_status": "source statement checked, not independently remeasured",
+      "used_in_model_versions": [],
+      "evaluated_against_model_version": "V0 (read-only)",
+      "relations": [
+        "R17",
+        "R21",
+        "R23"
+      ],
+      "decision_ids": [
+        "Q3",
+        "Q4"
+      ],
+      "fit": "LIMITED",
+      "limitations": "資金の契約形態・所有権・実入金・返済・投資資産の移転はV0の集約TERMS/RECOVERYだけでは履歴として区別しにくい。発表額は当年売上/実支出ではない。",
+      "values": {
+        "sponsor_commitment_increment_USD_m": 70.5,
+        "partnership_fund_investment_USD_m": 5
+      },
+      "contradictions": []
+    },
+    {
+      "claim_id": "D03",
+      "source_id": "S06",
+      "source_family": "NYC_official_agreement_announcement_2018",
+      "URL": "https://www.nyc.gov/assets/queenscb2/downloads/pdf/mayor_de_blasio_announces_dramatic_expansion_of_citi_bike.pdf",
+      "locator": "pp.1–2, Highlights of agreement",
+      "period": "2018-11-29",
+      "target": "NYC approval of acquisition and expansion",
+      "definition": "announced future capital expenditure, service area, fleet and concession terms",
+      "summary": "市はMotivate買収承認に関連してLyftの5年間100百万ドル設備投資、サービス面積約2倍、車両約4万台への拡大、割引会員制度と区域内独占運営を公表。",
+      "first_exposed_at": {
+        "date_jst": "2026-12-24",
+        "interval_start_after": "2026-12-24T18:01:59.611671+09:00",
+        "interval_end": "2026-12-24T18:04:35.635705+09:00",
+        "precision": "retrieval window only; exact per-document timestamp not exposed"
+      },
+      "prior_exposure": "official press release archived by community board; not full signed contract",
+      "role": "D",
+      "verification_status": "source statement checked, not independently remeasured",
+      "used_in_model_versions": [],
+      "evaluated_against_model_version": "V0 (read-only)",
+      "relations": [
+        "R17",
+        "R21",
+        "R23",
+        "R25"
+      ],
+      "decision_ids": [
+        "Q4",
+        "Q5"
+      ],
+      "fit": "LIMITED",
+      "limitations": "買収対価と新規設備支出は別。実支払・実達成・投資利回りの観測なし。独占/契約期限・所有/運営を分離する必要。",
+      "values": {
+        "capital_commitment_USD_m": 100,
+        "planned_bikes_approx": 40000,
+        "commitment_years": 5
+      },
+      "contradictions": []
+    },
+    {
+      "claim_id": "D04",
+      "source_id": "S04",
+      "source_family": "Comptroller_own_GBFS_capture_JunJul2023_and_operator_monthly_contract_data",
+      "URL": "https://comptroller.nyc.gov/reports/riding-forward-overhauling-citi-bikes-contract-for-better-more-equitable-service/",
+      "locator": "Lyft (2018-present), Figure 2, lines 197–202",
+      "period": "2015–2022",
+      "target": "reported system network and utilization",
+      "definition": "average trips per bike per day per report; stations as of July; calendar-year reported rides, 2019 and 2021",
+      "summary": "拡張に伴い拠点は2018年7月約750→2021年7月約1,500。一方1台1日平均利用は2015年5回→2022年3.2回。 年間利用は2019年1,970万回→2021年2,800万回に増加（2020年は前年よりわずかに減少と報告）。",
+      "first_exposed_at": {
+        "date_jst": "2026-12-24",
+        "interval_start_after": "2026-12-24T18:01:59.611671+09:00",
+        "interval_end": "2026-12-24T18:04:35.635705+09:00",
+        "precision": "retrieval window only; exact per-document timestamp not exposed"
+      },
+      "prior_exposure": "NYC-003 prior metadata; original data analysis; history derived from operator and official records",
+      "role": "D",
+      "verification_status": "source statement checked, not independently remeasured",
+      "used_in_model_versions": [],
+      "evaluated_against_model_version": "V0 (read-only)",
+      "relations": [
+        "R06",
+        "R10",
+        "R11",
+        "R15",
+        "R20"
+      ],
+      "decision_ids": [
+        "Q1",
+        "Q3",
+        "Q4"
+      ],
+      "fit": "REPRESENTABLE",
+      "limitations": "平均稼働の低下は個別拠点の不足解消や需要減を証明しない。範囲・車種・季節等が変化。",
+      "values": {
+        "stations_2018_jul_approx": 750,
+        "stations_2021_jul_approx": 1500,
+        "rides_per_bike_day_2015": 5,
+        "rides_per_bike_day_2022": 3.2,
+        "trips_2019_m": 19.7,
+        "trips_2021_m": 28
+      },
+      "contradictions": []
+    },
+    {
+      "claim_id": "D05",
+      "source_id": "S04",
+      "source_family": "Comptroller_own_GBFS_capture_JunJul2023_and_operator_monthly_contract_data",
+      "URL": "https://comptroller.nyc.gov/reports/riding-forward-overhauling-citi-bikes-contract-for-better-more-equitable-service/",
+      "locator": "Bike and Dock Availability / Rebalancing, Fig.3, lines 221–235",
+      "period": "2023-06 to 2023-07",
+      "target": "station status by area and peak hours",
+      "definition": "station unavailable = no available bike or dock; peak 7–11 and 16–22 (analysis definition, not contract definition)",
+      "summary": "繁忙時間帯の平均拠点は9%の時間に貸出/返却どちらか不可。Bronxや南Brooklynの一部では25–59%、Manhattan 59丁目以南の典型拠点は5%。",
+      "first_exposed_at": {
+        "date_jst": "2026-12-24",
+        "interval_start_after": "2026-12-24T18:01:59.611671+09:00",
+        "interval_end": "2026-12-24T18:04:35.635705+09:00",
+        "precision": "retrieval window only; exact per-document timestamp not exposed"
+      },
+      "prior_exposure": "NYC-003 prior metadata; original data analysis; history derived from operator and official records",
+      "role": "D",
+      "verification_status": "source statement checked, not independently remeasured",
+      "used_in_model_versions": [],
+      "evaluated_against_model_version": "V0 (read-only)",
+      "relations": [
+        "R03",
+        "R05",
+        "R11",
+        "R12",
+        "R24",
+        "R25"
+      ],
+      "decision_ids": [
+        "Q1",
+        "Q2",
+        "Q5"
+      ],
+      "fit": "REPRESENTABLE",
+      "limitations": "拠点時刻の割合で、人の需要で重み付けした失敗率ではない。地域差を因果説明しない。",
+      "values": {
+        "average_station_unusable_pct": 9,
+        "affected_edge_area_unusable_pct_range": [
+          25,
+          59
+        ],
+        "typical_lower_manhattan_unusable_pct": 5
+      },
+      "contradictions": []
+    },
+    {
+      "claim_id": "D06",
+      "source_id": "S04",
+      "source_family": "Comptroller_own_GBFS_capture_JunJul2023_and_operator_monthly_contract_data",
+      "URL": "https://comptroller.nyc.gov/reports/riding-forward-overhauling-citi-bikes-contract-for-better-more-equitable-service/",
+      "locator": "Broken and Disabled Bikes, Fig.7, lines 245–247",
+      "period": "2023-06 to 2023-07",
+      "target": "typical station Bronx vs other boroughs",
+      "definition": "disabled/broken bike count as fraction of station total docks",
+      "summary": "Bronxの典型拠点では他boroughよりドック数に対する故障・貸出不能車の比率が約2倍。",
+      "first_exposed_at": {
+        "date_jst": "2026-12-24",
+        "interval_start_after": "2026-12-24T18:01:59.611671+09:00",
+        "interval_end": "2026-12-24T18:04:35.635705+09:00",
+        "precision": "retrieval window only; exact per-document timestamp not exposed"
+      },
+      "prior_exposure": "NYC-003 prior metadata; original data analysis; history derived from operator and official records",
+      "role": "D",
+      "verification_status": "source statement checked, not independently remeasured",
+      "used_in_model_versions": [],
+      "evaluated_against_model_version": "V0 (read-only)",
+      "relations": [
+        "R04",
+        "R05",
+        "R11",
+        "R13"
+      ],
+      "decision_ids": [
+        "Q1",
+        "Q2"
+      ],
+      "fit": "REPRESENTABLE",
+      "limitations": "原因・復帰時刻・各車の充電状態は分からない。返却余地の独立測定は別途必要。",
+      "values": {
+        "relative_disabled_dock_fraction_approx": 2
+      },
+      "contradictions": []
+    },
+    {
+      "claim_id": "D07",
+      "source_id": "S04",
+      "source_family": "Comptroller_own_GBFS_capture_JunJul2023_and_operator_monthly_contract_data",
+      "URL": "https://comptroller.nyc.gov/reports/riding-forward-overhauling-citi-bikes-contract-for-better-more-equitable-service/",
+      "locator": "Rebalancing, Fig.4, lines 227–236",
+      "period": "2014–2019 vs 2022",
+      "target": "staff rebalancing moves per fleet bike per year",
+      "definition": "staff moves only; not Bike Angels or all trips",
+      "summary": "スタッフによる年あたり1台当たり再配置回数は2014–19年に100超、2022年26。",
+      "first_exposed_at": {
+        "date_jst": "2026-12-24",
+        "interval_start_after": "2026-12-24T18:01:59.611671+09:00",
+        "interval_end": "2026-12-24T18:04:35.635705+09:00",
+        "precision": "retrieval window only; exact per-document timestamp not exposed"
+      },
+      "prior_exposure": "NYC-003 prior metadata; original data analysis; history derived from operator and official records",
+      "role": "D",
+      "verification_status": "source statement checked, not independently remeasured",
+      "used_in_model_versions": [],
+      "evaluated_against_model_version": "V0 (read-only)",
+      "relations": [
+        "R08",
+        "R10",
+        "R13",
+        "R14"
+      ],
+      "decision_ids": [
+        "Q1",
+        "Q2"
+      ],
+      "fit": "REPRESENTABLE",
+      "limitations": "回数は効果・費用・方向・時間の証拠ではない。利用者インセンティブによる移動は集計外。",
+      "values": {
+        "baseline_moves_per_bike_year_lower_bound": 100,
+        "2022_moves_per_bike_year": 26
+      },
+      "contradictions": []
+    },
+    {
+      "claim_id": "D08",
+      "source_id": "S04",
+      "source_family": "Comptroller_own_GBFS_capture_JunJul2023_and_operator_monthly_contract_data",
+      "URL": "https://comptroller.nyc.gov/reports/riding-forward-overhauling-citi-bikes-contract-for-better-more-equitable-service/",
+      "locator": "Citi Bike’s Contract and Performance Standards, lines 255–272",
+      "period": "2018-09; 2023-06 to 2023-07",
+      "target": "contract compliance and enforcement",
+      "definition": "2018 reported availability compared with required threshold; 2023 calculated potential penalty under then-applicable criteria",
+      "summary": "2018年9月、貸出可能車57%に対し契約要求90%、市は裁量で罰金を課さなかったと監査報告。2023年夏に再配置基準違反相当額約812千ドルと算定。",
+      "first_exposed_at": {
+        "date_jst": "2026-12-24",
+        "interval_start_after": "2026-12-24T18:01:59.611671+09:00",
+        "interval_end": "2026-12-24T18:04:35.635705+09:00",
+        "precision": "retrieval window only; exact per-document timestamp not exposed"
+      },
+      "prior_exposure": "NYC-003 prior metadata; original data analysis; history derived from operator and official records",
+      "role": "D",
+      "verification_status": "source statement checked, not independently remeasured",
+      "used_in_model_versions": [],
+      "evaluated_against_model_version": "V0 (read-only)",
+      "relations": [
+        "R13",
+        "R14",
+        "R20",
+        "R25"
+      ],
+      "decision_ids": [
+        "Q2",
+        "Q3",
+        "Q5"
+      ],
+      "fit": "LIMITED",
+      "limitations": "契約上の罰則可能額は実際の費用でない。規則と監視、執行、実際の請求に分ける必要。2025のSLAに同じ閾値を外挿しない。",
+      "values": {
+        "2018_AVAIL_reported_pct": 57,
+        "2018_AVAIL_required_pct": 90,
+        "2023_potential_penalty_USD_approx": 812000
+      },
+      "contradictions": []
+    },
+    {
+      "claim_id": "D09",
+      "source_id": "S03",
+      "source_family": "IBO_own_contract_price_analysis_and_operator_monthly_trip_financial_data",
+      "URL": "https://www.ibo.nyc.gov/assets/ibo/downloads/pdf/infrastructure/2025/2025-november-citi-bike-lessons-for-the-future-of-nycs-bike-share.pdf",
+      "locator": "printed pp.1–3,17 (PDF pp.3–5,19); revenue analysis / Figure 11",
+      "period": "2024 ridership/revenue; contract fleet cap 2023→2024",
+      "target": "IBO price mix analysis based on operator trip/monthly reports",
+      "definition": "2024 e-bike fleet share 40%, trip share 66%; e-bike minute fees share of total monthly-report revenue 40%; allowed fleet share 20%→50%",
+      "summary": "電動車は2024年に車両の40%ながら利用の66%。電動車の分課金は総収益の約40%とIBO推計。2024年に契約上の電動車比率上限が20%から50%へ変化。 2024年の年間利用は約4,400万回とIBOが報告。",
+      "first_exposed_at": {
+        "date_jst": "2026-12-24",
+        "interval_start_after": "2026-12-24T18:01:59.611671+09:00",
+        "interval_end": "2026-12-24T18:04:35.635705+09:00",
+        "precision": "retrieval window only; exact per-document timestamp not exposed"
+      },
+      "prior_exposure": "NYC-004 prior metadata; PDF body verified; original government analysis but operator-derived measurements not independent of S04/S08",
+      "role": "D",
+      "verification_status": "source statement checked, not independently remeasured",
+      "used_in_model_versions": [],
+      "evaluated_against_model_version": "V0 (read-only)",
+      "relations": [
+        "R11",
+        "R14",
+        "R15",
+        "R16",
+        "R20",
+        "R24"
+      ],
+      "decision_ids": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q5"
+      ],
+      "fit": "LIMITED",
+      "limitations": "車種・時間・料金プラン・充電状態別に利用、費用、制約を結ぶ必要。推計の分母はIBOによる月次報告分類でS01/S02のGAAPとは別。選好/価格弾力性・限界利益は不明。",
+      "values": {
+        "ebike_fleet_share_pct": 40,
+        "ebike_trip_share_pct": 66,
+        "ebike_per_min_revenue_share_pct_approx": 40,
+        "fleet_cap_2023_pct": 20,
+        "fleet_cap_2024_pct": 50,
+        "trips_2024_m_approx": 44
+      },
+      "contradictions": []
+    },
+    {
+      "claim_id": "D10",
+      "source_id": "S03",
+      "source_family": "IBO_own_contract_price_analysis_and_operator_monthly_trip_financial_data",
+      "URL": "https://www.ibo.nyc.gov/assets/ibo/downloads/pdf/infrastructure/2025/2025-november-citi-bike-lessons-for-the-future-of-nycs-bike-share.pdf",
+      "locator": "printed pp.1–2, pp.4–5; executive summary / History",
+      "period": "2025-11 status, contract expiration 2029-05",
+      "target": "NYC contract and transferable physical/digital assets",
+      "definition": "Lyft owns hardware/software/fleet/docks; future operator would provide/purchase assets, not automatic transfer",
+      "summary": "IBOによると2025年時点の契約は2029年5月満了予定で、車両・ドック・充電設備・ソフト等はLyft所有。運営交代時は設備調達/既存設備買受が必要と指摘。",
+      "first_exposed_at": {
+        "date_jst": "2026-12-24",
+        "interval_start_after": "2026-12-24T18:01:59.611671+09:00",
+        "interval_end": "2026-12-24T18:04:35.635705+09:00",
+        "precision": "retrieval window only; exact per-document timestamp not exposed"
+      },
+      "prior_exposure": "NYC-004 prior metadata; PDF body verified; original government analysis but operator-derived measurements not independent of S04/S08",
+      "role": "D",
+      "verification_status": "source statement checked, not independently remeasured",
+      "used_in_model_versions": [],
+      "evaluated_against_model_version": "V0 (read-only)",
+      "relations": [
+        "R21",
+        "R23",
+        "R25"
+      ],
+      "decision_ids": [
+        "Q4",
+        "Q5"
+      ],
+      "fit": "LIMITED",
+      "limitations": "事業目的は継続しても契約/資産の移行がサービスを制約する。売却価格、移行期間、現行契約全文、実現した移行は未知。",
+      "values": {
+        "contract_expiration_reported": "2029-05"
+      },
+      "contradictions": []
+    },
+    {
+      "claim_id": "D11",
+      "source_id": "S07",
+      "source_family": "NYC_DOT_charging_infrastructure_pilot_announcement",
+      "URL": "https://www.nyc.gov/html/dot/html/pr2025/nyc-dot-ebike-expansion.shtml",
+      "locator": "2025-05-05 release, opening and listed charging station locations",
+      "period": "2024 pilot / 2025-05",
+      "target": "NYC electrified docking pilot",
+      "definition": "two earlier test stations; expansion announced for 13 existing stations",
+      "summary": "従来のバッテリー手動交換を現地ドック充電で代替する試験。2試験拠点に続き既存13拠点を電化する計画を市とLyftが発表。",
+      "first_exposed_at": {
+        "date_jst": "2026-12-24",
+        "interval_start_after": "2026-12-24T18:01:59.611671+09:00",
+        "interval_end": "2026-12-24T18:04:35.635705+09:00",
+        "precision": "retrieval window only; exact per-document timestamp not exposed"
+      },
+      "prior_exposure": "government and operator announcement; distinct from impact evaluation",
+      "role": "D",
+      "verification_status": "source statement checked, not independently remeasured",
+      "used_in_model_versions": [],
+      "evaluated_against_model_version": "V0 (read-only)",
+      "relations": [
+        "R04",
+        "R05",
+        "R13",
+        "R14",
+        "R21",
+        "R20"
+      ],
+      "decision_ids": [
+        "Q1",
+        "Q2",
+        "Q4"
+      ],
+      "fit": "LIMITED",
+      "limitations": "費用/稼働改善は事業者の期待であり介入効果の測定ではない。電池残量、充電可能ドック、交換要員、投資を明示する必要。",
+      "values": {
+        "prior_test_stations": 2,
+        "announced_additional_stations": 13
+      },
+      "contradictions": []
+    },
+    {
+      "claim_id": "D12",
+      "source_id": "S02",
+      "source_family": "operator_year_end_GAAP_and_cash_revenue_share",
+      "URL": "https://www.nyc.gov/html/dot/downloads/pdf/2024-report-bike-share-financial-data.pdf",
+      "locator": "PDF p.3 P&L and direct operating expense summary; notes 1–4",
+      "period": "2024 calendar year",
+      "target": "operator Citi Bike market including Jersey City/Hoboken (issuer says immaterial)",
+      "definition": "USD thousands, GAAP accrual; operating income at market direct operating boundary",
+      "summary": "2024年の収入208,703、直接営業費用201,862、報告営業利益6,841（千ドル）。費用に償却32,040、現場運営89,656、共通R&D等44,379を含む。",
+      "first_exposed_at": {
+        "date_jst": "2026-12-24",
+        "interval_start_after": "2026-12-24T18:01:59.611671+09:00",
+        "interval_end": "2026-12-24T18:04:35.635705+09:00",
+        "precision": "retrieval window only; exact per-document timestamp not exposed"
+      },
+      "prior_exposure": "not on prior catalog; same series as S01",
+      "role": "D",
+      "verification_status": "source statement checked, not independently remeasured",
+      "used_in_model_versions": [],
+      "evaluated_against_model_version": "V0 (read-only)",
+      "relations": [
+        "R18",
+        "R19",
+        "R20",
+        "R21",
+        "R28"
+      ],
+      "decision_ids": [
+        "Q3",
+        "Q4"
+      ],
+      "fit": "LIMITED",
+      "limitations": "会計費用を現金運営支出に写像できない。R&D配賦等、資金支出・減価償却と別。",
+      "values": {
+        "revenue": 208703,
+        "ridership_revenue": 196016,
+        "sponsorship_revenue": 12687,
+        "direct_operating_expenses": 201862,
+        "reported_operating_income": 6841,
+        "expense_items": {
+          "field_operations": 89656,
+          "depreciation": 32040,
+          "spare_parts_inventory": 19010,
+          "customer_support": 4723,
+          "insurance": 10281,
+          "ops_overhead": 1910,
+          "write_offs": -137,
+          "rd_other_support": 44379
+        },
+        "unit": "USD_thousands"
+      },
+      "contradictions": []
+    },
+    {
+      "claim_id": "D13",
+      "source_id": "S01",
+      "source_family": "operator_year_end_GAAP_and_cash_revenue_share",
+      "URL": "https://www.nyc.gov/html/dot/downloads/pdf/2025-report-bike-share-financial-data.pdf",
+      "locator": "PDF p.3 P&L and direct operating expense summary; notes 1–4",
+      "period": "2025 calendar year",
+      "target": "same operator market boundary as D12",
+      "definition": "USD thousands; GAAP accrual, market operating income",
+      "summary": "2025年の収入228,146、直接営業費用203,453、報告営業利益24,692（千ドル）。費用に償却30,112、現場運営87,672、共通R&D等47,234を含む。",
+      "first_exposed_at": {
+        "date_jst": "2026-12-24",
+        "interval_start_after": "2026-12-24T18:01:59.611671+09:00",
+        "interval_end": "2026-12-24T18:04:35.635705+09:00",
+        "precision": "retrieval window only; exact per-document timestamp not exposed"
+      },
+      "prior_exposure": "K-NYC-FIN original now verified; issuer compiles operator-provided report, not independent audit",
+      "role": "D",
+      "verification_status": "source statement checked, not independently remeasured",
+      "used_in_model_versions": [],
+      "evaluated_against_model_version": "V0 (read-only)",
+      "relations": [
+        "R18",
+        "R19",
+        "R20",
+        "R21",
+        "R28"
+      ],
+      "decision_ids": [
+        "Q3",
+        "Q4"
+      ],
+      "fit": "LIMITED",
+      "limitations": "収入−報告費用は24,693で報告利益と1千ドルの差。丸め等の可能性、原因未確認。実入出金ではない。",
+      "values": {
+        "revenue": 228146,
+        "ridership_revenue": 211742,
+        "sponsorship_revenue": 16404,
+        "direct_operating_expenses": 203453,
+        "reported_operating_income": 24692,
+        "expense_items": {
+          "field_operations": 87672,
+          "depreciation": 30112,
+          "spare_parts_inventory": 21310,
+          "customer_support": 4851,
+          "insurance": 10389,
+          "ops_overhead": 1733,
+          "write_offs": 152,
+          "rd_other_support": 47234
+        },
+        "unit": "USD_thousands"
+      },
+      "contradictions": [
+        "2025 displayed totals yield 24,693 vs reported 24,692; no forced reconciliation"
+      ]
+    },
+    {
+      "claim_id": "D14",
+      "source_id": "S01",
+      "source_family": "operator_year_end_GAAP_and_cash_revenue_share",
+      "URL": "https://www.nyc.gov/html/dot/downloads/pdf/2025-report-bike-share-financial-data.pdf",
+      "locator": "PDF p.4 Statement of Ridership Revenue & All Other Revenue; p.2",
+      "period": "2025 calendar year",
+      "target": "NYC city and bike share operator",
+      "definition": "cash basis contract revenue share, graduated rates and other revenue threshold",
+      "summary": "NYC市への収益分配は2025年4,210,873ドル。利用関連収益の一定超過部分に段階料率、その他収益にも閾値超過料率。現金ベースの分配算定とGAAP財務表は整合しない旨を明記。",
+      "first_exposed_at": {
+        "date_jst": "2026-12-24",
+        "interval_start_after": "2026-12-24T18:01:59.611671+09:00",
+        "interval_end": "2026-12-24T18:04:35.635705+09:00",
+        "precision": "retrieval window only; exact per-document timestamp not exposed"
+      },
+      "prior_exposure": "K-NYC-FIN original now verified; issuer compiles operator-provided report, not independent audit",
+      "role": "D",
+      "verification_status": "source statement checked, not independently remeasured",
+      "used_in_model_versions": [],
+      "evaluated_against_model_version": "V0 (read-only)",
+      "relations": [
+        "R17",
+        "R19",
+        "R23",
+        "R25",
+        "R28"
+      ],
+      "decision_ids": [
+        "Q3",
+        "Q4",
+        "Q5"
+      ],
+      "fit": "LIMITED",
+      "limitations": "分配は市からの支援と逆向き。利用収益の区分・現金基準・会計費用への反映を確認するまで営業利益から再控除しない。",
+      "values": {
+        "city_revenue_share_USD": 4210873
+      },
+      "contradictions": []
+    },
+    {
+      "claim_id": "D15",
+      "source_id": "S08",
+      "source_family": "operator_monthly_reports_and_SLA",
+      "URL": "https://mot-marketing-whitelabel-prod.s3.us-east-1.amazonaws.com/nyc/December-2025-Citi-Bike-Monthly-Report.pdf",
+      "locator": "PDF pp.3–4: Ridership, Introduction, Rebalancing Operations",
+      "period": "2025-12",
+      "target": "operator reporting scope (exact city/fleet boundary not reconciled)",
+      "definition": "monthly reported trips, average fleet, staff redistribution and incentives",
+      "summary": "12月に2,140,234回の利用、平均車両32,000台、再配置52,444台と報告。トラック・バン・有人返却・Bike Angelsの利用者インセンティブで再配置。",
+      "first_exposed_at": {
+        "date_jst": "2026-12-24",
+        "interval_start_after": "2026-12-24T18:01:59.611671+09:00",
+        "interval_end": "2026-12-24T18:04:35.635705+09:00",
+        "precision": "retrieval window only; exact per-document timestamp not exposed"
+      },
+      "prior_exposure": "NYC-002 prior metadata; direct operator self-report; operating figures not GAAP",
+      "role": "D",
+      "verification_status": "source statement checked, not independently remeasured",
+      "used_in_model_versions": [],
+      "evaluated_against_model_version": "V0 (read-only)",
+      "relations": [
+        "R07",
+        "R08",
+        "R10",
+        "R13",
+        "R14",
+        "R24"
+      ],
+      "decision_ids": [
+        "Q1",
+        "Q2",
+        "Q6"
+      ],
+      "fit": "LIMITED",
+      "limitations": "利用者が報酬目的で動かす車両は利用中の車と再配置の二重計上を避け、物理フローと動機を別軸にする。報告の平均1.06回/台日と単純計算約2.16の差は分母/定義未確認。",
+      "values": {
+        "trips_month": 2140234,
+        "average_bike_fleet": 32000,
+        "reported_trips_per_bike_day": 1.06,
+        "staff_rebalanced_bicycles": 52444,
+        "days": 31
+      },
+      "contradictions": [
+        "reported 1.06 versus 2,140,234 / 31 / 32,000 = 2.15749; not reconciled, denominator unknown"
+      ]
+    },
+    {
+      "claim_id": "D16",
+      "source_id": "S08",
+      "source_family": "operator_monthly_reports_and_SLA",
+      "URL": "https://mot-marketing-whitelabel-prod.s3.us-east-1.amazonaws.com/nyc/December-2025-Citi-Bike-Monthly-Report.pdf",
+      "locator": "PDF pp.4, 8: Station Maintenance Operations; SLA 9, 10, 11",
+      "period": "2025-12",
+      "target": "operator system/SLA metrics",
+      "definition": "station uptime reported; SLA 9 monthly average fleet sampled daily 11–15; SLA 10/11 marked NA",
+      "summary": "事業者報告の拠点稼働99%、SLA9車両数条件達成率100%。ただしNever-Die拠点と再配置（SLA10/11）はNA。",
+      "first_exposed_at": {
+        "date_jst": "2026-12-24",
+        "interval_start_after": "2026-12-24T18:01:59.611671+09:00",
+        "interval_end": "2026-12-24T18:04:35.635705+09:00",
+        "precision": "retrieval window only; exact per-document timestamp not exposed"
+      },
+      "prior_exposure": "NYC-002 prior metadata; direct operator self-report; operating figures not GAAP",
+      "role": "D",
+      "verification_status": "source statement checked, not independently remeasured",
+      "used_in_model_versions": [],
+      "evaluated_against_model_version": "V0 (read-only)",
+      "relations": [
+        "R05",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R25"
+      ],
+      "decision_ids": [
+        "Q1",
+        "Q2",
+        "Q5",
+        "Q6"
+      ],
+      "fit": "LIMITED",
+      "limitations": "通信稼働/全体車両数と実際の借返可否は異なる。NAを0障害又は100%達成に変換しない。2023の時間帯/基準とは直接比較不可。",
+      "values": {
+        "station_uptime_pct": 99,
+        "SLA9_pct": 100,
+        "SLA10": "NA",
+        "SLA11": "NA"
+      },
+      "contradictions": []
+    }
+  ],
+  "H_status": "RESERVED_NOT_ACCESSED; no actual H allocated, no H confirmation",
+  "not_used_or_attempted": [
+    {
+      "source": "IBO landing page open",
+      "status": "shell only; verified PDF separate representation of same report"
+    },
+    {
+      "source": "NYC-012 Bike Angels current webpage",
+      "status": "opened but not used; historical operator report S08 and Comptroller adequate"
+    },
+    {
+      "source": "NYC-002 monthly reports index, NYC DOT data catalog",
+      "status": "navigation only; the actual December 2025 report S08 used"
+    },
+    {
+      "source": "search result candidates (2025 Q4 quarterly XLSX, 2026 testimony/MMR, 2012 launch announcements etc.)",
+      "status": "not extracted; either period, evidence boundary, or remaining budget; search snippet exposure excludes later claims of unseen information"
+    }
+  ],
+  "source_limit_note": "8 distinct evidentiary documents, 16 claim units; multiple measures within a named event/report/metric are one bounded composite claim. No independent H. Search results briefly surfaced other candidate snippets; only the listed documents support this report. Source family overlap explicitly recorded. External raw data, full documents, licenses and archival hashes not collected."
+}

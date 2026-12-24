@@ -1,0 +1,54 @@
+{
+  "role": "supplemental documentary arithmetic, not original 013-P1 synthetic score or independent H",
+  "plan_sha256": "24fcb3fb359b3bb13d8f593838bca1a393f5c208f0fa0a4bd9d3ff510fa53cb4",
+  "ledger_sha256": "9c31fea2188e978e1028a3d8d6e34f9af87ed7986556877667537d78233b8ddf",
+  "model_hashes_unchanged": true,
+  "ledger_reference_and_budget_checks": "PASS",
+  "source_count": 8,
+  "claim_count": 16,
+  "finance_unit": "USD thousands; operator market including Jersey City/Hoboken, annual accrual; not cash",
+  "finance": {
+    "2024": {
+      "revenue": 208703,
+      "expense": 201862,
+      "reported_operating_income": 6841,
+      "calculated_operating_income": 6841,
+      "reported_minus_calculated": 0,
+      "margin_pct_reported": "3.28",
+      "expense_items_sum": 201862,
+      "expense_excluding_depreciation_NOT_cash": 169822
+    },
+    "2025": {
+      "revenue": 228146,
+      "expense": 203453,
+      "reported_operating_income": 24692,
+      "calculated_operating_income": 24693,
+      "reported_minus_calculated": -1,
+      "margin_pct_reported": "10.82",
+      "expense_items_sum": 203453,
+      "expense_excluding_depreciation_NOT_cash": 173341
+    }
+  },
+  "finance_change_2025_minus_2024": {
+    "revenue": 19443,
+    "expense": 1591,
+    "reported_operating_income": 17851,
+    "calculated_operating_income": 17852
+  },
+  "finance_income_residual_note": "2025 reported income differs by -1 thousand USD from arithmetic on displayed totals; possible rounding; cause not established. No imputing cash opex.",
+  "operator_monthly_diagnostic": {
+    "reported_rides_per_bike_day": 1.06,
+    "simple_ratio": "2.1575",
+    "status": "UNRECONCILED_DEFINITION; not a confirmed reporting error"
+  },
+  "ebike_relative_ride_share_per_fleet_share": "2.91",
+  "ebike_ratio_limitation": "Approximate ratio from rounded annual shares; assumes comparable fleet exposure, not individual preference or profitability.",
+  "not_tested": [
+    "raw station-level conservation",
+    "actual cash and investment recovery",
+    "unmet demand",
+    "causal intervention effect",
+    "independent H",
+    "V1 and ablation"
+  ]
+}

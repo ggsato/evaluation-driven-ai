@@ -84,7 +84,7 @@ python -m eda compare bicycle-rental
 
 この共通インターフェースは、まず具体的なStudyを実施し、他の研究対象にも共通して必要になる機能を見つけた段階で設計します。評価スコアが高ければ新しい知識を獲得したことになる、とは考えません。
 
-M3では、事前固定した条件で最初の事業構造モデルV0を生成し、内部検査を行いました。[初版の事業評価報告書](studies/001-bicycle-rental/reports/M3/013_V0_business_assessment.md) · [研究ロードマップ](ROADMAP.md#m3--事業構造の探求)。現実の証拠によるモデルの照合・改善は未実施です。
+M3では、事前固定した条件で最初の事業構造モデルV0を生成し、内部検査を行いました。[初版の事業評価報告書](studies/001-bicycle-rental/reports/M3/013_V0_business_assessment.md) · [研究ロードマップ](ROADMAP.md#m3--事業構造の探求)。[ニューヨークのCiti BikeによるV0照合](studies/001-bicycle-rental/reports/M3/013_T02_NYC_business_assessment.md) で実際の変遷と構造の不足を整理しました。モデル改訂・独立確認・実介入効果の検証は未実施です。
 
 ## Research
 
