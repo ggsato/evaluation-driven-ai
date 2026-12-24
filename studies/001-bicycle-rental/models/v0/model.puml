@@ -1,0 +1,167 @@
+@startuml V0_operations
+title V0  運用状態と所在（抜粋）
+skinparam shadowing false
+skinparam linetype ortho
+skinparam defaultTextAlignment center
+left to right direction
+package "Micro：拠点・人の希望・イベント" {
+  rectangle "READY\n貸出可能車 (t/t+1)" as READY
+  rectangle "DISABLED\n貸出不能車" as DISABLED
+  rectangle "DEPART\n貸出開始" as DEPART
+  rectangle "ARRIVE\n受理返却" as ARRIVE
+  rectangle "MAINT\n保守状態遷移" as MAINT
+  rectangle "FREE\n返却可能空位置" as FREE
+}
+package "Meso：容量・方向・排他的所在" {
+  rectangle "DOCKS\n占有＋返却可能空位置" as DOCKS
+  rectangle "REBAL\n再配置入出" as REBAL
+  rectangle "STATION_ALL\n全拠点台数" as STATION_ALL
+  rectangle "USER_TRANSIT\n利用者保持中" as USER_TRANSIT
+  rectangle "REBAL_TRANSIT\n再配置運搬中" as REBAL_TRANSIT
+  rectangle "OFFSTATION_MAINT\n拠点外保守" as OFFSTATION_MAINT
+}
+rectangle "R03\n期首・各流量→期末\n保存" as R03 #E5EEF8
+rectangle "R05\n空位置の定義" as R05 #E5EEF8
+rectangle "R06\n同時点集計" as R06 #E5EEF8
+rectangle "R10\n排他的所在の和" as R10 #E5EEF8
+package "Macro" {
+  rectangle "FLEET_TOTAL\n管理車両総数" as FLEET_TOTAL
+}
+READY --> R03 : 期首
+DEPART --> R03 : −
+ARRIVE --> R03 : ＋ 可能車分
+REBAL --> R03 : 入−出 可能車分
+MAINT --> R03 : 復帰−離脱
+R03 --> READY : 期末
+DOCKS --> R05 : ＋
+READY --> R05 : −
+DISABLED --> R05 : −
+R05 --> FREE
+READY --> R06
+DISABLED --> R06
+R06 --> STATION_ALL
+STATION_ALL --> R10
+USER_TRANSIT --> R10
+REBAL_TRANSIT --> R10
+OFFSTATION_MAINT --> R10
+R10 --> FLEET_TOTAL
+note bottom of FLEET_TOTAL
+  Q1・Q2・Q4
+  同時点・同境界で集計。
+  導入/除籍等がない期間は保存。
+end note
+legend bottom
+  正本 model.json の定義・保存則 R03,R05,R06,R10 を表示。
+  R04,R07〜R09（不能車・利用者保持中・運搬中・拠点外保守の各時点連続式）、
+  R01/R02（M0〜M2限定の打切り）、R11〜R13（行動・施策の仮説）は省略。
+  各流量は端点ごと・状態ごとに区別する。矢印は計算上の入力で因果推定ではない。
+endlegend
+@enduml
+
+@startuml V0_business
+title V0  運営収支 / 投資・現金 / 利用者・公共（抜粋）
+skinparam shadowing false
+skinparam linetype ortho
+skinparam defaultTextAlignment center
+left to right direction
+rectangle "USE_REV\n会費以外の利用収入" as USE_REV
+rectangle "MEM_REV\n会員認識収入" as MEM_REV
+rectangle "NONUSER_REV\n非利用者支払の認識収入" as NONUSER_REV
+rectangle "REVENUE\n認識営業収入" as REVENUE
+rectangle "CASH_OPEX\n現金運営費" as CASH_OPEX
+rectangle "DEPR\n減価償却" as DEPR
+rectangle "OP_RESULT\n簡略営業損益" as OP_RESULT
+rectangle "DELTA_OP\n選択肢間損益差" as DELTA_OP
+rectangle "CASH_RECEIPTS\n営業実入金" as CASH_RECEIPTS
+rectangle "CAPEX\n設備支出" as CAPEX
+rectangle "CASH_DIFF\n簡略投資後現金差" as CASH_DIFF
+rectangle "TERMS\n契約制約" as TERMS
+rectangle "RECOVERY\n投資者の回収・資金余力\n未評価" as RECOVERY
+rectangle "HUMAN_CHOICE\n人の手段選択" as HUMAN_CHOICE
+rectangle "UNMET\n借用未成立" as UNMET
+rectangle "RETURN_FAIL\n返却失敗など" as RETURN_FAIL
+rectangle "TARIFF\n料金・会員条件" as TARIFF
+rectangle "USER_VALUE\n利用者価値・負担\n未評価" as USER_VALUE
+rectangle "PUBLIC_VALUE\n公共価値・負担\n未評価" as PUBLIC_VALUE
+rectangle "R18\n認識収入の和" as R18 #E5EEF8
+rectangle "R19\n営業恒等式" as R19 #E5EEF8
+rectangle "R20\n増分恒等式" as R20 #E5EEF8
+rectangle "R22\n現金差恒等式" as R22 #E5EEF8
+rectangle "R23\n回収に関する仮説" as R23 #FFF2D9
+rectangle "R24\n利用者比較の定義" as R24 #E5EEF8
+rectangle "R25\n公共比較の定義" as R25 #E5EEF8
+USE_REV --> R18
+MEM_REV --> R18
+NONUSER_REV --> R18
+R18 --> REVENUE
+REVENUE --> R19 : ＋
+CASH_OPEX --> R19 : −
+DEPR --> R19 : −
+R19 --> OP_RESULT
+REVENUE --> R20 : 差分
+CASH_OPEX --> R20 : 差分
+DEPR --> R20 : 差分
+R20 --> DELTA_OP
+CASH_RECEIPTS --> R22 : ＋
+CASH_OPEX --> R22 : −
+CAPEX --> R22 : −
+R22 --> CASH_DIFF
+CASH_DIFF ..> R23
+TERMS ..> R23
+R23 ..> RECOVERY : 条件付き
+HUMAN_CHOICE --> R24
+UNMET --> R24
+RETURN_FAIL --> R24
+TARIFF --> R24
+R24 --> USER_VALUE
+HUMAN_CHOICE --> R25
+USER_VALUE --> R25
+TERMS --> R25
+NONUSER_REV --> R25 : 公的支払者分と対応
+R25 --> PUBLIC_VALUE
+note bottom of PUBLIC_VALUE
+  公的支援の受取と支出を対応。
+  移転自体を社会純便益に加えない。
+end note
+legend bottom
+  Q1〜Q5。青：定義/会計、黄・破線：未確認の仮説。
+  R14〜R17（追加費用・収入・契約の仮説）、R21（資産・償却の時系列）、
+  R28（認識収入と実入金の突合）は図から省略。
+  R19/R20は認識営業費用と現金運営費が一致する等の簡略条件内。
+  R22は完全な資金繰りではない。四価値を合算しない。
+endlegend
+@enduml
+
+@startuml V0_learning
+title V0  判断と観測の循環 / Q6（抜粋）
+skinparam shadowing false
+skinparam defaultTextAlignment center
+rectangle "Macro\n目的・四価値・契約制約から\n判断課題を選ぶ" as MacroA
+rectangle "Meso\n重要な拠点・時間帯・方向\n供出側と受入側を選ぶ" as MesoA
+rectangle "Micro\n利用者の希望・選択・断念\n貸返状態・作業を観測する" as Micro
+rectangle "Meso\n実際の端点移動・時点別所在\n波及を照合・集計する" as MesoB
+rectangle "Macro\n比較条件と採否を更新し\n次に必要な未知を選ぶ" as MacroB
+MacroA --> MesoA
+MesoA --> Micro
+Micro --> MesoB
+MesoB --> MacroB
+MacroB --> MacroA : 判断価値があれば再循環
+
+rectangle "TRIAL_DIFF\n試行中の成果差" as TRIAL_DIFF
+rectangle "INFO_DIFF\n後続の成果差" as INFO_DIFF
+rectangle "R26\n同一尺度・排他区間で合計" as R26 #E5EEF8
+rectangle "TOTAL_ACTION\n一連の成果差" as TOTAL_ACTION
+TRIAL_DIFF --> R26
+INFO_DIFF --> R26
+R26 --> TOTAL_ACTION
+note right of INFO_DIFF
+  残留効果が分離できない場合は
+  情報の単独因果効果と呼ばない。
+end note
+legend bottom
+  上：意思決定・観測の手順（因果矢印ではない）。
+  下：R26の成果差の分解。R27（評価尺度選定・更新記録）は文章とJSONに委ねる。
+  情報量そのものは金銭便益に加算しない。
+  3図で全変数・全関係を表示していない。完全な範囲と条件は model.json を参照。
+endlegend
+@enduml

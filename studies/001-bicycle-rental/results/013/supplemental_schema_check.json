@@ -1,0 +1,13 @@
+{
+  "role": "post_generation_supplemental_check_not_frozen_score",
+  "checked_at_jst": "2026-12-24T16:22:55.064689+09:00",
+  "jsonschema_version": "4.26.0",
+  "python_version": "3.12.16",
+  "model_sha256": "9880e45a262a69b69824fd236b855349cdcf6042925380b5eb519d69b5a10ef8",
+  "schema_sha256": "8a21e15e3c115a039a0645c9a61789a256c969e39c298a481309504883a66bb8",
+  "status": "PASS",
+  "errors": [],
+  "diagram_rendered": false,
+  "diagram_render_note": "PlantUML CLI unavailable, source preserved; no render claim.",
+  "scope": "JSON Schema format only; not empirical or decision value validation."
+}

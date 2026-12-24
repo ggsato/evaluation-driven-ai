@@ -1,0 +1,112 @@
+{
+  "protocol": "013-P1",
+  "experiment_id": "013",
+  "timestamp_jst": "2026-12-24T11:14:38.154451+09:00",
+  "candidate_existed_at_freeze": false,
+  "source_commit": "dd4ebe501a853195d49d9b9f48339e81d95ed667",
+  "source_tree": "ee3e4124d51482f4a104f6f30d6c83937354c408",
+  "stage": "PRE_GENERATION",
+  "generation_conditions": {
+    "candidate_count": 1,
+    "context": "fresh isolated agent; only listed inputs; no inherited conversation",
+    "model": "inherit active model; exact API snapshot not exposed",
+    "seed": "not_exposed",
+    "temperature": "not_exposed",
+    "token_budget": "not_exposed",
+    "actual_cost": "not_exposed",
+    "time_limit_minutes": 20,
+    "max_variables": 36,
+    "max_relations": 28,
+    "max_complexity_cards": 8,
+    "selection": "none",
+    "external_research": "not_permitted",
+    "evaluation_context": "separate fresh agent plus deterministic checker"
+  },
+  "files": [
+    {
+      "path": "studies/001-bicycle-rental/experiments/013/inputs/task_request.md",
+      "bytes": 1155,
+      "sha256": "63624f6fb9fbfc1e21fb2e614150bab3ab9c37b38cc20e66815a299028f31dd2"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 2804,
+      "sha256": "3ca4fed75f3fc6a713b14374f747741e7f4da3761b540340dbbf68c84cf3f08e"
+    },
+    {
+      "path": "docs/research_principles.md",
+      "bytes": 2713,
+      "sha256": "5afd4fdfa9e05b2a6039c4fa16406232085ea8850eec32a9594a98b71770e58c"
+    },
+    {
+      "path": "studies/001-bicycle-rental/experiments/013_plan.md",
+      "bytes": 10773,
+      "sha256": "4011aa7c58e701e9e3b63d89b9ce0b8b0bed95bc1ef40d8a119a943e8d3ead51"
+    },
+    {
+      "path": "studies/001-bicycle-rental/experiments/013/inputs/prior_knowledge.md",
+      "bytes": 5268,
+      "sha256": "20536a17d2da4b10b92b0555531116939e8d045363e0c31b0ccdc705e9ec1fa1"
+    },
+    {
+      "path": "studies/001-bicycle-rental/experiments/013/inputs/prior_knowledge.json",
+      "bytes": 20164,
+      "sha256": "9b36346a42ab4a5de514fe796bb968f31ba8aa3afedeb6d2cbd77767f520e2bc"
+    },
+    {
+      "path": "studies/001-bicycle-rental/experiments/013/inputs/exposure_ledger.json",
+      "bytes": 5818,
+      "sha256": "a9c54e4df41a510f6089a23888b38d56dce175071f913d84d07778b37ce8d16a"
+    },
+    {
+      "path": "studies/001-bicycle-rental/evaluations/013_protocol.md",
+      "bytes": 9571,
+      "sha256": "33656f24a3f16bfa90ec9d2eb675f330262d9b21b5549f76279141b63d758a6b"
+    },
+    {
+      "path": "studies/001-bicycle-rental/evaluations/013_cases.json",
+      "bytes": 4907,
+      "sha256": "eb7c8e93f77ff627b5213733b05f52502f12cc338c2c401850f8c241765da13a"
+    },
+    {
+      "path": "studies/001-bicycle-rental/evaluations/013_baselines.md",
+      "bytes": 3828,
+      "sha256": "a30a5a488b2e09c6ba68d7eaa9b54a73b61cce3e2c8e931c70ca72c089af5b80"
+    },
+    {
+      "path": "studies/001-bicycle-rental/models/schema/business_model_v1.json",
+      "bytes": 10815,
+      "sha256": "8a21e15e3c115a039a0645c9a61789a256c969e39c298a481309504883a66bb8"
+    },
+    {
+      "path": "studies/001-bicycle-rental/experiments/013/inputs/generator_prompt.md",
+      "bytes": 2608,
+      "sha256": "08c99ba7b729520c94d53caa4ae3af6c86de53f043130043abc71b93c5f570b0"
+    },
+    {
+      "path": "studies/001-bicycle-rental/experiments/013/evaluator_prompt.md",
+      "bytes": 1707,
+      "sha256": "ab16204b6740bc0a72fed51e5ac627036d68ca353766a888cf6601a35c038329"
+    },
+    {
+      "path": "studies/001-bicycle-rental/experiments/013/pre_freeze_notes.md",
+      "bytes": 1742,
+      "sha256": "1aeac3600a2cb9ba1c140e49b9b67d2aa131d8e27b449ac6c1fbfd9835bb4c6a"
+    },
+    {
+      "path": "studies/001-bicycle-rental/experiments/013/freeze_inputs.py",
+      "bytes": 3476,
+      "sha256": "43ef83033608bacb5f4a742c4258153111df92f0ac6432cdc2acaf74621d4d53"
+    },
+    {
+      "path": "studies/001-bicycle-rental/experiments/check013.py",
+      "bytes": 20104,
+      "sha256": "2556339fe75229dced381d36de4239cee1911d988c7da72e44cf707b7401519b"
+    },
+    {
+      "path": "studies/001-bicycle-rental/experiments/013/input_manifest.json",
+      "bytes": 4964,
+      "sha256": "1d0a167bb747a47d25427957ad13dff20bb7db820ecf8d64367d7d8207925889"
+    }
+  ]
+}

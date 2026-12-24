@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "status": "pre_v0_exposure_ledger",
+  "independence_policy": "既知または露出範囲未確認のため初回Hから除外。Kは既知要約、Sはメタデータであり本文の事実証拠ではない。元データ系列の独立性は後続で確認する。",
+  "records": [
+    {
+      "source_id": "NYC-001",
+      "title": "Citi Bike system data",
+      "url": "https://citibikenyc.com/system-data",
+      "role": "S",
+      "prior_exposure": "prior_discussion=true; exact content not verified",
+      "eligible_for_initial_H": false,
+      "verification_status": "pending"
+    },
+    {
+      "source_id": "NYC-002",
+      "title": "Citi Bike operating reports",
+      "url": "https://citibikenyc.com/system-data/operating-reports",
+      "role": "S",
+      "prior_exposure": "prior_discussion=true; exact content not verified",
+      "eligible_for_initial_H": false,
+      "verification_status": "pending"
+    },
+    {
+      "source_id": "NYC-003",
+      "title": "NYC Comptroller — Riding Forward",
+      "url": "https://comptroller.nyc.gov/reports/riding-forward-overhauling-citi-bikes-contract-for-better-more-equitable-service/",
+      "role": "S",
+      "prior_exposure": "prior_discussion=true; exact content not verified",
+      "eligible_for_initial_H": false,
+      "verification_status": "pending"
+    },
+    {
+      "source_id": "NYC-004",
+      "title": "NYC IBO — Citi Bike lessons",
+      "url": "https://www.ibo.nyc.gov/content/publications/2025-november-citi-bike-lessons-for-the-future-of-nycs-bike-share",
+      "role": "S",
+      "prior_exposure": "prior_discussion=true; exact content not verified",
+      "eligible_for_initial_H": false,
+      "verification_status": "pending"
+    },
+    {
+      "source_id": "NYC-005",
+      "title": "NYC Bike Sharing Network Dataset",
+      "url": "https://zenodo.org/records/13846868",
+      "role": "S",
+      "prior_exposure": "prior_discussion=true; exact content not verified",
+      "eligible_for_initial_H": false,
+      "verification_status": "pending"
+    },
+    {
+      "source_id": "NYC-006",
+      "title": "MTA Subway OD",
+      "url": "https://data.ny.gov/Transportation/MTA-Subway-Origin-Destination-Ridership-Estimate-2/y2qv-fytt",
+      "role": "S",
+      "prior_exposure": "prior_discussion=true; exact content not verified",
+      "eligible_for_initial_H": false,
+      "verification_status": "pending"
+    },
+    {
+      "source_id": "NYC-007",
+      "title": "Citywide Mobility Survey",
+      "url": "https://www.nyc.gov/html/dot/html/about/citywide-mobility-survey.shtml",
+      "role": "S",
+      "prior_exposure": "prior_discussion=true; exact content not verified",
+      "eligible_for_initial_H": false,
+      "verification_status": "pending"
+    },
+    {
+      "source_id": "NYC-008",
+      "title": "Census LODES",
+      "url": "https://lehd.ces.census.gov/data/",
+      "role": "S",
+      "prior_exposure": "prior_discussion=true; exact content not verified",
+      "eligible_for_initial_H": false,
+      "verification_status": "pending"
+    },
+    {
+      "source_id": "NYC-009",
+      "title": "TLC Trip Record Data",
+      "url": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+      "role": "S",
+      "prior_exposure": "prior_discussion=true; exact content not verified",
+      "eligible_for_initial_H": false,
+      "verification_status": "pending"
+    },
+    {
+      "source_id": "NYC-010",
+      "title": "DOT Traffic Speeds",
+      "url": "https://data.cityofnewyork.us/Transportation/DOT-Traffic-Speeds-NBE/i4gi-tjb9",
+      "role": "S",
+      "prior_exposure": "prior_discussion=true; exact content not verified",
+      "eligible_for_initial_H": false,
+      "verification_status": "pending"
+    },
+    {
+      "source_id": "NYC-011",
+      "title": "New York Best Practice Model",
+      "url": "https://www.nymtc.org/new-york-best-practice-model-nybpm",
+      "role": "S",
+      "prior_exposure": "prior_discussion=true; exact content not verified",
+      "eligible_for_initial_H": false,
+      "verification_status": "pending"
+    },
+    {
+      "source_id": "NYC-012",
+      "title": "Bike Angels",
+      "url": "https://citibikenyc.com/bike-angels",
+      "role": "S",
+      "prior_exposure": "prior_discussion=true; exact content not verified",
+      "eligible_for_initial_H": false,
+      "verification_status": "pending"
+    },
+    {
+      "source_id": "NYC-013",
+      "title": "Data sharing policy",
+      "url": "https://citibikenyc.com/data-sharing-policy",
+      "role": "S",
+      "prior_exposure": "prior_discussion=true; exact content not verified",
+      "eligible_for_initial_H": false,
+      "verification_status": "pending"
+    },
+    {
+      "source_id": "NYC-014",
+      "title": "Comptroller GBFS code",
+      "url": "https://github.com/NYCComptroller/citi-bike-gbfs",
+      "role": "S",
+      "prior_exposure": "prior_discussion=true; exact content not verified",
+      "eligible_for_initial_H": false,
+      "verification_status": "pending"
+    },
+    {
+      "source_id": "K-CHIBA",
+      "title": "東京大学・三井不動産・OpenStreet — シェアサイクルの「あるべき台数」をデータで導く",
+      "url": "https://www.rcast.u-tokyo.ac.jp/ja/news/report/page_00459.html",
+      "role": "K",
+      "prior_exposure": "M2 repository summary",
+      "eligible_for_initial_H": false,
+      "verification_status": "summary_only"
+    },
+    {
+      "source_id": "K-NYC-FIN",
+      "title": "NYC DOT — 2025 Report on Bike Share Financial Data",
+      "url": "https://www.nyc.gov/html/dot/downloads/pdf/2025-report-bike-share-financial-data.pdf",
+      "role": "K",
+      "prior_exposure": "M2 repository summary",
+      "eligible_for_initial_H": false,
+      "verification_status": "summary_only"
+    }
+  ]
+}

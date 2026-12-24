@@ -1,0 +1,135 @@
+{
+  "protocol": "013-P1",
+  "source_commit": "dd4ebe501a853195d49d9b9f48339e81d95ed667",
+  "source_tree": "ee3e4124d51482f4a104f6f30d6c83937354c408",
+  "generator_input_files": [
+    {
+      "path": "studies/001-bicycle-rental/experiments/013/inputs/task_request.md",
+      "bytes": 1155,
+      "sha256": "63624f6fb9fbfc1e21fb2e614150bab3ab9c37b38cc20e66815a299028f31dd2"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 2804,
+      "sha256": "3ca4fed75f3fc6a713b14374f747741e7f4da3761b540340dbbf68c84cf3f08e"
+    },
+    {
+      "path": "docs/research_principles.md",
+      "bytes": 2713,
+      "sha256": "5afd4fdfa9e05b2a6039c4fa16406232085ea8850eec32a9594a98b71770e58c"
+    },
+    {
+      "path": "studies/001-bicycle-rental/experiments/013_plan.md",
+      "bytes": 10773,
+      "sha256": "4011aa7c58e701e9e3b63d89b9ce0b8b0bed95bc1ef40d8a119a943e8d3ead51"
+    },
+    {
+      "path": "studies/001-bicycle-rental/experiments/013/inputs/prior_knowledge.md",
+      "bytes": 5268,
+      "sha256": "20536a17d2da4b10b92b0555531116939e8d045363e0c31b0ccdc705e9ec1fa1"
+    },
+    {
+      "path": "studies/001-bicycle-rental/experiments/013/inputs/prior_knowledge.json",
+      "bytes": 20164,
+      "sha256": "9b36346a42ab4a5de514fe796bb968f31ba8aa3afedeb6d2cbd77767f520e2bc"
+    },
+    {
+      "path": "studies/001-bicycle-rental/experiments/013/inputs/exposure_ledger.json",
+      "bytes": 5818,
+      "sha256": "a9c54e4df41a510f6089a23888b38d56dce175071f913d84d07778b37ce8d16a"
+    },
+    {
+      "path": "studies/001-bicycle-rental/evaluations/013_protocol.md",
+      "bytes": 9571,
+      "sha256": "33656f24a3f16bfa90ec9d2eb675f330262d9b21b5549f76279141b63d758a6b"
+    },
+    {
+      "path": "studies/001-bicycle-rental/evaluations/013_cases.json",
+      "bytes": 4907,
+      "sha256": "eb7c8e93f77ff627b5213733b05f52502f12cc338c2c401850f8c241765da13a"
+    },
+    {
+      "path": "studies/001-bicycle-rental/evaluations/013_baselines.md",
+      "bytes": 3828,
+      "sha256": "a30a5a488b2e09c6ba68d7eaa9b54a73b61cce3e2c8e931c70ca72c089af5b80"
+    },
+    {
+      "path": "studies/001-bicycle-rental/models/schema/business_model_v1.json",
+      "bytes": 10815,
+      "sha256": "8a21e15e3c115a039a0645c9a61789a256c969e39c298a481309504883a66bb8"
+    },
+    {
+      "path": "studies/001-bicycle-rental/experiments/013/inputs/generator_prompt.md",
+      "bytes": 2608,
+      "sha256": "08c99ba7b729520c94d53caa4ae3af6c86de53f043130043abc71b93c5f570b0"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "ROADMAP.md",
+      "bytes": 9479,
+      "sha256": "f08b8df444443e3271ed003d17e80ed46ee4da1777b3b02b259de89efec95c4f"
+    },
+    {
+      "path": "docs/research_principles.md",
+      "bytes": 2713,
+      "sha256": "5afd4fdfa9e05b2a6039c4fa16406232085ea8850eec32a9594a98b71770e58c"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 2804,
+      "sha256": "3ca4fed75f3fc6a713b14374f747741e7f4da3761b540340dbbf68c84cf3f08e"
+    },
+    {
+      "path": "studies/001-bicycle-rental/README.md",
+      "bytes": 15712,
+      "sha256": "056a0243e73a2ae82b8f71a8545fc15663e820d4430568ac14e67eb8f3ee2cbf"
+    },
+    {
+      "path": "studies/001-bicycle-rental/research_plan.md",
+      "bytes": 8394,
+      "sha256": "da7a704bffb5d1a76bf38e5886b6ad521b2563546174666de14fa70fce7dc231"
+    },
+    {
+      "path": "studies/001-bicycle-rental/research_log.md",
+      "bytes": 16584,
+      "sha256": "93ffab84013bd90bbe79cf04a2cef5987e9be11883b250a64b11d90a18ab4165"
+    },
+    {
+      "path": "studies/001-bicycle-rental/experiments/013_plan.md",
+      "bytes": 2172,
+      "sha256": "53d2f5766da41d26425e9c442e307b3da3743960e1c6612fca3325b47935cf3a"
+    },
+    {
+      "path": "studies/001-bicycle-rental/reports/M0_findings.md",
+      "bytes": 6058,
+      "sha256": "cb1024b11df2929cf7f8c1608f2852ff3c555c350444e0f8f55c42f56da161d2"
+    },
+    {
+      "path": "studies/001-bicycle-rental/reports/M1_summary.md",
+      "bytes": 3440,
+      "sha256": "ce6f689702f2dc7641348bd51ecb16fc1db03d3740b9c2f3d2f4779887ead8c2"
+    },
+    {
+      "path": "studies/001-bicycle-rental/reports/M2_experiment012.md",
+      "bytes": 55125,
+      "sha256": "a0de7c0475e44fcfc485278650157d14225be6663bed644c649a7f915098fbd6"
+    },
+    {
+      "path": "studies/001-bicycle-rental/evidence/source_catalog.json",
+      "bytes": 4133,
+      "sha256": "3e0981eafd016d965a2cf17b39bc8c18425040690294e566c2dc5ce3dffd6fa4"
+    },
+    {
+      "path": "studies/001-bicycle-rental/experiments/experiment012.py",
+      "bytes": 19508,
+      "sha256": "d480b164e5cee09586458bad1fe3fd4201e1d94053214eeab2a8827251d45784"
+    },
+    {
+      "path": "studies/001-bicycle-rental/results/012/manifest.json",
+      "bytes": 2968,
+      "sha256": "de6cf9e3fc364691ab2ab2930212d937291f1f9fe7242e8da90df82b8ab84027"
+    }
+  ],
+  "source_files_note": "baseline Git snapshot; not sent as additional V0 knowledge. Source version of 013_plan.md is the original preparation template, distinct from the fixed detail plan."
+}

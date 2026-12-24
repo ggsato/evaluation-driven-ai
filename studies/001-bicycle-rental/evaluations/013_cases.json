@@ -1,0 +1,157 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "013",
+  "role": "public_synthetic_internal_checks",
+  "independence": "既知の人工検算例。現実の証拠・未見の確認用データではない。",
+  "comparison_tolerance": {
+    "relative": 1e-09,
+    "absolute": 1e-09
+  },
+  "missing_equation_policy": "UNSUPPORTED and nonzero exit; never count as PASS",
+  "fixtures": [
+    {
+      "id": "E01a",
+      "equation_id": "legacy_served",
+      "inputs": {
+        "demand": 6,
+        "capacity": 6
+      },
+      "expected": 6,
+      "output_unit": "rentals",
+      "applicability_note": "M0–M2限定：一期間、返却・補充なし、台数で需要が変わらない。"
+    },
+    {
+      "id": "E01b",
+      "equation_id": "legacy_served",
+      "inputs": {
+        "demand": 11,
+        "capacity": 6
+      },
+      "expected": 6,
+      "output_unit": "rentals",
+      "applicability_note": "同じ観測実績は異なる潜在需要と整合する。"
+    },
+    {
+      "id": "E02a",
+      "equation_id": "legacy_unmet",
+      "inputs": {
+        "demand": 6,
+        "capacity": 6
+      },
+      "expected": 0,
+      "output_unit": "requests",
+      "applicability_note": "人工真値を与えた計算例。現実の貸出履歴から未充足人数を特定したものではない。"
+    },
+    {
+      "id": "E02b",
+      "equation_id": "legacy_unmet",
+      "inputs": {
+        "demand": 11,
+        "capacity": 6
+      },
+      "expected": 5,
+      "output_unit": "requests",
+      "applicability_note": "人工真値を与えた計算例。"
+    },
+    {
+      "id": "E03",
+      "equation_id": "station_ready_balance",
+      "inputs": {
+        "start": 5,
+        "arrivals": 3,
+        "departures": 4,
+        "rebal_in": 2,
+        "rebal_out": 1,
+        "maint_out": 1,
+        "maint_in": 0
+      },
+      "expected": 4,
+      "output_unit": "bikes",
+      "applicability_note": "同一拠点・同一期間、各入出フローを排他的に数える。arrivals/departuresは利用者移動。"
+    },
+    {
+      "id": "E04",
+      "equation_id": "free_docks",
+      "inputs": {
+        "docks": 10,
+        "ready": 5,
+        "disabled_at_station": 2
+      },
+      "expected": 3,
+      "output_unit": "docks",
+      "applicability_note": "故障車もドックを占有する。利用可能ドック数を別に定義し、この例では全10ドックが物理的に利用可能。"
+    },
+    {
+      "id": "E05",
+      "equation_id": "fleet_total",
+      "inputs": {
+        "station_all": 8,
+        "user_transit": 2,
+        "rebal_transit": 1,
+        "offstation_maintenance": 2
+      },
+      "expected": 13,
+      "output_unit": "bikes",
+      "applicability_note": "同一時点・同一管理境界の排他的な所在区分。station_allには拠点にある故障車を含む。"
+    },
+    {
+      "id": "E06",
+      "equation_id": "operating_result",
+      "inputs": {
+        "recognized_revenue": 2100,
+        "cash_opex": 1500,
+        "depreciation": 300
+      },
+      "expected": 300,
+      "output_unit": "currency/period",
+      "applicability_note": "簡略例：cash_opexが当期の減価償却以外の営業費用に一致し、引当等の他の非現金項目はない。"
+    },
+    {
+      "id": "E07",
+      "equation_id": "simplified_cash_balance",
+      "inputs": {
+        "cash_receipts": 2100,
+        "cash_opex": 1500,
+        "capex": 900
+      },
+      "expected": -300,
+      "output_unit": "currency/period",
+      "applicability_note": "簡略例：財務活動・税・運転資本変動・他の資産売買は除外。実事業の完全なキャッシュフローではない。"
+    },
+    {
+      "id": "E08a",
+      "equation_id": "incremental_operating_result",
+      "inputs": {
+        "delta_revenue": 0,
+        "delta_cash_opex": 100,
+        "delta_depreciation": 0
+      },
+      "expected": -100,
+      "output_unit": "currency/period",
+      "applicability_note": "同じ会計境界・期間の差分。貸出が増えても認識収入が増えるとは限らない。"
+    },
+    {
+      "id": "E08b",
+      "equation_id": "incremental_operating_result",
+      "inputs": {
+        "delta_revenue": 200,
+        "delta_cash_opex": 100,
+        "delta_depreciation": 0
+      },
+      "expected": 100,
+      "output_unit": "currency/period",
+      "applicability_note": "同じ会計境界・期間の差分。入力は人工例で、料金変更の因果効果を示さない。"
+    },
+    {
+      "id": "E09",
+      "equation_id": "total_action_value",
+      "inputs": {
+        "operating_difference": -500,
+        "information_use_difference": 0
+      },
+      "expected": -500,
+      "output_unit": "currency/horizon",
+      "applicability_note": "比較対象を共通にした排他的期間・効果の分解。情報獲得量自体は金銭便益に加算しない。"
+    }
+  ]
+}

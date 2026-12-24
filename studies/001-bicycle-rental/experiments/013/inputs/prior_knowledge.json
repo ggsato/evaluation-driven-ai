@@ -1,0 +1,460 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "dd4ebe501a853195d49d9b9f48339e81d95ed667",
+  "as_of": "2026-12-24",
+  "timezone": "Asia/Tokyo",
+  "freeze_status": "included_in_parent_manifest_at_freeze",
+  "runtime_timestamp": null,
+  "provenance": "Read from repository at source_commit. No external browsing or numerical experiment rerun for this input pack.",
+  "evidence_types": {
+    "artificial_result": "既存の人工実験での観測・計算結果",
+    "research_lesson": "研究上の定義・方法・教訓・台帳メタデータ",
+    "prior_external_summary": "既存報告に含まれる以前調べた外部資料の要約"
+  },
+  "common_limits": [
+    "M0〜M2の市場は一地点、日中返却・補充なし、毎日初期在庫を用意、1人1件、需要は台数で変わらない。",
+    "M1は同じ200日の静的再観測。M2は独立・同分布の人工需要で、新しい過去200日と将来400日を生成。",
+    "M2の100円/貸出は人工の価値で、実事業の売上単価・限界利益ではない。純価値も現実の会計利益ではない。",
+    "M2では台数変更の一時費用、直接調査費用、割引率を0と仮定。",
+    "M0〜M2からAI・GEPA・Totsuの実事業上の優位性を主張しない。M2正式比較ではこれらを使用していない。",
+    "この入力の整理は既存報告の読取りであり、過去の全実験の再実行・再検算ではない。",
+    "事前学習や過去対話による知識は排除できず、V0を未知の歴史の予測実験と呼ばない。"
+  ],
+  "knowledge": [
+    {
+      "id": "K00",
+      "evidence_type": "research_lesson",
+      "summary": "目的・最終成果物を引き継ぐ。",
+      "sources": [
+        {
+          "path": "studies/001-bicycle-rental/experiments/013_plan.md",
+          "section": "Purpose / Output"
+        },
+        {
+          "path": "studies/001-bicycle-rental/README.md",
+          "section": "M3 — 事業構造の探求"
+        }
+      ],
+      "limits": [
+        "モデルの作成自体を目的にしない。"
+      ],
+      "purpose": "自転車レンタル事業を良くするために、何を改善すべきかを明らかにする。",
+      "output": "何を改善すべきか、その理由と根拠を説明した事業評価報告書。モデルはそのための手段とする。",
+      "claim_kind": "research_definition"
+    },
+    {
+      "id": "K01",
+      "evidence_type": "artificial_result",
+      "summary": "同じ貸出実績と整合しても潜在需要・追加配置の効果が異なる仮説が存在する。",
+      "sources": [
+        {
+          "path": "studies/001-bicycle-rental/README.md",
+          "section": "2. 人工市場と観測データ / 3. 仮説を考える / 4. 仮説を評価する"
+        },
+        {
+          "path": "studies/001-bicycle-rental/reports/M0_findings.md",
+          "section": "1. 観測された貸出実績だけでは潜在需要が分からない"
+        }
+      ],
+      "limits": [
+        "T01は人工の実績で、唯一の真値を設定していない。",
+        "観測との整合は現実の因果関係の証明ではない。"
+      ],
+      "values": {
+        "capacity_bikes": 6,
+        "days": 200,
+        "rentals": 1129,
+        "mean_rentals_per_day": 5.645,
+        "sold_out_days": 162
+      }
+    },
+    {
+      "id": "K02",
+      "evidence_type": "research_lesson",
+      "summary": "008の厳密平均スコアは元の指示75%からGEPA改善後100%。初期出力の数値型だけを事後補正すると初期指示も100%となる。",
+      "sources": [
+        {
+          "path": "studies/001-bicycle-rental/reports/M0_findings.md",
+          "section": "4. スコアの改善と能力の改善は異なる"
+        }
+      ],
+      "limits": [
+        "仮説生成能力自体の向上を示さない。",
+        "数値型補正は事後診断であり、元の固定評価を変更したものではない。",
+        "ライブ推論・GEPA探索の再現ではなく、保存済み評価のオフライン再計算。"
+      ]
+    },
+    {
+      "id": "K03",
+      "evidence_type": "artificial_result",
+      "summary": "追加観測で未充足人数の可能範囲は狭まる場合があるが、全部の未知が解消するとは限らない。",
+      "sources": [
+        {
+          "path": "studies/001-bicycle-rental/README.md",
+          "section": "M1 のまとめ — 対象について学んだこと"
+        },
+        {
+          "path": "studies/001-bicycle-rental/reports/M2_experiment012.md",
+          "section": "2. M1の振り返り：同じ200日間なら何が分かったか"
+        }
+      ],
+      "limits": [
+        "人数は6台配置時の200日間の延べ未充足人数。",
+        "1日最大11人は人工仮定で、観測から判明した上限ではない。",
+        "7台・8台を順次観測したのではなく、同じ200日の一回の再観測である。",
+        "同じ需要を再観測できる条件は現実にそのまま適用できない。"
+      ],
+      "values": {
+        "assumed_max_daily_demand": 11,
+        "initial_unserved_range": [
+          0,
+          810
+        ],
+        "C03_after_capacity8_unserved_range": [
+          244,
+          580
+        ],
+        "C03_added_rentals_capacity8": 244
+      }
+    },
+    {
+      "id": "K04",
+      "evidence_type": "research_lesson",
+      "summary": "011では知識更新の項目を明示する条件で正しい最終範囲は従来2/4から4/4。全更新項目の正解は3/4だった。",
+      "sources": [
+        {
+          "path": "studies/001-bicycle-rental/reports/M1_summary.md",
+          "section": "方法について学んだこと"
+        },
+        {
+          "path": "studies/001-bicycle-rental/README.md",
+          "section": "M1 のまとめ — 方法について学んだこと / 評価対象を分ける"
+        }
+      ],
+      "limits": [
+        "観測を固定した回答方法の比較で、市場の新しい観測事実の獲得ではない。",
+        "反復による検証は未実施で、一般的なAI優位性を示さない。",
+        "最終値が正しくても、根拠や以前の回答の評価が誤る場合がある。"
+      ]
+    },
+    {
+      "id": "K05",
+      "evidence_type": "research_lesson",
+      "summary": "一つの事業行動が成果と情報を同時に生む。試行中の運用価値と、得た情報を次の判断で使った実績差を分ける。",
+      "sources": [
+        {
+          "path": "studies/001-bicycle-rental/reports/M2_experiment012.md",
+          "section": "1. 研究の問い / 5. M2で測る三つの価値 / 10. 何を学んだか"
+        }
+      ],
+      "limits": [
+        "知識、判断、費用を含む総成果は別の評価対象。",
+        "試行方法・観測期間を実行前に最適選択する方法は未完成。"
+      ]
+    },
+    {
+      "id": "K06",
+      "evidence_type": "artificial_result",
+      "summary": "C03の一経路では、8台200日試行で不確実性が減っても、次の判断は7台のままで、判断固定に比べ総成果が減った。",
+      "sources": [
+        {
+          "path": "studies/001-bicycle-rental/reports/M2_experiment012.md",
+          "section": "4. M1の延長：一つの経路で固定運用と200日間の試行を比べる / 5. M2で測る三つの価値"
+        }
+      ],
+      "limits": [
+        "C03、市場seed 20261222、反復0の一経路。",
+        "最大後悔は区間内の最悪差で、期待損失・実績差とは異なる。",
+        "100円/貸出、60円/台日は人工の評価条件。"
+      ],
+      "values": {
+        "trial_capacity": 8,
+        "trial_days": 200,
+        "evaluation_days": 400,
+        "maximum_regret_yen_per_day_before": 60,
+        "maximum_regret_yen_per_day_after": 14.22,
+        "post_trial_capacity": 7,
+        "net_value_difference_vs_frozen_yen": -500
+      }
+    },
+    {
+      "id": "K07",
+      "evidence_type": "artificial_result",
+      "summary": "C02では7台・8台の200日試行がともに全30経路で6台に修正したが、途中の費用により事業成果は異なった。",
+      "sources": [
+        {
+          "path": "studies/001-bicycle-rental/reports/M2_experiment012.md",
+          "section": "7.1 まず200日の試行で比較する / 7.2 何が価値を生んだか"
+        }
+      ],
+      "limits": [
+        "貸出価値100円、台日費用60円、将来400日での人工比較。",
+        "各差は同じ需要経路のfrozenに対する30経路平均で、実事業の利益ではない。"
+      ],
+      "values": {
+        "paths": 30,
+        "trial_days": 200,
+        "final_capacity_all_paths": 6,
+        "trial7_mean_gain_vs_frozen_yen": 11200,
+        "trial8_mean_gain_vs_frozen_yen": -800
+      }
+    },
+    {
+      "id": "K08",
+      "evidence_type": "artificial_result",
+      "summary": "C01、費用90円では、選択可能な最良の6台でも平均純価値はマイナスだった。",
+      "sources": [
+        {
+          "path": "studies/001-bicycle-rental/reports/M2_experiment012.md",
+          "section": "9. 同じ市場でも配置費用が変わると、判断方法の成果はどう変わるか？"
+        }
+      ],
+      "limits": [
+        "選択肢は6〜8台。6台未満の削減・撤退・地点間再配置を含まない。",
+        "選択肢内の最良は、事業全体の最適解や継続の妥当性を意味しない。"
+      ],
+      "values": {
+        "cost_yen_per_bike_day": 90,
+        "best_allowed_capacity": 6,
+        "mean_net_value_yen": -46153.3
+      }
+    },
+    {
+      "id": "K09",
+      "evidence_type": "research_lesson",
+      "summary": "共通需要経路で比較し、観測から得た区間内の最大後悔、真の分布に基づく期待損失、実際の運用成果差を区別した。",
+      "sources": [
+        {
+          "path": "studies/001-bicycle-rental/reports/M2_experiment012.md",
+          "section": "5. M2で測る三つの価値 / 10. 何を学んだか — 評価方法について分かったこと / 付録A"
+        }
+      ],
+      "limits": [
+        "真の分布・未来需要は評価側だけが知り、意思決定側へ与えない。",
+        "oracleは真の分布に対する最良固定台数で、毎日の未来予知ではない。",
+        "95%水準は単一経路・単一方策内の逐次判断用で、5,040比較全体の同時保証ではない。",
+        "A/B/Cの実績差は厳密な事前情報価値ではない。adaptiveのBはCの終了時点を借りた反実仮想で独立方策ではない。"
+      ]
+    },
+    {
+      "id": "K10",
+      "evidence_type": "research_lesson",
+      "summary": "局所判断の詳細な評価だけでは、事業全体で何を優先して改善すべきかは分からない。",
+      "sources": [
+        {
+          "path": "studies/001-bicycle-rental/reports/M2_experiment012.md",
+          "section": "10. 何を学んだか — 評価を増やす前に、解決する問題を選ぶ"
+        },
+        {
+          "path": "studies/001-bicycle-rental/experiments/013_plan.md",
+          "section": "基準コミットのDesign requirements（改訂前）",
+          "revision": "dd4ebe501a853195d49d9b9f48339e81d95ed667"
+        }
+      ],
+      "limits": [
+        "研究レビューから得た教訓で、実世界の因果検証結果ではない。",
+        "拠点間の相互作用があるため局所の改善額を拠点数で掛け合わせない。",
+        "Macro・Meso・Microの往復で、追加要素が判断に何をもたらすか評価する。"
+      ]
+    },
+    {
+      "id": "K-CHIBA",
+      "evidence_type": "prior_external_summary",
+      "summary": "M2報告は、千葉市の実証研究で時間帯別目標台数と優先順位を提示し、具体的再配置を現場スタッフの裁量に委ねたと記す。2週間の実証で再配置1台当たりの機会損失回避が向上した。",
+      "sources": [
+        {
+          "path": "studies/001-bicycle-rental/reports/M2_experiment012.md",
+          "section": "10. 現実の事業から得たヒント（実験012とは別の参考調査）"
+        },
+        {
+          "path": "studies/001-bicycle-rental/research_log.md",
+          "section": "2026-12-23 — M2完了・M3への移行"
+        }
+      ],
+      "limits": [
+        "今回確認したのはリポジトリ内の要約であり、外部原文を再取得していない。",
+        "利益改善額・人件費の変化は断定できない。",
+        "この既知要約を独立した未知の確認用証拠として再利用しない。"
+      ],
+      "external_source": {
+        "title": "東京大学・三井不動産・OpenStreet — シェアサイクルの「あるべき台数」をデータで導く",
+        "url": "https://www.rcast.u-tokyo.ac.jp/ja/news/report/page_00459.html",
+        "date_as_recorded": "2026-08-20"
+      },
+      "exposure": "repository_summary_only_in_this_run",
+      "original_reverified_in_this_run": false
+    },
+    {
+      "id": "K-NYC-FIN",
+      "evidence_type": "prior_external_summary",
+      "summary": "M2報告は、Citi Bikeの2025年財務報告に利用関連収入、スポンサー収入、保守・充電・再配置を含む運用費、減価償却が記録されていると記す。",
+      "sources": [
+        {
+          "path": "studies/001-bicycle-rental/reports/M2_experiment012.md",
+          "section": "10. 現実の事業から得たヒント（実験012とは別の参考調査）"
+        },
+        {
+          "path": "studies/001-bicycle-rental/research_log.md",
+          "section": "2026-12-23 — M2完了・M3への移行"
+        }
+      ],
+      "limits": [
+        "今回確認したのはリポジトリ内の要約であり、外部原文を再取得していない。",
+        "金額、会計境界、契約や公的支援の詳細はこの要約から補完しない。",
+        "この既知要約を独立した未知の確認用証拠として再利用しない。"
+      ],
+      "external_source": {
+        "title": "NYC DOT — 2025 Report on Bike Share Financial Data",
+        "url": "https://www.nyc.gov/html/dot/downloads/pdf/2025-report-bike-share-financial-data.pdf"
+      },
+      "exposure": "repository_summary_only_in_this_run",
+      "original_reverified_in_this_run": false
+    },
+    {
+      "id": "K-CATALOG",
+      "evidence_type": "research_lesson",
+      "summary": "出典候補14件の題名・URL・話題が台帳にあり、以前の議論で言及されたと記録されている。資料本文の主張はここから推測しない。",
+      "sources": [
+        {
+          "path": "studies/001-bicycle-rental/evidence/source_catalog.json",
+          "section": "sources: NYC-001〜NYC-014"
+        }
+      ],
+      "limits": [
+        "全件prior_discussion=true、verification_status=pending、role=unassigned。",
+        "題名・URLを知っていることと本文全体を確認したことは別。",
+        "候補台帳の存在を、記載資料の内容が検証済みである証拠として扱わない。"
+      ],
+      "claim_kind": "source_catalog_metadata_only",
+      "sources_metadata": [
+        {
+          "id": "NYC-001",
+          "title": "Citi Bike system data",
+          "url": "https://citibikenyc.com/system-data",
+          "topic": "貸出履歴・GBFS",
+          "prior_discussion": true,
+          "verification_status": "pending",
+          "role": "unassigned"
+        },
+        {
+          "id": "NYC-002",
+          "title": "Citi Bike operating reports",
+          "url": "https://citibikenyc.com/system-data/operating-reports",
+          "topic": "運営実績",
+          "prior_discussion": true,
+          "verification_status": "pending",
+          "role": "unassigned"
+        },
+        {
+          "id": "NYC-003",
+          "title": "NYC Comptroller — Riding Forward",
+          "url": "https://comptroller.nyc.gov/reports/riding-forward-overhauling-citi-bikes-contract-for-better-more-equitable-service/",
+          "topic": "独立事業評価",
+          "prior_discussion": true,
+          "verification_status": "pending",
+          "role": "unassigned"
+        },
+        {
+          "id": "NYC-004",
+          "title": "NYC IBO — Citi Bike lessons",
+          "url": "https://www.ibo.nyc.gov/content/publications/2025-november-citi-bike-lessons-for-the-future-of-nycs-bike-share",
+          "topic": "財務・都市比較",
+          "prior_discussion": true,
+          "verification_status": "pending",
+          "role": "unassigned"
+        },
+        {
+          "id": "NYC-005",
+          "title": "NYC Bike Sharing Network Dataset",
+          "url": "https://zenodo.org/records/13846868",
+          "topic": "在庫・OD",
+          "prior_discussion": true,
+          "verification_status": "pending",
+          "role": "unassigned"
+        },
+        {
+          "id": "NYC-006",
+          "title": "MTA Subway OD",
+          "url": "https://data.ny.gov/Transportation/MTA-Subway-Origin-Destination-Ridership-Estimate-2/y2qv-fytt",
+          "topic": "地下鉄OD推定",
+          "prior_discussion": true,
+          "verification_status": "pending",
+          "role": "unassigned"
+        },
+        {
+          "id": "NYC-007",
+          "title": "Citywide Mobility Survey",
+          "url": "https://www.nyc.gov/html/dot/html/about/citywide-mobility-survey.shtml",
+          "topic": "移動行動",
+          "prior_discussion": true,
+          "verification_status": "pending",
+          "role": "unassigned"
+        },
+        {
+          "id": "NYC-008",
+          "title": "Census LODES",
+          "url": "https://lehd.ces.census.gov/data/",
+          "topic": "居住地・勤務地",
+          "prior_discussion": true,
+          "verification_status": "pending",
+          "role": "unassigned"
+        },
+        {
+          "id": "NYC-009",
+          "title": "TLC Trip Record Data",
+          "url": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+          "topic": "タクシー・配車",
+          "prior_discussion": true,
+          "verification_status": "pending",
+          "role": "unassigned"
+        },
+        {
+          "id": "NYC-010",
+          "title": "DOT Traffic Speeds",
+          "url": "https://data.cityofnewyork.us/Transportation/DOT-Traffic-Speeds-NBE/i4gi-tjb9",
+          "topic": "道路速度",
+          "prior_discussion": true,
+          "verification_status": "pending",
+          "role": "unassigned"
+        },
+        {
+          "id": "NYC-011",
+          "title": "New York Best Practice Model",
+          "url": "https://www.nymtc.org/new-york-best-practice-model-nybpm",
+          "topic": "都市交通モデル",
+          "prior_discussion": true,
+          "verification_status": "pending",
+          "role": "unassigned"
+        },
+        {
+          "id": "NYC-012",
+          "title": "Bike Angels",
+          "url": "https://citibikenyc.com/bike-angels",
+          "topic": "利用者による再配置",
+          "prior_discussion": true,
+          "verification_status": "pending",
+          "role": "unassigned"
+        },
+        {
+          "id": "NYC-013",
+          "title": "Data sharing policy",
+          "url": "https://citibikenyc.com/data-sharing-policy",
+          "topic": "利用条件",
+          "prior_discussion": true,
+          "verification_status": "pending",
+          "role": "unassigned"
+        },
+        {
+          "id": "NYC-014",
+          "title": "Comptroller GBFS code",
+          "url": "https://github.com/NYCComptroller/citi-bike-gbfs",
+          "topic": "在庫収集コード",
+          "prior_discussion": true,
+          "verification_status": "pending",
+          "role": "unassigned"
+        }
+      ]
+    }
+  ],
+  "runtime_timestamp_note": "実際の固定時刻はfreeze.json。原本はrecovery ZIPに保全済み。"
+}

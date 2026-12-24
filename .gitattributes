@@ -8,3 +8,14 @@ studies/001-bicycle-rental/results/009/**/*.json -text whitespace=cr-at-eol
 studies/001-bicycle-rental/results/010/**/*.json -text whitespace=cr-at-eol
 studies/001-bicycle-rental/experiments/experiment011.py -text whitespace=cr-at-eol
 studies/001-bicycle-rental/results/011/**/*.json -text whitespace=cr-at-eol
+
+# Experiment 013: fixed input/evaluation bytes and sealed V0/results are hashed.
+AGENTS.md -text
+docs/research_principles.md -text
+studies/001-bicycle-rental/experiments/013_plan.md -text
+studies/001-bicycle-rental/experiments/013/** -text
+studies/001-bicycle-rental/experiments/check013.py -text
+studies/001-bicycle-rental/evaluations/013* -text
+studies/001-bicycle-rental/models/schema/business_model_v1.json -text
+studies/001-bicycle-rental/models/v0/model.* -text
+studies/001-bicycle-rental/results/013/** -text

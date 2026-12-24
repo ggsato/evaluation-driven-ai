@@ -139,3 +139,13 @@ $labPython = ".\.venv\Scripts\python.exe"
 保存済みソースと結果は [results/prior](../results/prior/) のmanifestで追跡する。実際の研究結果は [M0報告書](../reports/M0_findings.md)、[008の分析](008_findings.md) を参照。
 
 新規実験は実験009以降の研究計画を合意してから追加する。
+
+## Experiment 013-P1 — V0事業構造モデル
+
+[実験条件](013_plan.md) と [固定記録](013/freeze.json)。V0の原本、検算・独立AI評価、報告書を保全する。リポジトリのルートで次を実行すると、固定ファイル照合・形式参照・公開人工ケースを再検査できる。
+
+```bash
+python studies/001-bicycle-rental/experiments/check013.py
+```
+
+現実の証拠評価や事業価値の検証を実行するコマンドではない。V0を再生成しない。

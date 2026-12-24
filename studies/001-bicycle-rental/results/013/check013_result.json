@@ -1,0 +1,109 @@
+{
+  "experiment_id": "013",
+  "checker_version": "1.0",
+  "overall_status": "PASS",
+  "scope": "format_references_freeze_and_public_synthetic_fixtures_only",
+  "empirical_validation": "NOT_PERFORMED",
+  "business_value_validation": "NOT_PERFORMED",
+  "freeze": {
+    "status": "PASS",
+    "checked_files": 17,
+    "errors": [],
+    "note": "Checks current bytes against the manifest; chronology requires the separate freeze/run record."
+  },
+  "structure": {
+    "status": "PASS",
+    "errors": []
+  },
+  "fixtures": [
+    {
+      "id": "E01a",
+      "equation_id": "legacy_served",
+      "status": "PASS",
+      "actual": 6,
+      "expected": 6
+    },
+    {
+      "id": "E01b",
+      "equation_id": "legacy_served",
+      "status": "PASS",
+      "actual": 6,
+      "expected": 6
+    },
+    {
+      "id": "E02a",
+      "equation_id": "legacy_unmet",
+      "status": "PASS",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "E02b",
+      "equation_id": "legacy_unmet",
+      "status": "PASS",
+      "actual": 5,
+      "expected": 5
+    },
+    {
+      "id": "E03",
+      "equation_id": "station_ready_balance",
+      "status": "PASS",
+      "actual": 4,
+      "expected": 4
+    },
+    {
+      "id": "E04",
+      "equation_id": "free_docks",
+      "status": "PASS",
+      "actual": 3,
+      "expected": 3
+    },
+    {
+      "id": "E05",
+      "equation_id": "fleet_total",
+      "status": "PASS",
+      "actual": 13,
+      "expected": 13
+    },
+    {
+      "id": "E06",
+      "equation_id": "operating_result",
+      "status": "PASS",
+      "actual": 300,
+      "expected": 300
+    },
+    {
+      "id": "E07",
+      "equation_id": "simplified_cash_balance",
+      "status": "PASS",
+      "actual": -300,
+      "expected": -300
+    },
+    {
+      "id": "E08a",
+      "equation_id": "incremental_operating_result",
+      "status": "PASS",
+      "actual": -100,
+      "expected": -100
+    },
+    {
+      "id": "E08b",
+      "equation_id": "incremental_operating_result",
+      "status": "PASS",
+      "actual": 100,
+      "expected": 100
+    },
+    {
+      "id": "E09",
+      "equation_id": "total_action_value",
+      "status": "PASS",
+      "actual": -500,
+      "expected": -500
+    }
+  ],
+  "fixture_summary": {
+    "PASS": 12,
+    "FAIL": 0,
+    "UNSUPPORTED": 0
+  }
+}

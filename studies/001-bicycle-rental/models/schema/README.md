@@ -1,3 +1,5 @@
-# Schema — reserved
+# Business model schema
 
-詳細設計で変数・関係・単位・粒度・仮定・証拠参照・評価状態・介入・判断の表現と検証規則を決める。現時点では未確定。
+[business_model_v1.json](business_model_v1.json) は事前固定したV0の構造形式。検査するのは型、必須項目、列挙値、規模など。ID参照と凍結・人工検算は [check013.py](../../experiments/check013.py) で確認する。
+
+Schema合格は関係の意味・実市場の因果・事業価値を検証したことにはならない。次の版では必要性と互換性を記録し、原本を変えない。
