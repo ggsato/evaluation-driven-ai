@@ -1,0 +1,83 @@
+{
+  "protocol": "013-P1 / M3-T03a: V1 and controlled structural comparison",
+  "baseline_remote_commit": "73e5539b45c4f504fe72dd0a009d93653fc90ad8",
+  "baseline_tree": "49e232ad9ece884a9b3db09b1c564071f0e3d8bc",
+  "baseline_local_snapshot": "5b657028a19020795e12b63a0932f1de3fba13fa",
+  "plan": {
+    "frozen_at": "2026-12-24T18:38:10.510094+09:00",
+    "sha256": "e81e069940908af6f7b37d0cd60fed559311403eacfdbbad3baf33ddcf80685b",
+    "local_commit": "cfb7ae685b7515c127f9fbbcd0577ecadb287218"
+  },
+  "candidate": {
+    "id": "V1",
+    "count": 1,
+    "sealed_at": "2026-12-24T18:41:00.360639+09:00",
+    "seal_sha256": "46eecaefbba7d20046e1846c4409cc040703b1e52cb5ca1a649db9aef1c6dad4",
+    "local_commit": "b8173d0f1eabe5f1d8c58847afebd8f34b298418",
+    "original_bytes": {
+      "studies/001-bicycle-rental/models/v1/revision_delta.json": "bf1231af0165efb0467c528ca5324cebe8f8df7acef0e7f887fb94f4eee48806",
+      "studies/001-bicycle-rental/models/v1/model.json": "f29a5ce587175511c36148af8d138d662dd07fb5e2a36dc019788823a871c082",
+      "studies/001-bicycle-rental/models/v1/model.md": "b3c29e4952038ee9349303cea18b6fe8a9fd9dc3739f17fce22b12f154d01f22",
+      "studies/001-bicycle-rental/models/v1/model.puml": "fca42db4ecf14830685acd392b9fe0a80ce3b15785fcd2a3a4fde333b8565060",
+      "studies/001-bicycle-rental/models/schema/business_model_revision_v1.json": "5b75e1902e8291cc64dd7612add9e225ef0680a4389e30c9b909c237aa8e6252",
+      "studies/001-bicycle-rental/experiments/013_t03/materialize_v1.py": "1242a3ed8fdfad003ee179695f0a69c04d121bb797acb952aef62bf0d964b974"
+    }
+  },
+  "comparison_completed_at": "2026-12-24T18:46:03.675095+09:00",
+  "input_access": {
+    "D_sources_reused": 8,
+    "D_claims_reused": 16,
+    "D_sources_added": 0,
+    "D_claims_added": 0,
+    "H_sources_accessed": 0,
+    "H_claims_accessed": 0
+  },
+  "scope": "User chose V1 generation and comparison only. No H search/eligibility assessment, T04 or T05. Same lead agent designed and evaluated V1; no independent reviewer.",
+  "candidate_generation": "One candidate, no selection or regeneration. ChatGPT session; exact sampling settings, seed and platform cost unavailable.",
+  "initial_evaluator_failure": {
+    "case": "A06",
+    "cause": "Expected string combined frozen decision code and explanatory annotation; evaluator compared full string against returned code.",
+    "resolution": "Compare only frozen decision code (split at first space). V1, fixed inputs and expected decision unchanged."
+  },
+  "verification": {
+    "prior_tracked_files_unchanged_except_listed_documentation": 94,
+    "updated_documentation": [
+      ".gitattributes",
+      "README.md",
+      "ROADMAP.md",
+      "studies/001-bicycle-rental/README.md",
+      "studies/001-bicycle-rental/models/README.md",
+      "studies/001-bicycle-rental/reports/M3/README.md",
+      "studies/001-bicycle-rental/reports/README.md",
+      "studies/001-bicycle-rental/research_log.md",
+      "studies/001-bicycle-rental/research_plan.md",
+      "studies/001-bicycle-rental/results/README.md"
+    ],
+    "frozen_inputs_and_v1_seal": "PASS: SHA-256 matches",
+    "comparison_replay": "PASS: bytes identical",
+    "old_check013_replay": "PASS: bytes identical",
+    "old_check013_t02_replay": "PASS: bytes identical",
+    "legacy_unittests": {
+      "passed": 40,
+      "failed": 0
+    },
+    "schema_draft_2020_12": {
+      "V1_and_five_ablation_models": "PASS (6)"
+    },
+    "new_diagnostics": "PASS (12), actual omission affects expected sets only",
+    "old_synthetic_arithmetic": "PASS (12 each, seven compared model forms)",
+    "plantuml_render": "NOT_TESTED (source retained)",
+    "git_diff_check": "PASS"
+  },
+  "artifacts": {
+    "studies/001-bicycle-rental/experiments/013_t03/compare_v1.py": "32663ffe6965026a934494fba7b070270ac1691565f47895570135428eed1a21",
+    "studies/001-bicycle-rental/results/013_t03/comparison.json": "80f4a03f6d3451c7cf85395d475c0007ef215c3bb65654299f5e109a144ec7b9",
+    "studies/001-bicycle-rental/reports/M3/013_T03_V1_business_assessment.md": "f8837d16dcc35326a181916b3bc9cf165934b3ae551b2aa729d038ee88e7f837"
+  },
+  "limitations": [
+    "Controlled diagnostics share author and reused D; do not establish independent predictive capability or empirical policy/profit benefit.",
+    "B0 same-information direct arithmetic retained; not independently benchmarked.",
+    "Actual missing observations, local-city comparison and independent H deferred.",
+    "No remote repository write by assistant."
+  ]
+}

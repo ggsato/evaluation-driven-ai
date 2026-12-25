@@ -38,3 +38,7 @@ python studies/001-bicycle-rental/experiments/evaluate.py replay
 ## Experiment 013-P1 — M3-T02 Citi Bike
 
 [照合検算](013_t02/documentary_checks.json) · [実行記録](013_t02/run_record.json) · [事業評価報告書](../reports/M3/013_T02_NYC_business_assessment.md)。D資料は [証拠台帳](../evidence/013_D_nyc_claims.json)。V0と元の内部検査原本は未変更。
+
+## Experiment 013-P1 — M3-T03a V1
+
+[比較結果](013_t03/comparison.json) · [実行記録](013_t03/run_record.json) · [事業評価報告書](../reports/M3/013_T03_V1_business_assessment.md)。同じK/Dと人工診断による構造比較。独立Hは留保。

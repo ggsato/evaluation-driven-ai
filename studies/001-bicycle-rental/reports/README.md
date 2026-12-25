@@ -14,3 +14,5 @@ Study 001の研究報告書・業務報告書を管理する。
 
 - [M3 — Experiment 013-P1 V0事業評価報告書](M3/013_V0_business_assessment.md)：初版モデル・内部評価・改善候補と必要な証拠。V0時点の報告。
 - [M3 — Experiment 013-P1 T02 ニューヨーク事業評価報告書](M3/013_T02_NYC_business_assessment.md)：2013〜2025年のD資料による固定V0の照合、追加候補、残る未知。改訂・独立Hは未実施。
+
+- [M3 — Experiment 013-P1 T03a V1事業評価報告書](M3/013_T03_V1_business_assessment.md)：同DでのV0・V1・構造除去版の比較。独立H留保。

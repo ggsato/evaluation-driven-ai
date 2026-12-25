@@ -25,3 +25,11 @@ studies/001-bicycle-rental/results/013/** -text
 studies/001-bicycle-rental/evidence/013_evidence_plan.json -text
 studies/001-bicycle-rental/evidence/013_D_nyc_claims.json -text
 studies/001-bicycle-rental/results/013_t02/** -text
+
+# Experiment 013-T03a: preserve frozen inputs, sealed model, evaluator and results.
+studies/001-bicycle-rental/experiments/013_t03/** -text
+studies/001-bicycle-rental/models/v1/** -text
+studies/001-bicycle-rental/models/schema/business_model_revision_v1.json -text
+studies/001-bicycle-rental/results/013_t03/** -text
+studies/001-bicycle-rental/reports/M3/013_T02_NYC_business_assessment.md -text
+studies/001-bicycle-rental/reports/M3/013_T03_V1_business_assessment.md -text

@@ -226,13 +226,13 @@ python studies/001-bicycle-rental/experiments/experiment012.py
 
 最適な試行を事前に選ぶ方法は未解決だが、追加の方法比較をすぐに行うのではなく、一度事業全体の構造を理解する研究に進む。M2の実験と報告は完了。
 
-## M3 — 事業構造の探求（進行中・V0）
+## M3 — 事業構造の探求（進行中・V1）
 
 **自転車レンタル事業がうまくいく仕組みは何か、何を改善すべきか？**
 
 生成AIで事業構造の初版モデルを作り、ニューヨーク市のCiti Bikeの過去の経緯をもとに評価・改善する。さらに日本の地方都市と比較して共通する構造と異なる構造を探る。最終的に、解決する価値のある問題とその根拠を説明できるモデル・研究報告書を目指す。
 
-[M3の計画](../../ROADMAP.md#m3--事業構造の探求) · [Experiment 013-P1](experiments/013_plan.md) · [V0事業評価報告書](reports/M3/013_V0_business_assessment.md)。V0一候補の生成・固定と内部評価までの記録。[Citi Bike現実照合（T02）](reports/M3/013_T02_NYC_business_assessment.md) を実施。公開資料で既存構造の適用範囲と不足を整理した。改訂・独立確認・実際の事業改善効果は未確認。
+[M3の計画](../../ROADMAP.md#m3--事業構造の探求) · [Experiment 013-P1](experiments/013_plan.md) · [V0事業評価報告書](reports/M3/013_V0_business_assessment.md)。V0一候補の生成・固定と内部評価までの記録。[Citi Bike現実照合（T02）](reports/M3/013_T02_NYC_business_assessment.md) を実施。公開資料で既存構造の適用範囲と不足を整理した。[V1生成・同D比較（T03a）](reports/M3/013_T03_V1_business_assessment.md) まで実施。独立H確認・実際の事業改善効果は未確認。
 
 ## AIを使った実験
 

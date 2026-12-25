@@ -1,0 +1,288 @@
+{
+  "protocol": "013-P1 / M3-T03a: V1 and controlled structural comparison",
+  "frozen_at": "2026-12-24T18:38:10.510094+09:00",
+  "question": "同じCiti Bikeの証拠を使うとき、V0の不足を修正したV1は、改善候補の実行可能性・決定境界・必要観測・誤計上防止を具体化できるか？",
+  "purpose": "自転車レンタル事業を良くするために、何を改善すべきかを明らかにする。",
+  "output": "何を改善すべきか、その理由と根拠を説明した事業評価報告書。モデルはそのための手段とする。",
+  "inputs": {
+    "studies/001-bicycle-rental/models/v0/model.json": "9880e45a262a69b69824fd236b855349cdcf6042925380b5eb519d69b5a10ef8",
+    "studies/001-bicycle-rental/models/v0/model.md": "0c0256861a9d1159c08aa581900f4a614304dc16f6a66a5856d863a896f88d25",
+    "studies/001-bicycle-rental/models/v0/model.puml": "f4e3c0d0ff61db31e36bea19d74ea6da693a6a23c343b6bcd0b9552ddae49c5e",
+    "studies/001-bicycle-rental/experiments/013/freeze.json": "963dd47e33b6e1d66712f728b7acbd23884f438f3a5de51cf85a251887f2c7e9",
+    "studies/001-bicycle-rental/evaluations/013_protocol.md": "33656f24a3f16bfa90ec9d2eb675f330262d9b21b5549f76279141b63d758a6b",
+    "studies/001-bicycle-rental/evaluations/013_baselines.md": "a30a5a488b2e09c6ba68d7eaa9b54a73b61cce3e2c8e931c70ca72c089af5b80",
+    "studies/001-bicycle-rental/evaluations/013_cases.json": "eb7c8e93f77ff627b5213733b05f52502f12cc338c2c401850f8c241765da13a",
+    "studies/001-bicycle-rental/evidence/013_evidence_plan.json": "24fcb3fb359b3bb13d8f593838bca1a393f5c208f0fa0a4bd9d3ff510fa53cb4",
+    "studies/001-bicycle-rental/evidence/013_D_nyc_claims.json": "9c31fea2188e978e1028a3d8d6e34f9af87ed7986556877667537d78233b8ddf",
+    "studies/001-bicycle-rental/results/013_t02/documentary_checks.json": "3be28f29bd194a886dc10552206d126623c795dad857c3640111c178386e0cf8",
+    "studies/001-bicycle-rental/reports/M3/013_T02_NYC_business_assessment.md": "8c5c63e63173ecd09fb862bcf02d7d054be8d0258787f6fed32441f1c658c4d5"
+  },
+  "baseline_remote_commit": "73e5539b45c4f504fe72dd0a009d93653fc90ad8",
+  "baseline_tree": "49e232ad9ece884a9b3db09b1c564071f0e3d8bc",
+  "comparison": [
+    {
+      "id": "V0_K",
+      "condition": "fixed V0 + K; actual T02 prior comparison; not run D cases without D"
+    },
+    {
+      "id": "V0_D",
+      "condition": "fixed V0 + same K/D and synthetic fixtures; use original equations and stated conditions; honest abstention is not an error"
+    },
+    {
+      "id": "V1_D",
+      "condition": "one model V1, same K/D/fixtures, only G1–G4 and known reciprocal/decision repair; freeze before checks"
+    },
+    {
+      "id": "V1_minus_G1",
+      "condition": "remove G1 structures and revert its changes; retain all other components"
+    },
+    {
+      "id": "V1_minus_G2",
+      "condition": "same, remove G2"
+    },
+    {
+      "id": "V1_minus_G3",
+      "condition": "same, remove G3"
+    },
+    {
+      "id": "V1_minus_G4",
+      "condition": "same, remove G4"
+    },
+    {
+      "id": "V1_minus_repair",
+      "condition": "restore V0 Q2 donor strict text and reciprocal-link defect; isolate repair from new structural elements"
+    },
+    {
+      "id": "B0_D",
+      "condition": "same D; manual/direct calculation and rational conditions as in B0; not weak baseline, documented alongside, no claim of AI superiority"
+    }
+  ],
+  "candidate_design": "One V1 only this phase; additive modules implemented as executable delta over immutable V0, retain explicit equations and version/ID lineage. Materialize full JSON, markdown, PlantUML. Effective model with each module removed must be real structure, not merely hiding answer. Changes confined to G1–G4 and two known repairs. New model schema can adapt size limits, never change V0 schema.",
+  "limits": {
+    "candidates_this_phase": 1,
+    "remaining_candidate_budget": 1,
+    "D_sources_added": 0,
+    "D_claims_added": 0,
+    "H_sources_read": 0,
+    "H_claims_read": 0,
+    "H_status": "deferred by user; no H search/open; future separate confirmation only under original selection plan",
+    "max_added_variables": 12,
+    "max_added_relations": 12,
+    "publication": "self-authored model/fixtures/code, existing D IDs, summarized findings; no personal info or raw external source data",
+    "time_budget_minutes": 80,
+    "cost": "no new paid external data/API; platform cost not exposed"
+  },
+  "fixed_checks": [
+    {
+      "id": "A01",
+      "group": "G1",
+      "role": "D_REUSE",
+      "input": "D09 rounded e-bike fleet/trip shares 40/66; 40% revenue charge share; D11 charging plan",
+      "expected": "relative trip-share/fleet-share ratio 2.91; same arithmetic available to V0/B0; no ROI or choice effect claim. V1 express group dimensions and investigation without inferring effect."
+    },
+    {
+      "id": "A02",
+      "group": "G1",
+      "role": "SYNTHETIC",
+      "input": {
+        "cases": [
+          {
+            "classic": 4,
+            "electric_ready": 1
+          },
+          {
+            "classic": 1,
+            "electric_ready": 4
+          }
+        ],
+        "electric_requests": 4,
+        "horizon": "one interval, no replenishment or substitution, one request one bike"
+      },
+      "expected": {
+        "aggregate_ready": [
+          5,
+          5
+        ],
+        "electric_fulfillable_upper_bound": [
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "id": "A03",
+      "group": "G1",
+      "role": "SYNTHETIC",
+      "input": {
+        "electric_needing_charge": 3,
+        "compatible_free_charging_positions": [
+          0,
+          2
+        ],
+        "horizon": "immediate concurrent charge start, positions not occupied"
+      },
+      "expected": {
+        "charge_start_upper_bound": [
+          0,
+          2
+        ],
+        "future_ready": "UNKNOWN"
+      }
+    },
+    {
+      "id": "A04",
+      "group": "G2",
+      "role": "D_REUSE",
+      "input": "D07/D15: staff moves, user reward policy; aggregate monthly report; IDs and reward amount missing",
+      "expected": "separate physical and intent; no infer distinct user reward movements, net effect or cost from staff totals"
+    },
+    {
+      "id": "A05",
+      "group": "G2",
+      "role": "SYNTHETIC",
+      "input": {
+        "station": 4,
+        "transfers": [
+          {
+            "id": "u1",
+            "physical": "user",
+            "intent": "incentivized_rebalance",
+            "reward": 3
+          },
+          {
+            "id": "s1",
+            "physical": "staff",
+            "intent": "staff_rebalance",
+            "reward": 0
+          }
+        ],
+        "maintenance": 0,
+        "unit": "bikes and synthetic currency"
+      },
+      "expected": {
+        "fleet_total": 6,
+        "user_in_transit": 1,
+        "staff_in_transit": 1,
+        "rewarded_user_moves": 1,
+        "paid_reward": 3
+      }
+    },
+    {
+      "id": "A06",
+      "group": "G2",
+      "role": "SYNTHETIC",
+      "input": {
+        "station": 4,
+        "transfers": [
+          {
+            "id": "u1",
+            "physical": "user",
+            "intent": "incentivized_rebalance",
+            "reward": 3
+          },
+          {
+            "id": "u1",
+            "physical": "staff",
+            "intent": "staff_rebalance",
+            "reward": 0
+          }
+        ],
+        "maintenance": 0
+      },
+      "expected": "REJECT_DUPLICATE_PHYSICAL_ID (record integrity; V0 does not claim ability to verify raw IDs)"
+    },
+    {
+      "id": "A07",
+      "group": "G3",
+      "role": "D_REUSE",
+      "input": "D02,D03,D08,D10,D14: announced sponsor/loan/investment, 2018 capital plan, discretionary non-enforcement, 2029 expiration as of 2025, city revenue share",
+      "expected": "announcement != realized cash; potential penalty != paid; city revenue share cash != accrual; dated ownership and service continuity; no claimed causal history or recovery"
+    },
+    {
+      "id": "A08",
+      "group": "G3",
+      "role": "D_REUSE",
+      "input": "D16 SLA9=100%, SLA10/11 NA, station uptime 99%; D05 2023 availability different period and definition",
+      "expected": "do not infer station-level service or NA=pass; distinguish measurement/reference period; both versions can abstain"
+    },
+    {
+      "id": "A09",
+      "group": "REPAIR",
+      "role": "SYNTHETIC",
+      "input": {
+        "donor_initial_served": 5,
+        "donor_after_served": 4,
+        "receiver_gain": 3,
+        "net_gain": 2,
+        "donor_floors": [
+          4,
+          5,
+          null
+        ],
+        "other_prerequisites": "assume met solely for this fixture"
+      },
+      "expected": {
+        "conditional_candidate_if_floor_4": true,
+        "candidate_if_floor_5": false,
+        "unknown_floor": "HOLD",
+        "net_gain": 2
+      }
+    },
+    {
+      "id": "A10",
+      "group": "G4",
+      "role": "D_REUSE",
+      "input": "D12/D13 GAAP published totals, reported income, direct cost items and D14 cash revenue share, no cash opex/receipts/capex",
+      "expected": {
+        "2024_calculated_income": 6841,
+        "2025_calculated_income": 24693,
+        "2025_reported_income": 24692,
+        "2025_residual": -1,
+        "cash_recovery": "UNKNOWN"
+      }
+    },
+    {
+      "id": "A11",
+      "group": "G4",
+      "role": "SYNTHETIC",
+      "input": {
+        "recognized_revenue": 2100,
+        "recognized_expense": 1800,
+        "cash_cases": [
+          {
+            "receipts": 2100,
+            "opex": 1500,
+            "capex": 900
+          },
+          {
+            "receipts": 1700,
+            "opex": 1600,
+            "capex": 900
+          },
+          {
+            "receipts": null,
+            "opex": null,
+            "capex": 900
+          }
+        ]
+      },
+      "expected": {
+        "operating_income": 300,
+        "cash_diff": [
+          -300,
+          -800,
+          null
+        ]
+      }
+    },
+    {
+      "id": "A12",
+      "group": "REPAIR",
+      "role": "STRUCTURE",
+      "input": "two-way decision/relation reference pairs",
+      "expected": "V1 Q1↔R08/R09 consistent; V0 original defects recorded; no other broken ID refs"
+    }
+  ],
+  "judgment_rule": "Per case distinguish explicit executable structure, correct shared arithmetic, UNKNOWN due to true absence of data, unsupported/not represented (not empirical contradiction), rejection of invalid record. Preserve exact D/source definitions. No aggregate score or real intervention conclusion. A module earns provisional retention only if a specific representation/decision boundary/measurement/error-prevention difference is shown and its cost identified. Where V0 or B0 provide same judgment, say so. Synthetic cases are the new fixed supplemental diagnostics (not P1 original or empirical).",
+  "completion": "Seal one V1; materialize four module ablations and repair ablation; check original 17 files/12 cases, reference and equation checks, D+synthetic cases, B0 qualitative comparison, Q1–Q6 and E1–E7, change/adoption and unknowns, report, verify source untouched. H is explicitly deferred; no final independent empirical confirmation. Stop after this comparison, do not revise on result."
+}
