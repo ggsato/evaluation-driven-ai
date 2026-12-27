@@ -1,6 +1,6 @@
-# Research Roadmap v0.10
+# Research Roadmap v0.11
 
-2026-12-26 更新（v0.10）。研究ロードマップであり、固定的な機能実装計画ではない。
+2026-12-27 更新（v0.11）。研究ロードマップであり、固定的な機能実装計画ではない。
 
 現在は Study 001 に集中する。M0〜M2は完了し、M3では一地点の意思決定から事業全体の構造へ研究範囲を広げる。次のStudyは研究結果を見て決める。
 
@@ -79,7 +79,7 @@ M0〜M2では一地点の仮説・観測・行動を評価した。M3では、�
 | M3-T02 | 現実による評価 | ニューヨーク市のCiti Bikeの事業の変遷を調査し、V0で説明できることと説明できないことを、出典のある証拠と照合する。 |
 | M3-T03 | モデルの改善 | 不足・矛盾から関係や仮定を見直す。V0と改訂版を残し、修正に使った証拠と、修正後の確認に使う証拠を区別する。 |
 | M3-T04 | 知識の責務設計 | Macro・Meso・Microの責務とインターフェースを定義（完了）。 |
-| M3-T05 | 初回Macroサイクルと年間計画 | 014で四つの問いを一巡（完了、独立確認・比較評価留保）。015で過去年の予測・計画・評価を試行（準備）。 |
+| M3-T05 | 初回Macroサイクルと年間計画 | 014で四つの問いを一巡（完了、独立確認・比較評価留保）。015で実データを観測し、予測・年間計画・実績評価・知識更新を試行（詳細計画策定、観測未実施）。 |
 | M3-T06 | 異なる事業環境での評価 | 日本の地方都市と比較する。 |
 | M3-T07 | 問題の特定 | 改善すべき問題と根拠を最終事業評価報告書にまとめる。 |
 
@@ -87,7 +87,7 @@ M0〜M2では一地点の仮説・観測・行動を評価した。M3では、�
 
 事業者の収益性、投資回収、公共的価値は区別し、ニューヨークと地方都市に同一の目的や事業構造を先に仮定しない。実際の利益改善を証明することや、AI・Totsu・GEPAの優位性を完了条件にはしない。Experiment 013-P1では入力・評価条件を先に固定し、V0一候補を生成・保全した。数理検算・形式整合性の点検および内部評価は [V0事業評価報告書](studies/001-bicycle-rental/reports/M3/013_V0_business_assessment.md) を参照。T01のモデル生成と版固定まで実施した。T02の初回D照合は [ニューヨーク事業評価報告書](studies/001-bicycle-rental/reports/M3/013_T02_NYC_business_assessment.md) を参照。V0で表現できる実際の状態と、車種・契約・会計等のモデル不足を確認した。[T03aのV1事業評価報告書](studies/001-bicycle-rental/reports/M3/013_T03_V1_business_assessment.md) では同DでV0・V1・構造除去版を比較し、判断条件と記録構造の変化を確認した。潜在希望・代替交通の一次観測、T03bの独立H確認（留保）、地方都市比較と最終問題特定は未実施。
 
-Experiment 014: [Macro Report V1](studies/001-bicycle-rental/reports/M3/014_Macro_Report_v1.md)・[評価](studies/001-bicycle-rental/reports/M3/014_evaluation.md)。四つの問いの一巡をMacro更新単位とする。次は [Experiment 015準備案](studies/001-bicycle-rental/experiments/015_plan.md)。
+Experiment 014: [Macro Report V1](studies/001-bicycle-rental/reports/M3/014_Macro_Report_v1.md)・[評価](studies/001-bicycle-rental/reports/M3/014_evaluation.md)。四つの問いの一巡をMacro更新単位とする。次は [Experiment 015詳細計画](studies/001-bicycle-rental/experiments/015_plan.md)。
 
 ## 運用
 
