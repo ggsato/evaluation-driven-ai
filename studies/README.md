@@ -5,6 +5,7 @@
 | ID | Study | 問い | データ |
 | --- | --- | --- | --- |
 | [001](001-bicycle-rental/README.md) | Bicycle Rental Market | 自転車を借りたくても借りられなかった人は、どれくらいいるのか？ | 人工市場 |
+| [002](002-retail-business-evaluation/README.md) | Retail Business Evaluation | 小売店で、何を変えると、どれだけ利益が増えるのか？ | 設計中・公開データ未選定 |
 
 ## 個別研究のREADME
 
