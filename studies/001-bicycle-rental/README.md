@@ -234,6 +234,8 @@ python studies/001-bicycle-rental/experiments/experiment012.py
 
 [M3の計画](../../ROADMAP.md#m3--事業構造の探求) · [Experiment 013-P1](experiments/013_plan.md) · [V0事業評価報告書](reports/M3/013_V0_business_assessment.md)。V0一候補の生成・固定と内部評価までの記録。[Citi Bike現実照合（T02）](reports/M3/013_T02_NYC_business_assessment.md) を実施。公開資料で既存構造の適用範囲と不足を整理した。[V1生成・同D比較（T03a）](reports/M3/013_T03_V1_business_assessment.md) まで実施。独立H確認・実際の事業改善効果は未確認。
 
+責務分離は [Knowledge Responsibility Design](design/m3-t04/Knowledge_Responsibility_Design.md) に整理し、Experiment 014では [初回Macroの報告書](reports/M3/014_Macro_Report_v1.md) と [評価](reports/M3/014_evaluation.md) を作成した。次の [Experiment 015](experiments/015_plan.md) では、過去の時点で入手できた情報による年間計画を作り、実績と比較して知識を更新する研究を計画している（リポジトリ上では計画段階）。
+
 ## AIを使った実験
 
 仮説は人間が考えても、数理的に生成しても、生成AIが考えても構いません。
@@ -249,4 +251,4 @@ python studies/001-bicycle-rental/experiments/experiment012.py
 - [研究記録](research_log.md)
 - [環境・再現条件](environment.md)
 
-現在の結果は人工市場の仮定に基づくものです。実際の市場の潜在需要や、費用を含めた最適配置はまだ検証していません。
+M0〜M2の結果は人工市場の仮定に基づきます。M3では実際の公開資料と構造モデルを照合しましたが、実際の市場の潜在需要、費用を含めた最適配置、実介入の利益改善効果はまだ検証していません。
