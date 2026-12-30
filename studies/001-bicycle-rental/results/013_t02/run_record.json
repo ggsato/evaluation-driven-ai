@@ -1,0 +1,33 @@
+{
+  "protocol": "013-P1 / M3-T02",
+  "status": "D_DOCUMENTARY_COMPARISON_DONE; T02-D partial; V1/H confirmation not started",
+  "remote_base": "bc59028f53858391a2794714710de33aec8bd7ac",
+  "remote_base_tree": "655349c17260fb27617c5d9c0153aa35c444eb9e",
+  "remote_tree_matches_local_v0": true,
+  "plan_frozen_at": "2026-12-24T18:01:59.611671+09:00",
+  "plan_frozen_local_commit": "de31c4d262a2ea4d0295f4fb259ba26b3065c318",
+  "plan_sha256": "24fcb3fb359b3bb13d8f593838bca1a393f5c208f0fa0a4bd9d3ff510fa53cb4",
+  "ledger_sha256": "9c31fea2188e978e1028a3d8d6e34f9af87ed7986556877667537d78233b8ddf",
+  "documentary_checks_sha256": "3be28f29bd194a886dc10552206d126623c795dad857c3640111c178386e0cf8",
+  "report_sha256": "8c5c63e63173ecd09fb862bcf02d7d054be8d0258787f6fed32441f1c658c4d5",
+  "completed_at": "2026-12-24T18:08:06.698420+09:00",
+  "source_count": 8,
+  "claim_count": 16,
+  "stop_reason": "D source and claim budgets reached; not evidence sufficiency; H reserve remains untouched",
+  "verification": {
+    "fixed_013_original_checker_byte_identical": true,
+    "supplemental_checker_replay_byte_identical": true,
+    "original_protected_file_count": 69,
+    "protected_original_bytes": "PASS",
+    "original_unit_tests": "40/40 PASS",
+    "report_relative_links": "PASS"
+  },
+  "retrieval": "Web text retrieval of primary issuer documents and government original analyses; not data extraction from raw GBFS, trip files, or signed contract; source version timestamp/locators tracked, no binary hashes.",
+  "assessment": "Same leading agent performed D intake and mapping to immutable V0; not independent model review. No new generator or evaluator candidate. Model pretraining exposure unknown. Actual cost, exact model snapshot and token use not exposed.",
+  "evidence_reuse": "S01 was prior K summary; other prior catalog materials and derivative source series are D, not H. D/H plan remains fixed.",
+  "limits": [
+    "No direct measurement of unmet demand/alternatives, fleet-wide synchronized state, actual cash and investment recovery, or intervention effect.",
+    "No V1, independent H evaluation, ablation, Japan application or actual profit-improvement claim.",
+    "No GitHub writes by assistant; package for manual application."
+  ]
+}

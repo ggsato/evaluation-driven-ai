@@ -1,0 +1,178 @@
+{
+  "protocol": "013-P1 / M3-T02 (D-only first round)",
+  "frozen_at": "2026-12-24T18:01:59.611671+09:00",
+  "question": "Citi Bikeの2013年開始から2025年までの事業の変遷を、固定V0でどこまで説明でき、どの判断に構造や証拠が不足するか？",
+  "scope": {
+    "geography": "NYC Citi Bike; Jersey City/Hoboken or parent entity only with explicit boundary; no aggregation without matched scope",
+    "period": "2013–2025 (complete calendar years; earlier contract context allowed; publications through 2026-12-24 only for observations in scope)",
+    "unit": "claim, source lineage, V0 relation/decision",
+    "phase": "V0+K vs V0+K+D; no V0 edits or V1; D observations may motivate later revision, not independent test of it"
+  },
+  "constraints": {
+    "first_round_total_primary_sources": 12,
+    "first_round_total_claims": 24,
+    "D_max_sources": 8,
+    "D_max_claims": 16,
+    "H_reserved_sources": 4,
+    "H_reserved_claims": 8,
+    "revision_candidates_total_max": 2,
+    "evidence_work_minutes_total_max": 180,
+    "paid_sources": false,
+    "publish": "original paraphrases, numeric facts, source locators and URLs only; no external full text or personal material",
+    "unknowns": "do not fill data gaps or identify causal effects from year-over-year differences"
+  },
+  "prior_exposure": "All 16 entries in experiments/013/inputs/exposure_ledger.json are excluded from initial H, including downstream use of their underlying data; K summaries stay K; source pages after verification can supply D, never H.",
+  "D_selection": [
+    {
+      "slot": "D-A",
+      "family": "NYC DOT financial disclosures (operator accounting)",
+      "preferred": "K-NYC-FIN original PDF, annual finance data for latest comparable full years; compare cash vs accrued definitions only if supplied",
+      "purpose": "revenue components, cost, depreciation, change; Q3/Q4"
+    },
+    {
+      "slot": "D-B",
+      "family": "NYC DOT / city concessions / contract and implementation records",
+      "preferred": "official signed contract/amendment or official city announcement of commitments (distinguish actual from promised)",
+      "purpose": "launch, ownership, geographic service obligations, investment, timing"
+    },
+    {
+      "slot": "D-C",
+      "family": "NYC IBO original fiscal/contract analysis",
+      "preferred": "NYC-004 original report; distinguish derivative figures and any original analysis",
+      "purpose": "historical institutional/economic change, public financing"
+    },
+    {
+      "slot": "D-D",
+      "family": "NYC Comptroller original service analysis",
+      "preferred": "NYC-003 original report and primary measured/contract analysis, label GBFS lineage; distinguish data from policy recommendations",
+      "purpose": "availability, access, fleet composition, equity, reporting"
+    },
+    {
+      "slot": "D-E",
+      "family": "operator trip/operations data and operator service mechanism",
+      "preferred": "NYC-002 annual or monthly operating report; if accessible NYC-012 Bike Angels operator policy; operator historical pricing or official announcement if evidence gap",
+      "purpose": "rides vs availability, directional redistribution mechanism, charges or memberships"
+    },
+    {
+      "slot": "D-F",
+      "family": "government evaluation / own survey only if needed and remaining budget",
+      "preferred": "official own survey or administrative measurement not already selected; exclude H reserve below",
+      "purpose": "actual vs intended travel or alternative modes"
+    }
+  ],
+  "H_reservation": {
+    "status": "RESERVED_NOT_ACCESSED; no H search or reading this phase",
+    "candidate_family_rules": [
+      {
+        "id": "H-F1",
+        "family": "previously unlisted independent primary rider/nonrider survey or independent observational study collecting its own field data",
+        "target": "Q1/Q5 availability, alternative travel, unmet demand; not NYC-007 or operator/GBFS-derived"
+      },
+      {
+        "id": "H-F2",
+        "family": "previously unlisted independent field experiment or own data audit of intervention hazard/service with original observations",
+        "target": "Q2 service response; no source derived from D or prior 16"
+      },
+      {
+        "id": "H-F3",
+        "family": "previously unlisted primary public administrative record or independent original analysis using different underlying observations",
+        "target": "specific revised institutional/investment hypothesis only if same construct/period fits; not common operator ledger/contract or GBFS/NYC-001 through 014 lineage"
+      }
+    ],
+    "qualification": "Future independent evaluator selects and validates eligibility against K/D lineage after V1 is sealed. If none qualifies, independent confirmation remains incomplete. No H may be shown to reviser. H rule is fixed at source-family level now; exact titles/URLs intentionally unknown. Public/pretraining exposure not excluded. No actual H evidence assigned."
+  },
+  "retrieval_order": "Start with official financial PDF and IBO policy report; then city contract/announcement; then Comptroller original analysis; then operator source if gap. For each predefined topic prefer primary issuer, named date, methods and comparable exact period; if conflicting preserve both. Within topic first sufficiently relevant primary source, not selected for agreement. Constrain 8 distinct evidentiary documents and <=16 extracted D claims. Search snippets not validated evidence. Record attempted but unopened/not used sources and access gaps as feasible.",
+  "checks": [
+    {
+      "id": "T02-A",
+      "Q": [
+        "Q3",
+        "Q4"
+      ],
+      "relation": [
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R21",
+        "R22",
+        "R23",
+        "R28"
+      ],
+      "test": "Same issuer-defined year and business boundary: extract revenues, expenses, depreciation, operating result; calculate residual and change only if comparable definitions available. Check claim 'more rides imply better operating profit' for counterexamples, without causal attribution."
+    },
+    {
+      "id": "T02-B",
+      "Q": [
+        "Q4",
+        "Q5"
+      ],
+      "relation": [
+        "R17",
+        "R23",
+        "R24",
+        "R25"
+      ],
+      "test": "Chronology: date + actor + contractual change + investment/funding commitment + rollout/coverage when explicitly evidenced. Map who decides and pays, differentiate commitments and actual cash. Assess if static TERMS/RECOVERY can express change and transition between institutional regimes; no cause inferred merely from sequence."
+    },
+    {
+      "id": "T02-C",
+      "Q": [
+        "Q1",
+        "Q2"
+      ],
+      "relation": [
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14"
+      ],
+      "test": "Seek service availability patterns by time/station/area, eligibility of bikes vs docks, empirical rebalancing mechanism. A simultaneous snapshot or measured station-hours can support real availability constraints, not missing demand or conservation without synchronized data. Assess bike-type/charging/price distinctions if observable."
+    },
+    {
+      "id": "T02-D",
+      "Q": [
+        "Q1",
+        "Q5",
+        "Q6"
+      ],
+      "relation": [
+        "R01",
+        "R02",
+        "R11",
+        "R12",
+        "R24",
+        "R25",
+        "R26",
+        "R27"
+      ],
+      "test": "Seek evidence of actual versus desired journeys/alternative modes and geographical access/fees; no trips=total demand or equity benefit inference. Record what cannot be identified, why and smallest next measurement."
+    }
+  ],
+  "criteria": {
+    "per_claim": "Map V0 relation + Q with (1) representable/compatible, (2) limited representation needing explicit extension, (3) contradiction of bounded V0 claim, or (4) unsupported/unknown. Separate ability to store as input, arithmetic reproduction, mechanism, causal verification. Evidence supporting an obligation/announcement is not effect proof.",
+    "fixed_E1_E7": "Retain 013_protocol.md procedure/substance separately; no aggregate score. Compare B0 with same D as descriptive baseline (not independent performance experiment); reserve actual V1/ablation for T03.",
+    "complete_T02": "D-source evidence lineage and claims registered; timeline with defensible dates/figures; all six Q assessed; explicit candidate gaps and next observations; report no adoption ranking without sufficient evidence. H/V1/ablation remain not tested."
+  },
+  "immutable_baseline": {
+    "local_commit": "4d42a5cff40391999d7f88540696ba818a2d4732",
+    "local_tree": "655349c17260fb27617c5d9c0153aa35c444eb9e",
+    "user_reported_remote_commit_prefix": "bc59028",
+    "model_hashes": {
+      "studies/001-bicycle-rental/models/v0/model.puml": "f4e3c0d0ff61db31e36bea19d74ea6da693a6a23c343b6bcd0b9552ddae49c5e",
+      "studies/001-bicycle-rental/models/v0/model.md": "0c0256861a9d1159c08aa581900f4a614304dc16f6a66a5856d863a896f88d25",
+      "studies/001-bicycle-rental/models/v0/model.json": "9880e45a262a69b69824fd236b855349cdcf6042925380b5eb519d69b5a10ef8"
+    },
+    "fixed_inputs_sha256": "963dd47e33b6e1d66712f728b7acbd23884f438f3a5de51cf85a251887f2c7e9"
+  }
+}

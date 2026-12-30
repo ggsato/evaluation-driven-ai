@@ -1,0 +1,533 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:evaluation-driven-ai:business-model:revision-v1",
+  "title": "Experiment 013-T03 V1 and structural ablation model",
+  "description": "Structural format; original V0 schema immutable. V1 plus actual module-removed models. Does not validate empirical effects.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "model_id": {
+      "enum": [
+        "V1",
+        "V1-minus-G1",
+        "V1-minus-G2",
+        "V1-minus-G3",
+        "V1-minus-G4",
+        "V1-minus-REPAIR"
+      ]
+    },
+    "purpose": {
+      "const": "自転車レンタル事業を良くするために、何を改善すべきかを明らかにする。"
+    },
+    "output": {
+      "const": "何を改善すべきか、その理由と根拠を説明した事業評価報告書。モデルはそのための手段とする。"
+    },
+    "scope": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "actors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/actor"
+      },
+      "minItems": 1
+    },
+    "variables": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/variable"
+      },
+      "minItems": 1,
+      "maxItems": 48
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relation"
+      },
+      "minItems": 1,
+      "maxItems": 40
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/decision"
+      },
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/unknown"
+      },
+      "minItems": 1
+    },
+    "complexity_cards": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/complexity"
+      },
+      "minItems": 1,
+      "maxItems": 12
+    },
+    "equations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/equation"
+      },
+      "minItems": 1
+    },
+    "source_knowledge_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "record_types": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "revision": {
+      "type": "object",
+      "required": [
+        "base_model_id",
+        "base_model_sha256",
+        "delta_sha256",
+        "fixed_plan_sha256",
+        "active_groups",
+        "omitted_group",
+        "evidence_role",
+        "independent_causal_validation"
+      ]
+    }
+  },
+  "$defs": {
+    "actor": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "role"
+      ],
+      "additionalProperties": false
+    },
+    "variable": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "level": {
+          "enum": [
+            "Macro",
+            "Meso",
+            "Micro"
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time_basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "spatial_basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "level",
+        "kind",
+        "unit",
+        "time_basis",
+        "spatial_basis",
+        "status",
+        "evidence_ids",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    "relation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "accounting_identity",
+            "conservation",
+            "definition",
+            "observation",
+            "assumption",
+            "hypothesis",
+            "estimate"
+          ]
+        },
+        "from": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "to": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "conditions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "falsifier": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "equation_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "from",
+        "to",
+        "explanation",
+        "conditions",
+        "evidence_ids",
+        "falsifier",
+        "decision_ids"
+      ],
+      "additionalProperties": false
+    },
+    "decision": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "enum": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4",
+            "Q5",
+            "Q6"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 2
+        },
+        "baseline": {
+          "type": "string",
+          "minLength": 1
+        },
+        "criterion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value_dimensions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "unknown_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "relation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "next_evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "actor",
+        "options",
+        "baseline",
+        "criterion",
+        "value_dimensions",
+        "unknown_ids",
+        "relation_ids",
+        "next_evidence",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "unknown": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "needed_observation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alternative_explanations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "question",
+        "decision_ids",
+        "needed_observation",
+        "alternative_explanations"
+      ],
+      "additionalProperties": false
+    },
+    "complexity": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "component": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "relation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "without": {
+          "type": "string",
+          "minLength": 1
+        },
+        "with": {
+          "type": "string",
+          "minLength": 1
+        },
+        "new_decision_or_boundary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "needed_evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "burden": {
+          "type": "object",
+          "minProperties": 1
+        },
+        "ablation_result": {
+          "type": "string",
+          "minLength": 1
+        },
+        "disposition": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "decision_ids",
+        "relation_ids",
+        "without",
+        "with",
+        "new_decision_or_boundary",
+        "needed_evidence",
+        "burden",
+        "ablation_result",
+        "disposition"
+      ],
+      "additionalProperties": false
+    },
+    "equation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expression": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parameters": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "output_unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "applicability": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "expression",
+        "parameters",
+        "output_unit",
+        "applicability"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "model_id",
+    "purpose",
+    "output",
+    "scope",
+    "actors",
+    "variables",
+    "relations",
+    "decisions",
+    "unknowns",
+    "complexity_cards",
+    "equations",
+    "source_knowledge_ids",
+    "record_types",
+    "revision"
+  ]
+}

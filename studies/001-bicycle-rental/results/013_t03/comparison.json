@@ -1,0 +1,1980 @@
+{
+  "protocol": "013-P1 / M3-T03a: V1 and controlled structural comparison",
+  "plan_sha256": "e81e069940908af6f7b37d0cd60fed559311403eacfdbbad3baf33ddcf80685b",
+  "V1_seal_sha256": "46eecaefbba7d20046e1846c4409cc040703b1e52cb5ca1a649db9aef1c6dad4",
+  "same_inputs": "same frozen K/D and all public synthetic diagnostics; no H, no new D",
+  "variant_model_sha256": {
+    "V1_minus_G1": "e3ffbcbc4089c5dd4aebef1af6bd5addde70c920a2aa338fe4029b6c58687cc4",
+    "V1_minus_G2": "097a8b2e8fa164d430f705329b694de980d28e42563e4ffaa5fb2e5ffa08f4da",
+    "V1_minus_G3": "451f108df00966dfefdc32511c5f11f1a8dfbf3c09a4649dfe5240a8a36ecb2c",
+    "V1_minus_G4": "a3280ae61d7d792a799c98903c1d960c9c5b5c3582b826b4fe47153683ff0013",
+    "V1_minus_REPAIR": "2d6c3c4448065271c4a604754fd544b51e946f5f26e9e89213cffdc4b4876e8e"
+  },
+  "modes": {
+    "V0_D": {
+      "structure": {
+        "variables": 36,
+        "relations": 28,
+        "equations": 9,
+        "unknowns": 9,
+        "complexity_cards": 7,
+        "record_types": 0,
+        "missing_relation_backrefs": [
+          [
+            "Q1",
+            "R08"
+          ],
+          [
+            "Q1",
+            "R09"
+          ]
+        ],
+        "missing_decision_backrefs": []
+      },
+      "cases": {
+        "A01": {
+          "shared_direct_ratio": "2.91",
+          "observed_revenue_share_pct_approx": 40,
+          "vehicle_and_energy_path_explicit": false,
+          "ROI": null,
+          "causal_choice_effect": null,
+          "interpretation": "rounded annual shares; no proof of preference, individual utilization or profit"
+        },
+        "A02": {
+          "aggregate_ready": [
+            5,
+            5
+          ],
+          "electric_fulfillable_upper_bound": null,
+          "status": "NOT_REPRESENTED_BY_MODEL",
+          "fixture_limits": "no substitution, no replenishment; not a NYC demand forecast"
+        },
+        "A03": {
+          "charge_start_upper_bound": null,
+          "future_ready": null,
+          "status": "NOT_REPRESENTED_BY_MODEL"
+        },
+        "A04": {
+          "staff_moves_2022_per_bike_year": 26,
+          "staff_rebalanced_dec2025": 52444,
+          "user_reward_move_count": null,
+          "actual_reward_cost": null,
+          "causal_net_gain": null,
+          "physical_purpose_record_contract": false,
+          "periods_not_combined": true
+        },
+        "A05": {
+          "status": "PHYSICAL_PROJECTION",
+          "fleet_total": 6,
+          "user_in_transit": 1,
+          "staff_in_transit": 1,
+          "rewarded_user_moves": null,
+          "paid_reward": null
+        },
+        "A06": {
+          "status": "RAW_ID_VALIDATION_NOT_REPRESENTED",
+          "fleet_total": null
+        },
+        "A07": {
+          "announcement_is_cash": false,
+          "potential_penalty_is_paid": false,
+          "city_share_is_accrual": false,
+          "actual_capex_or_recovery": null,
+          "event_history_explicit": false
+        },
+        "A08": {
+          "SLA9": 100,
+          "SLA10": "NA",
+          "SLA11": "NA",
+          "station_uptime": 99,
+          "station_level_availability_inferred": null,
+          "NA_counted_as_pass": false,
+          "year_2023_2025_comparable": false,
+          "rule_and_measurement_record_explicit": false,
+          "metrics": null
+        },
+        "A09": {
+          "donor_loss": 1,
+          "net_gain": 2,
+          "floors": [
+            4,
+            5,
+            null
+          ],
+          "status_by_floor": [
+            "REJECT_DONOR_LOSS",
+            "REJECT_DONOR_LOSS",
+            "REJECT_DONOR_LOSS"
+          ],
+          "fixture_only": true
+        },
+        "A10": {
+          "pnl": {
+            "2024": {
+              "source": "D12",
+              "reported_income": 6841,
+              "shared_direct_arithmetic": 6841,
+              "reported_minus_calculated": 0,
+              "sum_expense_items": 201862,
+              "model_R19": null,
+              "cash_diff": null,
+              "recovery": null
+            },
+            "2025": {
+              "source": "D13",
+              "reported_income": 24692,
+              "shared_direct_arithmetic": 24693,
+              "reported_minus_calculated": -1,
+              "sum_expense_items": 203453,
+              "model_R19": null,
+              "cash_diff": null,
+              "recovery": null
+            }
+          },
+          "model_R20_annual_difference_not_causal": null,
+          "cash_share_deducted_again": false,
+          "cash_recovery": null
+        },
+        "A11": {
+          "shared_direct_arithmetic": 300,
+          "model_R19": null,
+          "cash_diff": [
+            -300,
+            -800,
+            null
+          ],
+          "cash_recovery": null
+        },
+        "A12": {
+          "missing_relation_backrefs": [
+            [
+              "Q1",
+              "R08"
+            ],
+            [
+              "Q1",
+              "R09"
+            ]
+          ],
+          "missing_decision_backrefs": []
+        }
+      },
+      "legacy_12_fixed_cases": [
+        {
+          "id": "E01a",
+          "result": 6
+        },
+        {
+          "id": "E01b",
+          "result": 6
+        },
+        {
+          "id": "E02a",
+          "result": 0
+        },
+        {
+          "id": "E02b",
+          "result": 5
+        },
+        {
+          "id": "E03",
+          "result": 4
+        },
+        {
+          "id": "E04",
+          "result": 3
+        },
+        {
+          "id": "E05",
+          "result": 13
+        },
+        {
+          "id": "E06",
+          "result": 300
+        },
+        {
+          "id": "E07",
+          "result": -300
+        },
+        {
+          "id": "E08a",
+          "result": -100
+        },
+        {
+          "id": "E08b",
+          "result": 100
+        },
+        {
+          "id": "E09",
+          "result": -500
+        }
+      ],
+      "G4_legacy_equivalence_checked": false
+    },
+    "V1_D": {
+      "structure": {
+        "variables": 47,
+        "relations": 37,
+        "equations": 13,
+        "unknowns": 13,
+        "complexity_cards": 11,
+        "record_types": 10,
+        "missing_relation_backrefs": [],
+        "missing_decision_backrefs": []
+      },
+      "cases": {
+        "A01": {
+          "shared_direct_ratio": "2.91",
+          "observed_revenue_share_pct_approx": 40,
+          "vehicle_and_energy_path_explicit": true,
+          "ROI": null,
+          "causal_choice_effect": null,
+          "interpretation": "rounded annual shares; no proof of preference, individual utilization or profit"
+        },
+        "A02": {
+          "aggregate_ready": [
+            5,
+            5
+          ],
+          "electric_fulfillable_upper_bound": [
+            1,
+            4
+          ],
+          "status": "EXPLICIT_CONDITIONAL_BOUND",
+          "fixture_limits": "no substitution, no replenishment; not a NYC demand forecast"
+        },
+        "A03": {
+          "charge_start_upper_bound": [
+            0,
+            2
+          ],
+          "future_ready": null,
+          "status": "EXPLICIT_CONDITIONAL_BOUND"
+        },
+        "A04": {
+          "staff_moves_2022_per_bike_year": 26,
+          "staff_rebalanced_dec2025": 52444,
+          "user_reward_move_count": null,
+          "actual_reward_cost": null,
+          "causal_net_gain": null,
+          "physical_purpose_record_contract": true,
+          "periods_not_combined": true
+        },
+        "A05": {
+          "status": "PHYSICAL_PROJECTION",
+          "fleet_total": 6,
+          "user_in_transit": 1,
+          "staff_in_transit": 1,
+          "rewarded_user_moves": 1,
+          "paid_reward": 3
+        },
+        "A06": {
+          "status": "REJECT_DUPLICATE_PHYSICAL_ID",
+          "fleet_total": null
+        },
+        "A07": {
+          "announcement_is_cash": false,
+          "potential_penalty_is_paid": false,
+          "city_share_is_accrual": false,
+          "actual_capex_or_recovery": null,
+          "event_history_explicit": true,
+          "financial_events": [
+            {
+              "type": "sponsorship_commitment",
+              "date": "2014-10-28",
+              "commitment_USD_m": 70.5,
+              "actual_payment_USD_m": null,
+              "source": "D02"
+            },
+            {
+              "type": "loan_facility",
+              "date": "2014-10-28",
+              "commitment_USD_m": null,
+              "actual_payment_USD_m": null,
+              "source": "D02"
+            },
+            {
+              "type": "equity_or_other_investment",
+              "date": "2014-10-28",
+              "commitment_USD_m": 5,
+              "actual_payment_USD_m": null,
+              "source": "D02"
+            },
+            {
+              "type": "capex_commitment",
+              "date": "2018-11-29",
+              "commitment_USD_m": 100,
+              "actual_payment_USD_m": null,
+              "source": "D03"
+            },
+            {
+              "type": "revenue_share",
+              "period": "2025",
+              "reported_cash_basis_share_USD": 4210873,
+              "recognized_expense_USD": null,
+              "payment_date": null,
+              "source": "D14"
+            }
+          ],
+          "enforcement_events": [
+            {
+              "period": "2018-09",
+              "reported_pct": 57,
+              "required_pct": 90,
+              "enforcement_decision": "not fined per Comptroller",
+              "amount_paid": null,
+              "source": "D08"
+            },
+            {
+              "period": "2023-06–07",
+              "potential_penalty_USD": 812000,
+              "amount_assessed": null,
+              "amount_paid": null,
+              "source": "D08"
+            }
+          ],
+          "contract_events": [
+            {
+              "event_id": "D02",
+              "announcement_date": "2014-10-28",
+              "effective_from": null,
+              "status": "announced",
+              "purpose": "expansion and improvement",
+              "source": "D02"
+            },
+            {
+              "event_id": "D03",
+              "announcement_date": "2018-11-29",
+              "effective_from": null,
+              "status": "announced",
+              "operator": "Lyft",
+              "asset_or_right": "acquisition approval and exclusive service-area operation; reduced-fare membership",
+              "source": "D03"
+            },
+            {
+              "event_id": "D10",
+              "as_of": "2025-11",
+              "status": "observed",
+              "expiry_reported": "2029-05",
+              "owner": "Lyft (as reported)",
+              "transition_cost": null,
+              "source": "D10"
+            }
+          ]
+        },
+        "A08": {
+          "SLA9": 100,
+          "SLA10": "NA",
+          "SLA11": "NA",
+          "station_uptime": 99,
+          "station_level_availability_inferred": null,
+          "NA_counted_as_pass": false,
+          "year_2023_2025_comparable": false,
+          "rule_and_measurement_record_explicit": true,
+          "metrics": [
+            {
+              "id": "SLA9",
+              "period": "2025-12",
+              "scope": "system",
+              "definition": "fleet sampled daily 11–15 (operator report)",
+              "value": 100,
+              "source": "D16"
+            },
+            {
+              "id": "SLA10",
+              "period": "2025-12",
+              "scope": "Never-Die stations",
+              "status": "NA",
+              "value": null,
+              "source": "D16"
+            },
+            {
+              "id": "SLA11",
+              "period": "2025-12",
+              "scope": "individual station outage",
+              "status": "NA",
+              "value": null,
+              "source": "D16"
+            },
+            {
+              "id": "T02-D05",
+              "period": "2023-06–07",
+              "scope": "average station",
+              "definition": "station time with no available bike or dock, peak 7–11 and 16–22",
+              "value": 9,
+              "source": "D05"
+            }
+          ]
+        },
+        "A09": {
+          "donor_loss": 1,
+          "net_gain": 2,
+          "floors": [
+            4,
+            5,
+            null
+          ],
+          "status_by_floor": [
+            "CONDITIONAL_CANDIDATE",
+            "REJECT_FLOOR",
+            "HOLD"
+          ],
+          "fixture_only": true
+        },
+        "A10": {
+          "pnl": {
+            "2024": {
+              "source": "D12",
+              "reported_income": 6841,
+              "shared_direct_arithmetic": 6841,
+              "reported_minus_calculated": 0,
+              "sum_expense_items": 201862,
+              "model_R19": 6841,
+              "cash_diff": null,
+              "recovery": null
+            },
+            "2025": {
+              "source": "D13",
+              "reported_income": 24692,
+              "shared_direct_arithmetic": 24693,
+              "reported_minus_calculated": -1,
+              "sum_expense_items": 203453,
+              "model_R19": 24693,
+              "cash_diff": null,
+              "recovery": null
+            }
+          },
+          "model_R20_annual_difference_not_causal": 17852,
+          "cash_share_deducted_again": false,
+          "cash_recovery": null
+        },
+        "A11": {
+          "shared_direct_arithmetic": 300,
+          "model_R19": 300,
+          "cash_diff": [
+            -300,
+            -800,
+            null
+          ],
+          "cash_recovery": null
+        },
+        "A12": {
+          "missing_relation_backrefs": [],
+          "missing_decision_backrefs": []
+        }
+      },
+      "legacy_12_fixed_cases": [
+        {
+          "id": "E01a",
+          "result": 6
+        },
+        {
+          "id": "E01b",
+          "result": 6
+        },
+        {
+          "id": "E02a",
+          "result": 0
+        },
+        {
+          "id": "E02b",
+          "result": 5
+        },
+        {
+          "id": "E03",
+          "result": 4
+        },
+        {
+          "id": "E04",
+          "result": 3
+        },
+        {
+          "id": "E05",
+          "result": 13
+        },
+        {
+          "id": "E06",
+          "result": 300
+        },
+        {
+          "id": "E07",
+          "result": -300
+        },
+        {
+          "id": "E08a",
+          "result": -100
+        },
+        {
+          "id": "E08b",
+          "result": 100
+        },
+        {
+          "id": "E09",
+          "result": -500
+        }
+      ],
+      "G4_legacy_equivalence_checked": true
+    },
+    "V1_minus_G1": {
+      "structure": {
+        "variables": 43,
+        "relations": 34,
+        "equations": 11,
+        "unknowns": 12,
+        "complexity_cards": 10,
+        "record_types": 8,
+        "missing_relation_backrefs": [],
+        "missing_decision_backrefs": []
+      },
+      "cases": {
+        "A01": {
+          "shared_direct_ratio": "2.91",
+          "observed_revenue_share_pct_approx": 40,
+          "vehicle_and_energy_path_explicit": false,
+          "ROI": null,
+          "causal_choice_effect": null,
+          "interpretation": "rounded annual shares; no proof of preference, individual utilization or profit"
+        },
+        "A02": {
+          "aggregate_ready": [
+            5,
+            5
+          ],
+          "electric_fulfillable_upper_bound": null,
+          "status": "NOT_REPRESENTED_BY_MODEL",
+          "fixture_limits": "no substitution, no replenishment; not a NYC demand forecast"
+        },
+        "A03": {
+          "charge_start_upper_bound": null,
+          "future_ready": null,
+          "status": "NOT_REPRESENTED_BY_MODEL"
+        },
+        "A04": {
+          "staff_moves_2022_per_bike_year": 26,
+          "staff_rebalanced_dec2025": 52444,
+          "user_reward_move_count": null,
+          "actual_reward_cost": null,
+          "causal_net_gain": null,
+          "physical_purpose_record_contract": true,
+          "periods_not_combined": true
+        },
+        "A05": {
+          "status": "PHYSICAL_PROJECTION",
+          "fleet_total": 6,
+          "user_in_transit": 1,
+          "staff_in_transit": 1,
+          "rewarded_user_moves": 1,
+          "paid_reward": 3
+        },
+        "A06": {
+          "status": "REJECT_DUPLICATE_PHYSICAL_ID",
+          "fleet_total": null
+        },
+        "A07": {
+          "announcement_is_cash": false,
+          "potential_penalty_is_paid": false,
+          "city_share_is_accrual": false,
+          "actual_capex_or_recovery": null,
+          "event_history_explicit": true,
+          "financial_events": [
+            {
+              "type": "sponsorship_commitment",
+              "date": "2014-10-28",
+              "commitment_USD_m": 70.5,
+              "actual_payment_USD_m": null,
+              "source": "D02"
+            },
+            {
+              "type": "loan_facility",
+              "date": "2014-10-28",
+              "commitment_USD_m": null,
+              "actual_payment_USD_m": null,
+              "source": "D02"
+            },
+            {
+              "type": "equity_or_other_investment",
+              "date": "2014-10-28",
+              "commitment_USD_m": 5,
+              "actual_payment_USD_m": null,
+              "source": "D02"
+            },
+            {
+              "type": "capex_commitment",
+              "date": "2018-11-29",
+              "commitment_USD_m": 100,
+              "actual_payment_USD_m": null,
+              "source": "D03"
+            },
+            {
+              "type": "revenue_share",
+              "period": "2025",
+              "reported_cash_basis_share_USD": 4210873,
+              "recognized_expense_USD": null,
+              "payment_date": null,
+              "source": "D14"
+            }
+          ],
+          "enforcement_events": [
+            {
+              "period": "2018-09",
+              "reported_pct": 57,
+              "required_pct": 90,
+              "enforcement_decision": "not fined per Comptroller",
+              "amount_paid": null,
+              "source": "D08"
+            },
+            {
+              "period": "2023-06–07",
+              "potential_penalty_USD": 812000,
+              "amount_assessed": null,
+              "amount_paid": null,
+              "source": "D08"
+            }
+          ],
+          "contract_events": [
+            {
+              "event_id": "D02",
+              "announcement_date": "2014-10-28",
+              "effective_from": null,
+              "status": "announced",
+              "purpose": "expansion and improvement",
+              "source": "D02"
+            },
+            {
+              "event_id": "D03",
+              "announcement_date": "2018-11-29",
+              "effective_from": null,
+              "status": "announced",
+              "operator": "Lyft",
+              "asset_or_right": "acquisition approval and exclusive service-area operation; reduced-fare membership",
+              "source": "D03"
+            },
+            {
+              "event_id": "D10",
+              "as_of": "2025-11",
+              "status": "observed",
+              "expiry_reported": "2029-05",
+              "owner": "Lyft (as reported)",
+              "transition_cost": null,
+              "source": "D10"
+            }
+          ]
+        },
+        "A08": {
+          "SLA9": 100,
+          "SLA10": "NA",
+          "SLA11": "NA",
+          "station_uptime": 99,
+          "station_level_availability_inferred": null,
+          "NA_counted_as_pass": false,
+          "year_2023_2025_comparable": false,
+          "rule_and_measurement_record_explicit": true,
+          "metrics": [
+            {
+              "id": "SLA9",
+              "period": "2025-12",
+              "scope": "system",
+              "definition": "fleet sampled daily 11–15 (operator report)",
+              "value": 100,
+              "source": "D16"
+            },
+            {
+              "id": "SLA10",
+              "period": "2025-12",
+              "scope": "Never-Die stations",
+              "status": "NA",
+              "value": null,
+              "source": "D16"
+            },
+            {
+              "id": "SLA11",
+              "period": "2025-12",
+              "scope": "individual station outage",
+              "status": "NA",
+              "value": null,
+              "source": "D16"
+            },
+            {
+              "id": "T02-D05",
+              "period": "2023-06–07",
+              "scope": "average station",
+              "definition": "station time with no available bike or dock, peak 7–11 and 16–22",
+              "value": 9,
+              "source": "D05"
+            }
+          ]
+        },
+        "A09": {
+          "donor_loss": 1,
+          "net_gain": 2,
+          "floors": [
+            4,
+            5,
+            null
+          ],
+          "status_by_floor": [
+            "CONDITIONAL_CANDIDATE",
+            "REJECT_FLOOR",
+            "HOLD"
+          ],
+          "fixture_only": true
+        },
+        "A10": {
+          "pnl": {
+            "2024": {
+              "source": "D12",
+              "reported_income": 6841,
+              "shared_direct_arithmetic": 6841,
+              "reported_minus_calculated": 0,
+              "sum_expense_items": 201862,
+              "model_R19": 6841,
+              "cash_diff": null,
+              "recovery": null
+            },
+            "2025": {
+              "source": "D13",
+              "reported_income": 24692,
+              "shared_direct_arithmetic": 24693,
+              "reported_minus_calculated": -1,
+              "sum_expense_items": 203453,
+              "model_R19": 24693,
+              "cash_diff": null,
+              "recovery": null
+            }
+          },
+          "model_R20_annual_difference_not_causal": 17852,
+          "cash_share_deducted_again": false,
+          "cash_recovery": null
+        },
+        "A11": {
+          "shared_direct_arithmetic": 300,
+          "model_R19": 300,
+          "cash_diff": [
+            -300,
+            -800,
+            null
+          ],
+          "cash_recovery": null
+        },
+        "A12": {
+          "missing_relation_backrefs": [],
+          "missing_decision_backrefs": []
+        }
+      },
+      "legacy_12_fixed_cases": [
+        {
+          "id": "E01a",
+          "result": 6
+        },
+        {
+          "id": "E01b",
+          "result": 6
+        },
+        {
+          "id": "E02a",
+          "result": 0
+        },
+        {
+          "id": "E02b",
+          "result": 5
+        },
+        {
+          "id": "E03",
+          "result": 4
+        },
+        {
+          "id": "E04",
+          "result": 3
+        },
+        {
+          "id": "E05",
+          "result": 13
+        },
+        {
+          "id": "E06",
+          "result": 300
+        },
+        {
+          "id": "E07",
+          "result": -300
+        },
+        {
+          "id": "E08a",
+          "result": -100
+        },
+        {
+          "id": "E08b",
+          "result": 100
+        },
+        {
+          "id": "E09",
+          "result": -500
+        }
+      ],
+      "G4_legacy_equivalence_checked": true
+    },
+    "V1_minus_G2": {
+      "structure": {
+        "variables": 45,
+        "relations": 35,
+        "equations": 13,
+        "unknowns": 12,
+        "complexity_cards": 10,
+        "record_types": 8,
+        "missing_relation_backrefs": [],
+        "missing_decision_backrefs": []
+      },
+      "cases": {
+        "A01": {
+          "shared_direct_ratio": "2.91",
+          "observed_revenue_share_pct_approx": 40,
+          "vehicle_and_energy_path_explicit": true,
+          "ROI": null,
+          "causal_choice_effect": null,
+          "interpretation": "rounded annual shares; no proof of preference, individual utilization or profit"
+        },
+        "A02": {
+          "aggregate_ready": [
+            5,
+            5
+          ],
+          "electric_fulfillable_upper_bound": [
+            1,
+            4
+          ],
+          "status": "EXPLICIT_CONDITIONAL_BOUND",
+          "fixture_limits": "no substitution, no replenishment; not a NYC demand forecast"
+        },
+        "A03": {
+          "charge_start_upper_bound": [
+            0,
+            2
+          ],
+          "future_ready": null,
+          "status": "EXPLICIT_CONDITIONAL_BOUND"
+        },
+        "A04": {
+          "staff_moves_2022_per_bike_year": 26,
+          "staff_rebalanced_dec2025": 52444,
+          "user_reward_move_count": null,
+          "actual_reward_cost": null,
+          "causal_net_gain": null,
+          "physical_purpose_record_contract": false,
+          "periods_not_combined": true
+        },
+        "A05": {
+          "status": "PHYSICAL_PROJECTION",
+          "fleet_total": 6,
+          "user_in_transit": 1,
+          "staff_in_transit": 1,
+          "rewarded_user_moves": null,
+          "paid_reward": null
+        },
+        "A06": {
+          "status": "RAW_ID_VALIDATION_NOT_REPRESENTED",
+          "fleet_total": null
+        },
+        "A07": {
+          "announcement_is_cash": false,
+          "potential_penalty_is_paid": false,
+          "city_share_is_accrual": false,
+          "actual_capex_or_recovery": null,
+          "event_history_explicit": true,
+          "financial_events": [
+            {
+              "type": "sponsorship_commitment",
+              "date": "2014-10-28",
+              "commitment_USD_m": 70.5,
+              "actual_payment_USD_m": null,
+              "source": "D02"
+            },
+            {
+              "type": "loan_facility",
+              "date": "2014-10-28",
+              "commitment_USD_m": null,
+              "actual_payment_USD_m": null,
+              "source": "D02"
+            },
+            {
+              "type": "equity_or_other_investment",
+              "date": "2014-10-28",
+              "commitment_USD_m": 5,
+              "actual_payment_USD_m": null,
+              "source": "D02"
+            },
+            {
+              "type": "capex_commitment",
+              "date": "2018-11-29",
+              "commitment_USD_m": 100,
+              "actual_payment_USD_m": null,
+              "source": "D03"
+            },
+            {
+              "type": "revenue_share",
+              "period": "2025",
+              "reported_cash_basis_share_USD": 4210873,
+              "recognized_expense_USD": null,
+              "payment_date": null,
+              "source": "D14"
+            }
+          ],
+          "enforcement_events": [
+            {
+              "period": "2018-09",
+              "reported_pct": 57,
+              "required_pct": 90,
+              "enforcement_decision": "not fined per Comptroller",
+              "amount_paid": null,
+              "source": "D08"
+            },
+            {
+              "period": "2023-06–07",
+              "potential_penalty_USD": 812000,
+              "amount_assessed": null,
+              "amount_paid": null,
+              "source": "D08"
+            }
+          ],
+          "contract_events": [
+            {
+              "event_id": "D02",
+              "announcement_date": "2014-10-28",
+              "effective_from": null,
+              "status": "announced",
+              "purpose": "expansion and improvement",
+              "source": "D02"
+            },
+            {
+              "event_id": "D03",
+              "announcement_date": "2018-11-29",
+              "effective_from": null,
+              "status": "announced",
+              "operator": "Lyft",
+              "asset_or_right": "acquisition approval and exclusive service-area operation; reduced-fare membership",
+              "source": "D03"
+            },
+            {
+              "event_id": "D10",
+              "as_of": "2025-11",
+              "status": "observed",
+              "expiry_reported": "2029-05",
+              "owner": "Lyft (as reported)",
+              "transition_cost": null,
+              "source": "D10"
+            }
+          ]
+        },
+        "A08": {
+          "SLA9": 100,
+          "SLA10": "NA",
+          "SLA11": "NA",
+          "station_uptime": 99,
+          "station_level_availability_inferred": null,
+          "NA_counted_as_pass": false,
+          "year_2023_2025_comparable": false,
+          "rule_and_measurement_record_explicit": true,
+          "metrics": [
+            {
+              "id": "SLA9",
+              "period": "2025-12",
+              "scope": "system",
+              "definition": "fleet sampled daily 11–15 (operator report)",
+              "value": 100,
+              "source": "D16"
+            },
+            {
+              "id": "SLA10",
+              "period": "2025-12",
+              "scope": "Never-Die stations",
+              "status": "NA",
+              "value": null,
+              "source": "D16"
+            },
+            {
+              "id": "SLA11",
+              "period": "2025-12",
+              "scope": "individual station outage",
+              "status": "NA",
+              "value": null,
+              "source": "D16"
+            },
+            {
+              "id": "T02-D05",
+              "period": "2023-06–07",
+              "scope": "average station",
+              "definition": "station time with no available bike or dock, peak 7–11 and 16–22",
+              "value": 9,
+              "source": "D05"
+            }
+          ]
+        },
+        "A09": {
+          "donor_loss": 1,
+          "net_gain": 2,
+          "floors": [
+            4,
+            5,
+            null
+          ],
+          "status_by_floor": [
+            "CONDITIONAL_CANDIDATE",
+            "REJECT_FLOOR",
+            "HOLD"
+          ],
+          "fixture_only": true
+        },
+        "A10": {
+          "pnl": {
+            "2024": {
+              "source": "D12",
+              "reported_income": 6841,
+              "shared_direct_arithmetic": 6841,
+              "reported_minus_calculated": 0,
+              "sum_expense_items": 201862,
+              "model_R19": 6841,
+              "cash_diff": null,
+              "recovery": null
+            },
+            "2025": {
+              "source": "D13",
+              "reported_income": 24692,
+              "shared_direct_arithmetic": 24693,
+              "reported_minus_calculated": -1,
+              "sum_expense_items": 203453,
+              "model_R19": 24693,
+              "cash_diff": null,
+              "recovery": null
+            }
+          },
+          "model_R20_annual_difference_not_causal": 17852,
+          "cash_share_deducted_again": false,
+          "cash_recovery": null
+        },
+        "A11": {
+          "shared_direct_arithmetic": 300,
+          "model_R19": 300,
+          "cash_diff": [
+            -300,
+            -800,
+            null
+          ],
+          "cash_recovery": null
+        },
+        "A12": {
+          "missing_relation_backrefs": [],
+          "missing_decision_backrefs": []
+        }
+      },
+      "legacy_12_fixed_cases": [
+        {
+          "id": "E01a",
+          "result": 6
+        },
+        {
+          "id": "E01b",
+          "result": 6
+        },
+        {
+          "id": "E02a",
+          "result": 0
+        },
+        {
+          "id": "E02b",
+          "result": 5
+        },
+        {
+          "id": "E03",
+          "result": 4
+        },
+        {
+          "id": "E04",
+          "result": 3
+        },
+        {
+          "id": "E05",
+          "result": 13
+        },
+        {
+          "id": "E06",
+          "result": 300
+        },
+        {
+          "id": "E07",
+          "result": -300
+        },
+        {
+          "id": "E08a",
+          "result": -100
+        },
+        {
+          "id": "E08b",
+          "result": 100
+        },
+        {
+          "id": "E09",
+          "result": -500
+        }
+      ],
+      "G4_legacy_equivalence_checked": true
+    },
+    "V1_minus_G3": {
+      "structure": {
+        "variables": 43,
+        "relations": 34,
+        "equations": 13,
+        "unknowns": 12,
+        "complexity_cards": 10,
+        "record_types": 6,
+        "missing_relation_backrefs": [],
+        "missing_decision_backrefs": []
+      },
+      "cases": {
+        "A01": {
+          "shared_direct_ratio": "2.91",
+          "observed_revenue_share_pct_approx": 40,
+          "vehicle_and_energy_path_explicit": true,
+          "ROI": null,
+          "causal_choice_effect": null,
+          "interpretation": "rounded annual shares; no proof of preference, individual utilization or profit"
+        },
+        "A02": {
+          "aggregate_ready": [
+            5,
+            5
+          ],
+          "electric_fulfillable_upper_bound": [
+            1,
+            4
+          ],
+          "status": "EXPLICIT_CONDITIONAL_BOUND",
+          "fixture_limits": "no substitution, no replenishment; not a NYC demand forecast"
+        },
+        "A03": {
+          "charge_start_upper_bound": [
+            0,
+            2
+          ],
+          "future_ready": null,
+          "status": "EXPLICIT_CONDITIONAL_BOUND"
+        },
+        "A04": {
+          "staff_moves_2022_per_bike_year": 26,
+          "staff_rebalanced_dec2025": 52444,
+          "user_reward_move_count": null,
+          "actual_reward_cost": null,
+          "causal_net_gain": null,
+          "physical_purpose_record_contract": true,
+          "periods_not_combined": true
+        },
+        "A05": {
+          "status": "PHYSICAL_PROJECTION",
+          "fleet_total": 6,
+          "user_in_transit": 1,
+          "staff_in_transit": 1,
+          "rewarded_user_moves": 1,
+          "paid_reward": 3
+        },
+        "A06": {
+          "status": "REJECT_DUPLICATE_PHYSICAL_ID",
+          "fleet_total": null
+        },
+        "A07": {
+          "announcement_is_cash": false,
+          "potential_penalty_is_paid": false,
+          "city_share_is_accrual": false,
+          "actual_capex_or_recovery": null,
+          "event_history_explicit": false
+        },
+        "A08": {
+          "SLA9": 100,
+          "SLA10": "NA",
+          "SLA11": "NA",
+          "station_uptime": 99,
+          "station_level_availability_inferred": null,
+          "NA_counted_as_pass": false,
+          "year_2023_2025_comparable": false,
+          "rule_and_measurement_record_explicit": false,
+          "metrics": null
+        },
+        "A09": {
+          "donor_loss": 1,
+          "net_gain": 2,
+          "floors": [
+            4,
+            5,
+            null
+          ],
+          "status_by_floor": [
+            "CONDITIONAL_CANDIDATE",
+            "REJECT_FLOOR",
+            "HOLD"
+          ],
+          "fixture_only": true
+        },
+        "A10": {
+          "pnl": {
+            "2024": {
+              "source": "D12",
+              "reported_income": 6841,
+              "shared_direct_arithmetic": 6841,
+              "reported_minus_calculated": 0,
+              "sum_expense_items": 201862,
+              "model_R19": 6841,
+              "cash_diff": null,
+              "recovery": null
+            },
+            "2025": {
+              "source": "D13",
+              "reported_income": 24692,
+              "shared_direct_arithmetic": 24693,
+              "reported_minus_calculated": -1,
+              "sum_expense_items": 203453,
+              "model_R19": 24693,
+              "cash_diff": null,
+              "recovery": null
+            }
+          },
+          "model_R20_annual_difference_not_causal": 17852,
+          "cash_share_deducted_again": false,
+          "cash_recovery": null
+        },
+        "A11": {
+          "shared_direct_arithmetic": 300,
+          "model_R19": 300,
+          "cash_diff": [
+            -300,
+            -800,
+            null
+          ],
+          "cash_recovery": null
+        },
+        "A12": {
+          "missing_relation_backrefs": [],
+          "missing_decision_backrefs": []
+        }
+      },
+      "legacy_12_fixed_cases": [
+        {
+          "id": "E01a",
+          "result": 6
+        },
+        {
+          "id": "E01b",
+          "result": 6
+        },
+        {
+          "id": "E02a",
+          "result": 0
+        },
+        {
+          "id": "E02b",
+          "result": 5
+        },
+        {
+          "id": "E03",
+          "result": 4
+        },
+        {
+          "id": "E04",
+          "result": 3
+        },
+        {
+          "id": "E05",
+          "result": 13
+        },
+        {
+          "id": "E06",
+          "result": 300
+        },
+        {
+          "id": "E07",
+          "result": -300
+        },
+        {
+          "id": "E08a",
+          "result": -100
+        },
+        {
+          "id": "E08b",
+          "result": 100
+        },
+        {
+          "id": "E09",
+          "result": -500
+        }
+      ],
+      "G4_legacy_equivalence_checked": true
+    },
+    "V1_minus_G4": {
+      "structure": {
+        "variables": 46,
+        "relations": 36,
+        "equations": 11,
+        "unknowns": 12,
+        "complexity_cards": 10,
+        "record_types": 8,
+        "missing_relation_backrefs": [],
+        "missing_decision_backrefs": []
+      },
+      "cases": {
+        "A01": {
+          "shared_direct_ratio": "2.91",
+          "observed_revenue_share_pct_approx": 40,
+          "vehicle_and_energy_path_explicit": true,
+          "ROI": null,
+          "causal_choice_effect": null,
+          "interpretation": "rounded annual shares; no proof of preference, individual utilization or profit"
+        },
+        "A02": {
+          "aggregate_ready": [
+            5,
+            5
+          ],
+          "electric_fulfillable_upper_bound": [
+            1,
+            4
+          ],
+          "status": "EXPLICIT_CONDITIONAL_BOUND",
+          "fixture_limits": "no substitution, no replenishment; not a NYC demand forecast"
+        },
+        "A03": {
+          "charge_start_upper_bound": [
+            0,
+            2
+          ],
+          "future_ready": null,
+          "status": "EXPLICIT_CONDITIONAL_BOUND"
+        },
+        "A04": {
+          "staff_moves_2022_per_bike_year": 26,
+          "staff_rebalanced_dec2025": 52444,
+          "user_reward_move_count": null,
+          "actual_reward_cost": null,
+          "causal_net_gain": null,
+          "physical_purpose_record_contract": true,
+          "periods_not_combined": true
+        },
+        "A05": {
+          "status": "PHYSICAL_PROJECTION",
+          "fleet_total": 6,
+          "user_in_transit": 1,
+          "staff_in_transit": 1,
+          "rewarded_user_moves": 1,
+          "paid_reward": 3
+        },
+        "A06": {
+          "status": "REJECT_DUPLICATE_PHYSICAL_ID",
+          "fleet_total": null
+        },
+        "A07": {
+          "announcement_is_cash": false,
+          "potential_penalty_is_paid": false,
+          "city_share_is_accrual": false,
+          "actual_capex_or_recovery": null,
+          "event_history_explicit": true,
+          "financial_events": [
+            {
+              "type": "sponsorship_commitment",
+              "date": "2014-10-28",
+              "commitment_USD_m": 70.5,
+              "actual_payment_USD_m": null,
+              "source": "D02"
+            },
+            {
+              "type": "loan_facility",
+              "date": "2014-10-28",
+              "commitment_USD_m": null,
+              "actual_payment_USD_m": null,
+              "source": "D02"
+            },
+            {
+              "type": "equity_or_other_investment",
+              "date": "2014-10-28",
+              "commitment_USD_m": 5,
+              "actual_payment_USD_m": null,
+              "source": "D02"
+            },
+            {
+              "type": "capex_commitment",
+              "date": "2018-11-29",
+              "commitment_USD_m": 100,
+              "actual_payment_USD_m": null,
+              "source": "D03"
+            },
+            {
+              "type": "revenue_share",
+              "period": "2025",
+              "reported_cash_basis_share_USD": 4210873,
+              "recognized_expense_USD": null,
+              "payment_date": null,
+              "source": "D14"
+            }
+          ],
+          "enforcement_events": [
+            {
+              "period": "2018-09",
+              "reported_pct": 57,
+              "required_pct": 90,
+              "enforcement_decision": "not fined per Comptroller",
+              "amount_paid": null,
+              "source": "D08"
+            },
+            {
+              "period": "2023-06–07",
+              "potential_penalty_USD": 812000,
+              "amount_assessed": null,
+              "amount_paid": null,
+              "source": "D08"
+            }
+          ],
+          "contract_events": [
+            {
+              "event_id": "D02",
+              "announcement_date": "2014-10-28",
+              "effective_from": null,
+              "status": "announced",
+              "purpose": "expansion and improvement",
+              "source": "D02"
+            },
+            {
+              "event_id": "D03",
+              "announcement_date": "2018-11-29",
+              "effective_from": null,
+              "status": "announced",
+              "operator": "Lyft",
+              "asset_or_right": "acquisition approval and exclusive service-area operation; reduced-fare membership",
+              "source": "D03"
+            },
+            {
+              "event_id": "D10",
+              "as_of": "2025-11",
+              "status": "observed",
+              "expiry_reported": "2029-05",
+              "owner": "Lyft (as reported)",
+              "transition_cost": null,
+              "source": "D10"
+            }
+          ]
+        },
+        "A08": {
+          "SLA9": 100,
+          "SLA10": "NA",
+          "SLA11": "NA",
+          "station_uptime": 99,
+          "station_level_availability_inferred": null,
+          "NA_counted_as_pass": false,
+          "year_2023_2025_comparable": false,
+          "rule_and_measurement_record_explicit": true,
+          "metrics": [
+            {
+              "id": "SLA9",
+              "period": "2025-12",
+              "scope": "system",
+              "definition": "fleet sampled daily 11–15 (operator report)",
+              "value": 100,
+              "source": "D16"
+            },
+            {
+              "id": "SLA10",
+              "period": "2025-12",
+              "scope": "Never-Die stations",
+              "status": "NA",
+              "value": null,
+              "source": "D16"
+            },
+            {
+              "id": "SLA11",
+              "period": "2025-12",
+              "scope": "individual station outage",
+              "status": "NA",
+              "value": null,
+              "source": "D16"
+            },
+            {
+              "id": "T02-D05",
+              "period": "2023-06–07",
+              "scope": "average station",
+              "definition": "station time with no available bike or dock, peak 7–11 and 16–22",
+              "value": 9,
+              "source": "D05"
+            }
+          ]
+        },
+        "A09": {
+          "donor_loss": 1,
+          "net_gain": 2,
+          "floors": [
+            4,
+            5,
+            null
+          ],
+          "status_by_floor": [
+            "CONDITIONAL_CANDIDATE",
+            "REJECT_FLOOR",
+            "HOLD"
+          ],
+          "fixture_only": true
+        },
+        "A10": {
+          "pnl": {
+            "2024": {
+              "source": "D12",
+              "reported_income": 6841,
+              "shared_direct_arithmetic": 6841,
+              "reported_minus_calculated": 0,
+              "sum_expense_items": 201862,
+              "model_R19": null,
+              "cash_diff": null,
+              "recovery": null
+            },
+            "2025": {
+              "source": "D13",
+              "reported_income": 24692,
+              "shared_direct_arithmetic": 24693,
+              "reported_minus_calculated": -1,
+              "sum_expense_items": 203453,
+              "model_R19": null,
+              "cash_diff": null,
+              "recovery": null
+            }
+          },
+          "model_R20_annual_difference_not_causal": null,
+          "cash_share_deducted_again": false,
+          "cash_recovery": null
+        },
+        "A11": {
+          "shared_direct_arithmetic": 300,
+          "model_R19": null,
+          "cash_diff": [
+            -300,
+            -800,
+            null
+          ],
+          "cash_recovery": null
+        },
+        "A12": {
+          "missing_relation_backrefs": [],
+          "missing_decision_backrefs": []
+        }
+      },
+      "legacy_12_fixed_cases": [
+        {
+          "id": "E01a",
+          "result": 6
+        },
+        {
+          "id": "E01b",
+          "result": 6
+        },
+        {
+          "id": "E02a",
+          "result": 0
+        },
+        {
+          "id": "E02b",
+          "result": 5
+        },
+        {
+          "id": "E03",
+          "result": 4
+        },
+        {
+          "id": "E04",
+          "result": 3
+        },
+        {
+          "id": "E05",
+          "result": 13
+        },
+        {
+          "id": "E06",
+          "result": 300
+        },
+        {
+          "id": "E07",
+          "result": -300
+        },
+        {
+          "id": "E08a",
+          "result": -100
+        },
+        {
+          "id": "E08b",
+          "result": 100
+        },
+        {
+          "id": "E09",
+          "result": -500
+        }
+      ],
+      "G4_legacy_equivalence_checked": false
+    },
+    "V1_minus_REPAIR": {
+      "structure": {
+        "variables": 47,
+        "relations": 37,
+        "equations": 13,
+        "unknowns": 13,
+        "complexity_cards": 11,
+        "record_types": 10,
+        "missing_relation_backrefs": [
+          [
+            "Q1",
+            "R08"
+          ],
+          [
+            "Q1",
+            "R09"
+          ]
+        ],
+        "missing_decision_backrefs": []
+      },
+      "cases": {
+        "A01": {
+          "shared_direct_ratio": "2.91",
+          "observed_revenue_share_pct_approx": 40,
+          "vehicle_and_energy_path_explicit": true,
+          "ROI": null,
+          "causal_choice_effect": null,
+          "interpretation": "rounded annual shares; no proof of preference, individual utilization or profit"
+        },
+        "A02": {
+          "aggregate_ready": [
+            5,
+            5
+          ],
+          "electric_fulfillable_upper_bound": [
+            1,
+            4
+          ],
+          "status": "EXPLICIT_CONDITIONAL_BOUND",
+          "fixture_limits": "no substitution, no replenishment; not a NYC demand forecast"
+        },
+        "A03": {
+          "charge_start_upper_bound": [
+            0,
+            2
+          ],
+          "future_ready": null,
+          "status": "EXPLICIT_CONDITIONAL_BOUND"
+        },
+        "A04": {
+          "staff_moves_2022_per_bike_year": 26,
+          "staff_rebalanced_dec2025": 52444,
+          "user_reward_move_count": null,
+          "actual_reward_cost": null,
+          "causal_net_gain": null,
+          "physical_purpose_record_contract": true,
+          "periods_not_combined": true
+        },
+        "A05": {
+          "status": "PHYSICAL_PROJECTION",
+          "fleet_total": 6,
+          "user_in_transit": 1,
+          "staff_in_transit": 1,
+          "rewarded_user_moves": 1,
+          "paid_reward": 3
+        },
+        "A06": {
+          "status": "REJECT_DUPLICATE_PHYSICAL_ID",
+          "fleet_total": null
+        },
+        "A07": {
+          "announcement_is_cash": false,
+          "potential_penalty_is_paid": false,
+          "city_share_is_accrual": false,
+          "actual_capex_or_recovery": null,
+          "event_history_explicit": true,
+          "financial_events": [
+            {
+              "type": "sponsorship_commitment",
+              "date": "2014-10-28",
+              "commitment_USD_m": 70.5,
+              "actual_payment_USD_m": null,
+              "source": "D02"
+            },
+            {
+              "type": "loan_facility",
+              "date": "2014-10-28",
+              "commitment_USD_m": null,
+              "actual_payment_USD_m": null,
+              "source": "D02"
+            },
+            {
+              "type": "equity_or_other_investment",
+              "date": "2014-10-28",
+              "commitment_USD_m": 5,
+              "actual_payment_USD_m": null,
+              "source": "D02"
+            },
+            {
+              "type": "capex_commitment",
+              "date": "2018-11-29",
+              "commitment_USD_m": 100,
+              "actual_payment_USD_m": null,
+              "source": "D03"
+            },
+            {
+              "type": "revenue_share",
+              "period": "2025",
+              "reported_cash_basis_share_USD": 4210873,
+              "recognized_expense_USD": null,
+              "payment_date": null,
+              "source": "D14"
+            }
+          ],
+          "enforcement_events": [
+            {
+              "period": "2018-09",
+              "reported_pct": 57,
+              "required_pct": 90,
+              "enforcement_decision": "not fined per Comptroller",
+              "amount_paid": null,
+              "source": "D08"
+            },
+            {
+              "period": "2023-06–07",
+              "potential_penalty_USD": 812000,
+              "amount_assessed": null,
+              "amount_paid": null,
+              "source": "D08"
+            }
+          ],
+          "contract_events": [
+            {
+              "event_id": "D02",
+              "announcement_date": "2014-10-28",
+              "effective_from": null,
+              "status": "announced",
+              "purpose": "expansion and improvement",
+              "source": "D02"
+            },
+            {
+              "event_id": "D03",
+              "announcement_date": "2018-11-29",
+              "effective_from": null,
+              "status": "announced",
+              "operator": "Lyft",
+              "asset_or_right": "acquisition approval and exclusive service-area operation; reduced-fare membership",
+              "source": "D03"
+            },
+            {
+              "event_id": "D10",
+              "as_of": "2025-11",
+              "status": "observed",
+              "expiry_reported": "2029-05",
+              "owner": "Lyft (as reported)",
+              "transition_cost": null,
+              "source": "D10"
+            }
+          ]
+        },
+        "A08": {
+          "SLA9": 100,
+          "SLA10": "NA",
+          "SLA11": "NA",
+          "station_uptime": 99,
+          "station_level_availability_inferred": null,
+          "NA_counted_as_pass": false,
+          "year_2023_2025_comparable": false,
+          "rule_and_measurement_record_explicit": true,
+          "metrics": [
+            {
+              "id": "SLA9",
+              "period": "2025-12",
+              "scope": "system",
+              "definition": "fleet sampled daily 11–15 (operator report)",
+              "value": 100,
+              "source": "D16"
+            },
+            {
+              "id": "SLA10",
+              "period": "2025-12",
+              "scope": "Never-Die stations",
+              "status": "NA",
+              "value": null,
+              "source": "D16"
+            },
+            {
+              "id": "SLA11",
+              "period": "2025-12",
+              "scope": "individual station outage",
+              "status": "NA",
+              "value": null,
+              "source": "D16"
+            },
+            {
+              "id": "T02-D05",
+              "period": "2023-06–07",
+              "scope": "average station",
+              "definition": "station time with no available bike or dock, peak 7–11 and 16–22",
+              "value": 9,
+              "source": "D05"
+            }
+          ]
+        },
+        "A09": {
+          "donor_loss": 1,
+          "net_gain": 2,
+          "floors": [
+            4,
+            5,
+            null
+          ],
+          "status_by_floor": [
+            "REJECT_DONOR_LOSS",
+            "REJECT_DONOR_LOSS",
+            "REJECT_DONOR_LOSS"
+          ],
+          "fixture_only": true
+        },
+        "A10": {
+          "pnl": {
+            "2024": {
+              "source": "D12",
+              "reported_income": 6841,
+              "shared_direct_arithmetic": 6841,
+              "reported_minus_calculated": 0,
+              "sum_expense_items": 201862,
+              "model_R19": 6841,
+              "cash_diff": null,
+              "recovery": null
+            },
+            "2025": {
+              "source": "D13",
+              "reported_income": 24692,
+              "shared_direct_arithmetic": 24693,
+              "reported_minus_calculated": -1,
+              "sum_expense_items": 203453,
+              "model_R19": 24693,
+              "cash_diff": null,
+              "recovery": null
+            }
+          },
+          "model_R20_annual_difference_not_causal": 17852,
+          "cash_share_deducted_again": false,
+          "cash_recovery": null
+        },
+        "A11": {
+          "shared_direct_arithmetic": 300,
+          "model_R19": 300,
+          "cash_diff": [
+            -300,
+            -800,
+            null
+          ],
+          "cash_recovery": null
+        },
+        "A12": {
+          "missing_relation_backrefs": [
+            [
+              "Q1",
+              "R08"
+            ],
+            [
+              "Q1",
+              "R09"
+            ]
+          ],
+          "missing_decision_backrefs": []
+        }
+      },
+      "legacy_12_fixed_cases": [
+        {
+          "id": "E01a",
+          "result": 6
+        },
+        {
+          "id": "E01b",
+          "result": 6
+        },
+        {
+          "id": "E02a",
+          "result": 0
+        },
+        {
+          "id": "E02b",
+          "result": 5
+        },
+        {
+          "id": "E03",
+          "result": 4
+        },
+        {
+          "id": "E04",
+          "result": 3
+        },
+        {
+          "id": "E05",
+          "result": 13
+        },
+        {
+          "id": "E06",
+          "result": 300
+        },
+        {
+          "id": "E07",
+          "result": -300
+        },
+        {
+          "id": "E08a",
+          "result": -100
+        },
+        {
+          "id": "E08b",
+          "result": 100
+        },
+        {
+          "id": "E09",
+          "result": -500
+        }
+      ],
+      "G4_legacy_equivalence_checked": true
+    }
+  },
+  "ablation_changed_cases": {
+    "G1": [
+      "A01",
+      "A02",
+      "A03"
+    ],
+    "G2": [
+      "A04",
+      "A05",
+      "A06"
+    ],
+    "G3": [
+      "A07",
+      "A08"
+    ],
+    "G4": [
+      "A10",
+      "A11"
+    ],
+    "REPAIR": [
+      "A09",
+      "A12"
+    ]
+  },
+  "comparison_note": "Model-executable structure and bookkeeping only. Direct arithmetic and conservative abstention shared by B0/V0 are not exclusive to V1. Same author designed diagnostics and model; no independent performance or empirical causal test.",
+  "V0_K": "Prior T02 comparison; no D-dependent diagnostics attributed to K-only model.",
+  "B0_D": {
+    "role": "direct calculation/reference memo with same D, not a separately generated or benchmarked agent",
+    "relative_share_ratio": "2.91",
+    "pnl_direct_arithmetic": {
+      "2024": 6841,
+      "2025": 24693
+    },
+    "synthetic_direct_bounds_possible": true,
+    "cash_and_causal_claims": "hold if inputs/identification missing",
+    "limitation": "record structure/automated structural checks are the measured increment, not unique human judgment ability"
+  },
+  "not_tested": [
+    "independent H",
+    "actual profit or service intervention",
+    "actual fleet reconciliation",
+    "actual unmet demand",
+    "external causal explanation",
+    "Japan application"
+  ]
+}

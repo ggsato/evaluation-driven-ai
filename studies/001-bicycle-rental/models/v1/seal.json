@@ -1,0 +1,15 @@
+{
+  "model_id": "V1",
+  "sealed_at": "2026-12-24T18:41:00.360639+09:00",
+  "original_bytes": {
+    "studies/001-bicycle-rental/models/v1/revision_delta.json": "bf1231af0165efb0467c528ca5324cebe8f8df7acef0e7f887fb94f4eee48806",
+    "studies/001-bicycle-rental/models/v1/model.json": "f29a5ce587175511c36148af8d138d662dd07fb5e2a36dc019788823a871c082",
+    "studies/001-bicycle-rental/models/v1/model.md": "b3c29e4952038ee9349303cea18b6fe8a9fd9dc3739f17fce22b12f154d01f22",
+    "studies/001-bicycle-rental/models/v1/model.puml": "fca42db4ecf14830685acd392b9fe0a80ce3b15785fcd2a3a4fde333b8565060",
+    "studies/001-bicycle-rental/models/schema/business_model_revision_v1.json": "5b75e1902e8291cc64dd7612add9e225ef0680a4389e30c9b909c237aa8e6252",
+    "studies/001-bicycle-rental/experiments/013_t03/materialize_v1.py": "1242a3ed8fdfad003ee179695f0a69c04d121bb797acb952aef62bf0d964b974"
+  },
+  "candidate_count": 1,
+  "H_accessed": false,
+  "note": "seal before comparison; actual model structural and numerical evaluation not yet run"
+}

@@ -1,0 +1,46 @@
+@startuml
+title V1 — Macro / Meso / Micro (relation excerpts)
+skinparam componentStyle rectangle
+skinparam shadowing false
+package Macro {
+  [Revenue / ACCRUED_OPEX\nR19,R20] as Accounting
+  [Cash receipts / CASH_OPEX / CAPEX\nR22] as Cash
+  [CONTRACT_EVENT / FINANCIAL_EVENT\nR34,R36] as Contract
+  [ENFORCEMENT_EVENT\nR35] as Enforce
+  [Operator / investor / user / public\nQ1–Q6] as Decision
+}
+package Meso {
+  [READY_BY_TYPE / READY / FREE\nR29,R03–R06] as Supply
+  [CHARGING_POSITIONS\nR30] as Charge
+  [SERVICE_METRIC\nR35] as Metric
+  [USER_TRANSIT / REBAL_TRANSIT / OFFSTATION_MAINT\nR07–R10,R32] as Flow
+}
+package Micro {
+  [DEMAND_BY_TYPE / HUMAN_CHOICE\nR29,R11,R24] as Demand
+  [ENERGY_STATE / MAINT\nR30,R31] as Energy
+  [MOVEMENT_RECORD / REWARD_COST\nR32,R33] as Move
+}
+Decision --> Supply : select question
+Supply --> Demand : test availability
+Demand --> Flow : actual movement
+Move --> Flow : one physical channel
+Charge --> Energy : charging capacity
+Energy --> Supply : observe recovery
+Flow --> Supply : time / direction
+Supply --> Metric : matched period and definition
+Contract --> Metric : rule/version
+Metric --> Enforce : violation not payment
+Move --> Accounting : classify recognized amounts
+Energy --> Accounting : costs / revenues to observe
+Contract --> Cash : actual transactions only
+Accounting ..> Cash : reconcile, not infer (R37)
+Metric --> Decision : service and outcomes
+Accounting --> Decision : operating performance
+Cash --> Decision : funding and recovery condition
+Enforce --> Decision : actual enforcement
+note bottom of Decision
+  These arrows are inquiry/record connections.
+  Hypotheses of effect are unverified.
+  H not accessed; V0 conserved.
+end note
+@enduml

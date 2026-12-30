@@ -1,0 +1,91 @@
+{
+  "protocol": "013-P1",
+  "status": "V0_GENERATED_SEALED_AND_INTERNALLY_EVALUATED",
+  "source_commit": "dd4ebe501a853195d49d9b9f48339e81d95ed667",
+  "frozen_local_commit": "28186a159fef14d6167fd149f03685afd63e6a60",
+  "freeze_manifest_sha256": "963dd47e33b6e1d66712f728b7acbd23884f438f3a5de51cf85a251887f2c7e9",
+  "generation_started_jst": "2026-12-24T16:13:05.568289+09:00",
+  "generation_conditions": {
+    "candidate_count": 1,
+    "context": "new agent without conversation history; instruction-only restriction to copied allowlisted input files",
+    "model": "inherited current active model; exact API snapshot not exposed",
+    "seed": "not_exposed",
+    "temperature": "not_exposed",
+    "token_budget": "not_exposed",
+    "actual_cost": "not_exposed",
+    "time_limit_minutes": 20,
+    "external_browse": false,
+    "selection": "none"
+  },
+  "input_count": 12,
+  "input_packet_hash_check": "PASS",
+  "notes": [
+    "No further external evidence read during recovery/freeze.",
+    "Input restriction is procedural, not an OS-level sandbox.",
+    "Prior work recovered; generation starts only after freeze."
+  ],
+  "generation_ended_jst": "2026-12-24T16:21:52.701104+09:00",
+  "generation_elapsed_seconds": 527.132815,
+  "candidate_files": [
+    {
+      "path": "studies/001-bicycle-rental/models/v0/model.json",
+      "bytes": 83782,
+      "sha256": "9880e45a262a69b69824fd236b855349cdcf6042925380b5eb519d69b5a10ef8"
+    },
+    {
+      "path": "studies/001-bicycle-rental/models/v0/model.md",
+      "bytes": 32051,
+      "sha256": "0c0256861a9d1159c08aa581900f4a614304dc16f6a66a5856d863a896f88d25"
+    },
+    {
+      "path": "studies/001-bicycle-rental/models/v0/model.puml",
+      "bytes": 6605,
+      "sha256": "f4e3c0d0ff61db31e36bea19d74ea6da693a6a23c343b6bcd0b9552ddae49c5e"
+    }
+  ],
+  "generator_report": "Fixed 12 files read in order; 3 outputs produced; JSON syntax only checked; no evaluation, regeneration or post-generation modification reported.",
+  "evaluation_started_jst": "2026-12-24T16:21:58.441646+09:00",
+  "checker_result_sha256": "d0e530b64c45d455a4cb472fa5fe11ebff7c7b1f98e6fbd44ebd21518608843a",
+  "evaluation_ended_jst": "2026-12-24T16:26:36.128208+09:00",
+  "evaluation_elapsed_seconds": 277.686562,
+  "review": {
+    "path": "studies/001-bicycle-rental/results/013/independent_review.md",
+    "bytes": 34820,
+    "sha256": "22694f42d5581c4af200a945338036f45b78b061906d99f7275755426e76bccd",
+    "context": "new agent without inherited conversation; fixed K/conditions/raw V0/check result only; procedural input restriction",
+    "model": "inherited active model; API snapshot not exposed",
+    "reported_status": "completed",
+    "scope": "documentary/arithmetical review, no external evidence, no causal validation"
+  },
+  "checker_summary": {
+    "freeze": 17,
+    "structure": "PASS",
+    "fixtures": {
+      "PASS": 12,
+      "FAIL": 0,
+      "UNSUPPORTED": 0
+    },
+    "empirical_validation": "NOT_PERFORMED"
+  },
+  "original_candidate_modified": false,
+  "external_evidence_collection": "NOT_STARTED",
+  "model_revision": "NOT_STARTED",
+  "supplemental_schema_check": "PASS (post-generation; not part of fixed scoring)",
+  "limitations": [
+    "Exact API snapshot, decoding settings, token count and actual cost not exposed.",
+    "Generation and evaluation used separate contexts but same model family and no OS-level isolation.",
+    "PlantUML source produced; render not executed because CLI unavailable.",
+    "Evidence-based effect and independent empirical validation not performed."
+  ],
+  "final_verification": {
+    "verified_at_jst": "2026-12-24T16:27:05.257708+09:00",
+    "frozen_files": "17/17 hashes PASS",
+    "candidate_files": "3/3 sealed hashes PASS",
+    "independent_review_hash": "PASS",
+    "deterministic_result_replay_byte_identical": true,
+    "protected_prior_assets": "48/48 experiment, report, result and test files match source manifest",
+    "prior_unit_tests": "40/40 PASS",
+    "relative_report_links": "PASS",
+    "published_to_github": false
+  }
+}

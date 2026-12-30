@@ -1,0 +1,1212 @@
+{
+  "model_id": "V1",
+  "base_model_sha256": "9880e45a262a69b69824fd236b855349cdcf6042925380b5eb519d69b5a10ef8",
+  "fixed_plan_sha256": "e81e069940908af6f7b37d0cd60fed559311403eacfdbbad3baf33ddcf80685b",
+  "base_model_id": "V0",
+  "evidence": "K and existing D only; H not accessed",
+  "group_order": [
+    "REPAIR",
+    "G1",
+    "G2",
+    "G3",
+    "G4"
+  ],
+  "groups": {
+    "G1": {
+      "description": "車種・充電状態。物理保存はV0の一台一所在を維持し、必要な在庫・需要・課金・作業に車種軸を追加する。",
+      "variables": [
+        {
+          "id": "READY_BY_TYPE",
+          "name": "車種別の貸出可能車",
+          "level": "Meso",
+          "kind": "state_partition",
+          "unit": "bikes",
+          "time_basis": "時点t",
+          "spatial_basis": "拠点i・車種k",
+          "status": "部分観測候補",
+          "evidence_ids": [
+            "D09",
+            "D11"
+          ],
+          "notes": "通常車/e-bike等の排他車種。同一時点の和はREADY。電池残量基準・利用可否判定を版管理。内訳不明なら総数を割り振らない。"
+        },
+        {
+          "id": "DEMAND_BY_TYPE",
+          "name": "車種別の条件付き希望",
+          "level": "Micro",
+          "kind": "latent_request",
+          "unit": "requests",
+          "time_basis": "希望時刻・区間",
+          "spatial_basis": "希望OD・車種k・プラン",
+          "status": "未観測",
+          "evidence_ids": [
+            "D09"
+          ],
+          "notes": "好み、許容車種、価格条件、再試行を区別。実績車種比から希望や代替率を推定しない。"
+        },
+        {
+          "id": "ENERGY_STATE",
+          "name": "電動車の電池・充電状態",
+          "level": "Micro",
+          "kind": "state_partition",
+          "unit": "bikes",
+          "time_basis": "時点・充電開始終了",
+          "spatial_basis": "車両ID・所在",
+          "status": "部分観測候補",
+          "evidence_ids": [
+            "D09",
+            "D11"
+          ],
+          "notes": "状態は電池不足/充電中/貸出可能等、定義を事業者ログで確定。車両の物理所在とは別軸。充電中だから拠点外とは限らない。"
+        },
+        {
+          "id": "CHARGING_POSITIONS",
+          "name": "使用可能な充電位置・占有",
+          "level": "Meso",
+          "kind": "capacity_partition",
+          "unit": "positions",
+          "time_basis": "時点",
+          "spatial_basis": "拠点i・設備/車種互換",
+          "status": "部分観測候補",
+          "evidence_ids": [
+            "D11"
+          ],
+          "notes": "充電可能・空き・占有・故障を独立記録。通常ドックのFREEとは同じでない。設備数だけで充電成功や準備完了を断定しない。"
+        }
+      ],
+      "relations": [
+        {
+          "id": "R29",
+          "type": "definition",
+          "to": [
+            "READY",
+            "DEPART"
+          ],
+          "explanation": "車種別READYの排他的和はREADY。充足上限は車種別希望と利用可能車の小さい方（指定条件のみ）。",
+          "conditions": "同一拠点・時点・車種。期間中補充/返却なし、代替なし、一希望一台の場合のみ上限を計算。実需は未識別。",
+          "evidence_ids": [
+            "D09"
+          ],
+          "falsifier": "車種区分が重複/内訳不明なら和や上限を未確定にする。代替行動ありなら追加の選択観測。",
+          "decision_ids": [
+            "Q1",
+            "Q2",
+            "Q3"
+          ],
+          "from": [
+            "READY_BY_TYPE",
+            "DEMAND_BY_TYPE"
+          ],
+          "equation_id": "typed_served_upper"
+        },
+        {
+          "id": "R30",
+          "type": "hypothesis",
+          "to": [
+            "READY_BY_TYPE",
+            "DISABLED",
+            "MAINT"
+          ],
+          "explanation": "電池不足から充電開始・完了への状態遷移はREADY復帰候補。即時充電開始可能数は対象車と空き互換充電位置に制約される。",
+          "conditions": "対象車がその位置に物理的に到達でき、一台一位置、設備・電源が利用可能な瞬間の上限。充電時間、稼働回復、代替電池交換費は別観測。",
+          "evidence_ids": [
+            "D11"
+          ],
+          "falsifier": "接続/稼働ログと復帰時刻が合わない、設備故障や電源制約ありなら上限を調整し効果は保留。",
+          "decision_ids": [
+            "Q1",
+            "Q2",
+            "Q4"
+          ],
+          "from": [
+            "ENERGY_STATE",
+            "CHARGING_POSITIONS",
+            "MAINT"
+          ],
+          "equation_id": "charge_start_upper"
+        },
+        {
+          "id": "R31",
+          "type": "hypothesis",
+          "to": [
+            "USE_REV",
+            "CASH_OPEX",
+            "CAPEX",
+            "USER_VALUE"
+          ],
+          "explanation": "車種と会員プラン・所要時間別の追加課金、充電・交換作業、設備支出の関係を候補化。",
+          "conditions": "D09の構成比は過去の集計、D11は計画。車種別時刻・料金・作業/支払の追加観測なしに増分収支や因果効果を求めない。",
+          "evidence_ids": [
+            "D09",
+            "D11"
+          ],
+          "falsifier": "同じ車種構成でも料金/需要/稼働時間が違う、充電投資後の実費や利用可能時間が改善しない等で仮説を見直す。",
+          "decision_ids": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4",
+            "Q5"
+          ],
+          "from": [
+            "DEMAND_BY_TYPE",
+            "READY_BY_TYPE",
+            "TARIFF",
+            "ENERGY_STATE",
+            "CHARGING_POSITIONS"
+          ]
+        }
+      ],
+      "equations": [
+        {
+          "id": "typed_served_upper",
+          "expression": "min(typed_requests, ready_type)",
+          "parameters": {
+            "typed_requests": "requests",
+            "ready_type": "bikes"
+          },
+          "output_unit": "rentals",
+          "applicability": "R29; no replenishment/substitution, one request one bike; upper bound, not observed demand"
+        },
+        {
+          "id": "charge_start_upper",
+          "expression": "min(need, compatible_free)",
+          "parameters": {
+            "need": "bikes",
+            "compatible_free": "positions"
+          },
+          "output_unit": "bikes",
+          "applicability": "R30; concurrent immediate start only, not future READY"
+        }
+      ],
+      "unknowns": [
+        {
+          "id": "U10",
+          "question": "車種別希望、代替率、電池状態・充電設備・作業の差分効果は何か？",
+          "decision_ids": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4",
+            "Q5",
+            "Q6"
+          ],
+          "needed_observation": "車種別希望・拒否/車種変更、時刻別のready、電池状態、充電開始終了、作業量・費用、価格/会員、設備支出。",
+          "alternative_explanations": [
+            "車種選好で不足",
+            "配置・充電起因で不足",
+            "料金・代替交通による利用差"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "C08",
+          "component": "車種と充電設備の状態軸",
+          "decision_ids": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4",
+            "Q5",
+            "Q6"
+          ],
+          "relation_ids": [
+            "R29",
+            "R30",
+            "R31"
+          ],
+          "without": "全車READYが同じなら車種別希望・設備制約を直接比較できない。",
+          "new_decision_or_boundary": "増車、通常車⇄電動車、充電設備・交換作業、維持の物理的可否を比較する。",
+          "needed_evidence": "D09/D11と車種・電池/作業の時系列・追加収入費用。",
+          "burden": {
+            "additional_variables": [
+              "READY_BY_TYPE",
+              "DEMAND_BY_TYPE",
+              "ENERGY_STATE",
+              "CHARGING_POSITIONS"
+            ],
+            "additional_relations": [
+              "R29",
+              "R30",
+              "R31"
+            ],
+            "unobserved": "需要、代替率、充電時間と限界費用",
+            "measurement_work": "車種・電池・ドック・料金データ突合、計測費未定。"
+          },
+          "ablation_result": "未実施（T03固定ケースで後から比較する）",
+          "disposition": "候補としてV1に含める。採用根拠と限界は独立の結果記録に置く。",
+          "with": "車種/希望/電池/充電位置を区別し総在庫に投影。"
+        }
+      ],
+      "record_types": {
+        "bike_status": {
+          "key": [
+            "bike_id",
+            "as_of"
+          ],
+          "fields": [
+            "station_or_location",
+            "bike_type",
+            "ready",
+            "energy_state",
+            "availability_definition_version"
+          ],
+          "rule": "one physical location/state per bike at time; energy independent of location"
+        },
+        "charging_position": {
+          "key": [
+            "station_id",
+            "position_id",
+            "as_of"
+          ],
+          "fields": [
+            "compatible_type",
+            "powered",
+            "free",
+            "disabled"
+          ],
+          "rule": "count only free compatible powered positions; independent of installed docks"
+        }
+      },
+      "updates": [
+        {
+          "collection": "decisions",
+          "id": "Q1",
+          "field": "options",
+          "op": "append_list",
+          "value": [
+            "車種の構成変更・充電設備・電池交換と維持の比較"
+          ]
+        },
+        {
+          "collection": "decisions",
+          "id": "Q1",
+          "field": "criterion",
+          "op": "append_text",
+          "value": " 車種別希望・READYと充電可能状態を区別し、代替率不明のまま一律増車しない。"
+        },
+        {
+          "collection": "decisions",
+          "id": "Q2",
+          "field": "next_evidence",
+          "op": "append_text",
+          "value": " 車種・電池別の復帰、充電位置の空き/互換、交換実作業を追加。"
+        },
+        {
+          "collection": "decisions",
+          "id": "Q3",
+          "field": "next_evidence",
+          "op": "append_text",
+          "value": " 車種・料金プラン・時間課金と車種別追加費用の観測を追加。"
+        },
+        {
+          "collection": "decisions",
+          "id": "Q4",
+          "field": "options",
+          "op": "append_list",
+          "value": [
+            "通常車/電動車構成・充電ドック投資と現行電池交換方式の比較"
+          ]
+        }
+      ]
+    },
+    "G2": {
+      "description": "移動の物理所在と目的を独立させ、利用者インセンティブの二重計上を防ぐ。",
+      "variables": [
+        {
+          "id": "MOVEMENT_RECORD",
+          "name": "車両移動記録と行為の目的",
+          "level": "Micro",
+          "kind": "event_record",
+          "unit": "unique movements",
+          "time_basis": "開始・終了・照合時点",
+          "spatial_basis": "車両ID・移動ID・起終点",
+          "status": "部分観測候補",
+          "evidence_ids": [
+            "D07",
+            "D15"
+          ],
+          "notes": "一移動IDに一つの物理移動種別（user/staff/maintenance）。目的・報酬は別属性。利用者の再配置はUSER_TRANSITに一度だけ数える。"
+        },
+        {
+          "id": "REWARD_COST",
+          "name": "再配置インセンティブの負担",
+          "level": "Macro",
+          "kind": "event_amount",
+          "unit": "currency/period",
+          "time_basis": "付与・利用/支払・認識期",
+          "spatial_basis": "負担者・受取者・移動ID",
+          "status": "未知",
+          "evidence_ids": [
+            "D15"
+          ],
+          "notes": "現金・クレジット・割引の種類、付与/使用/認識/支払の区別。報酬額・負担者がなければ不明。CASH_OPEX等への反映は実支払/会計分類を確認。"
+        }
+      ],
+      "relations": [
+        {
+          "id": "R32",
+          "type": "definition",
+          "to": [
+            "USER_TRANSIT",
+            "REBAL_TRANSIT",
+            "REBAL"
+          ],
+          "explanation": "同じ車両移動IDを一つの物理所在に投影し、利用者移動の再配置意図を別集計。スタッフ運搬・利用者保持は排他。",
+          "conditions": "移動IDと車両ID・起終端時刻・物理種別が整合する。同じIDを二重計上しない。集計のみでは重複有無を未確認とする。",
+          "evidence_ids": [
+            "D07",
+            "D15"
+          ],
+          "falsifier": "同一移動IDが異なる物理種別に現れるなら拒否して照合。報酬付与だけでは純利用増を主張しない。",
+          "decision_ids": [
+            "Q1",
+            "Q2",
+            "Q6"
+          ],
+          "from": [
+            "MOVEMENT_RECORD",
+            "DEPART",
+            "ARRIVE"
+          ]
+        },
+        {
+          "id": "R33",
+          "type": "hypothesis",
+          "to": [
+            "CASH_OPEX",
+            "REBAL",
+            "USER_VALUE"
+          ],
+          "explanation": "利用者の報酬付き移動とスタッフ運搬の方向・時刻・追加負担、報酬の効果を区別して比較。",
+          "conditions": "移動目的は観測又は報酬条件、実支払と会計認識を同一期間で突合。自然に発生した移動との比較が必要。",
+          "evidence_ids": [
+            "D15"
+          ],
+          "falsifier": "報酬なしでも同じ移動が発生、他拠点の不足・報酬負担が相殺する等では便益を見直す。",
+          "decision_ids": [
+            "Q2",
+            "Q3",
+            "Q6"
+          ],
+          "from": [
+            "MOVEMENT_RECORD",
+            "REWARD_COST",
+            "DEMAND",
+            "READY",
+            "FREE"
+          ]
+        }
+      ],
+      "equations": [],
+      "unknowns": [
+        {
+          "id": "U11",
+          "question": "利用者報酬による移動とスタッフ移動の純効果・費用は？",
+          "decision_ids": [
+            "Q2",
+            "Q3",
+            "Q6"
+          ],
+          "needed_observation": "移動IDと物理種別・報酬付与/利用/支払、スタッフ運搬ログ、両端の希望・在庫、報酬なし比較。",
+          "alternative_explanations": [
+            "自然な移動に報酬を付けただけ",
+            "報酬で望ましい再配置が生じる",
+            "供出側不足や費用で純便益が相殺"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "C09",
+          "component": "移動の目的と物理所在の別軸",
+          "decision_ids": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q6"
+          ],
+          "relation_ids": [
+            "R32",
+            "R33"
+          ],
+          "without": "V0の排他所在でも総数は守れるが、報酬目的の利用者移動だけを集計・費用に接続する明示的記録がない。",
+          "new_decision_or_boundary": "二重計上を避け、報酬と運搬の追加費用・両端効果の比較を設計。",
+          "needed_evidence": "移動ID、起終端、報酬・実支払と比較条件。",
+          "burden": {
+            "additional_variables": [
+              "MOVEMENT_RECORD",
+              "REWARD_COST"
+            ],
+            "additional_relations": [
+              "R32",
+              "R33"
+            ],
+            "unobserved": "報酬なしの移動、実費",
+            "measurement_work": "取引と移動の突合、対照比較、費用未定。"
+          },
+          "ablation_result": "未実施（T03固定ケースで後から比較する）",
+          "disposition": "候補としてV1に含める。採用根拠と限界は独立の結果記録に置く。",
+          "with": "一移動一物理所在と目的・報酬の別軸。"
+        }
+      ],
+      "record_types": {
+        "movement": {
+          "key": [
+            "movement_id"
+          ],
+          "fields": [
+            "bike_id",
+            "physical_channel",
+            "start_station",
+            "end_station",
+            "start_time",
+            "end_time",
+            "purpose",
+            "reward_transaction_id"
+          ],
+          "physical_channels": [
+            "user",
+            "staff",
+            "maintenance"
+          ],
+          "rule": "unique physical movement key; purpose is non-additive annotation"
+        },
+        "reward": {
+          "key": [
+            "reward_transaction_id"
+          ],
+          "fields": [
+            "movement_id",
+            "reward_kind",
+            "awarded_at",
+            "redeemed_at",
+            "recognized_at",
+            "paid_at",
+            "actual_paid_amount",
+            "recognized_amount",
+            "payer",
+            "recipient"
+          ],
+          "rule": "granted credits not equivalent to actual cash or additional trips"
+        }
+      },
+      "updates": [
+        {
+          "collection": "decisions",
+          "id": "Q2",
+          "field": "options",
+          "op": "append_list",
+          "value": [
+            "利用者報酬の再配置とスタッフ運搬、維持の比較"
+          ]
+        },
+        {
+          "collection": "decisions",
+          "id": "Q2",
+          "field": "next_evidence",
+          "op": "append_text",
+          "value": " 同一移動ID・物理種別・報酬の付与/利用/実支払と報酬なしの比較を取る。"
+        }
+      ]
+    },
+    "G3": {
+      "description": "事業を所有者・運営者・自治体・資金の履歴で追う。契約規則、測定、執行、支払の別状態。",
+      "variables": [
+        {
+          "id": "CONTRACT_EVENT",
+          "name": "契約・所有権・サービス権利義務の履歴",
+          "level": "Macro",
+          "kind": "dated_event",
+          "unit": "records",
+          "time_basis": "発表日・発効/満了・観測時点",
+          "spatial_basis": "事業・資産・区域・主体",
+          "status": "Dで部分確認",
+          "evidence_ids": [
+            "D02",
+            "D03",
+            "D08",
+            "D10",
+            "D16"
+          ],
+          "notes": "権利者・運営者・所有者・契約期間・境界・譲渡/独占/義務。発表と実施・未確認を別ステータス。単一固定TERMSに潰さない。"
+        },
+        {
+          "id": "FINANCIAL_EVENT",
+          "name": "資金調達・設備支出・分配の取引履歴",
+          "level": "Macro",
+          "kind": "dated_event",
+          "unit": "currency/period or records",
+          "time_basis": "契約/約束・認識・入出金時点",
+          "spatial_basis": "出資者・債権者・スポンサー・市・事業主体",
+          "status": "Dで部分確認",
+          "evidence_ids": [
+            "D02",
+            "D03",
+            "D14"
+          ],
+          "notes": "出資/融資/スポンサー/買収/設備投資/収益分配を分類。約束・実支払・認識を区別し、買収額を設備支出にしない。"
+        },
+        {
+          "id": "SERVICE_METRIC",
+          "name": "契約指標と実測サービスの対応",
+          "level": "Meso",
+          "kind": "metric_record",
+          "unit": "ratio/hour/count",
+          "time_basis": "測定期間・規則版",
+          "spatial_basis": "拠点/地域/全域・対象集団",
+          "status": "Dで部分確認",
+          "evidence_ids": [
+            "D05",
+            "D08",
+            "D16"
+          ],
+          "notes": "測定対象と分母、規則版、期間、基準と実測、NA/不明を明示。全体車両数SLAと拠点借返可否は別指標。"
+        },
+        {
+          "id": "ENFORCEMENT_EVENT",
+          "name": "違反・裁量・請求・実支払の履歴",
+          "level": "Macro",
+          "kind": "dated_event",
+          "unit": "records or currency",
+          "time_basis": "違反期間・判定日・請求・認識・支払",
+          "spatial_basis": "規制/契約主体・運営者・地域",
+          "status": "Dで部分確認",
+          "evidence_ids": [
+            "D08",
+            "D14",
+            "D16"
+          ],
+          "notes": "非遵守と潜在罰金、実際の処分/債務/支払いを別状態にする。未徴収・裁量・NAをゼロにしない。"
+        }
+      ],
+      "relations": [
+        {
+          "id": "R34",
+          "type": "definition",
+          "to": [
+            "TERMS",
+            "NONUSER_REV",
+            "CAPEX",
+            "CASH_RECEIPTS"
+          ],
+          "explanation": "時点・主体・契約状態・取引分類ごとに資金と権利の履歴を整理。認識収入・設備支出・実入金に該当する取引のみ投影する。",
+          "conditions": "契約約束・融資枠と実入金/認識時点、資産所有者、買収対価と設備投資を区別。収益分配は市への実支払か算定か分類を確認。",
+          "evidence_ids": [
+            "D02",
+            "D03",
+            "D10",
+            "D14"
+          ],
+          "falsifier": "コミットメント額を当年売上・現金支出と同一視、同じ分配を二重控除したら再照合。",
+          "decision_ids": [
+            "Q3",
+            "Q4",
+            "Q5"
+          ],
+          "from": [
+            "CONTRACT_EVENT",
+            "FINANCIAL_EVENT"
+          ]
+        },
+        {
+          "id": "R35",
+          "type": "observation",
+          "to": [
+            "TERMS",
+            "PUBLIC_VALUE",
+            "CASH_OPEX"
+          ],
+          "explanation": "契約の指標版と観測を同期間・分母で対応づけ、違反・請求・実負担を段階別に記録。",
+          "conditions": "NA/不明は達成扱いしない。閾値・執行裁量は契約原本を要確認。実際の支払だけ現金費用に分類可。全体達成から地域便益を推定しない。",
+          "evidence_ids": [
+            "D05",
+            "D08",
+            "D16"
+          ],
+          "falsifier": "別の期間・定義の指標を比較、潜在罰金を支払額に置換、SLA合格を個別サービス保証としたら不適合。",
+          "decision_ids": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4",
+            "Q5",
+            "Q6"
+          ],
+          "from": [
+            "CONTRACT_EVENT",
+            "SERVICE_METRIC",
+            "ENFORCEMENT_EVENT",
+            "READY",
+            "FREE"
+          ]
+        },
+        {
+          "id": "R36",
+          "type": "hypothesis",
+          "to": [
+            "CAPEX",
+            "RECOVERY",
+            "PUBLIC_VALUE"
+          ],
+          "explanation": "事業継続のため資産所有・運営権移行・資金条件を比較し、契約期限前の移行可能性を問う。",
+          "conditions": "同じ事業と同じ会社を同一視しない。権利・実際の取得/移行費・期間・最低サービス条件を確認。",
+          "evidence_ids": [
+            "D10"
+          ],
+          "falsifier": "契約の終了がサービス終了を意味すると断定、移行費不明で採否確定、予定を実施とする場合は保留。",
+          "decision_ids": [
+            "Q4",
+            "Q5",
+            "Q6"
+          ],
+          "from": [
+            "CONTRACT_EVENT",
+            "FINANCIAL_EVENT",
+            "TERMS",
+            "RECOVERY"
+          ]
+        }
+      ],
+      "equations": [],
+      "unknowns": [
+        {
+          "id": "U12",
+          "question": "契約の発効・所有・資金取引、各指標と実執行、事業引継ぎの条件は？",
+          "decision_ids": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4",
+            "Q5",
+            "Q6"
+          ],
+          "needed_observation": "契約原本と改定版、権利者/所有者・日付、資産台帳、会計と資金支払、指標定義・処分記録、移行費。",
+          "alternative_explanations": [
+            "発表どおり実施済み",
+            "一部実施/変更",
+            "規則達成でも地域不足",
+            "裁量によって違反の費用が異なる"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "C10",
+          "component": "契約・資産・資金・執行の履歴",
+          "decision_ids": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4",
+            "Q5",
+            "Q6"
+          ],
+          "relation_ids": [
+            "R34",
+            "R35",
+            "R36"
+          ],
+          "without": "TERMSを集約すると、誰が何をいつ許可/資金提供し、違反が実費用となったかの記録を落とし得る。",
+          "new_decision_or_boundary": "約束と実支払、指標と実サービス、所有と運営権の区別による投資・制度・サービス継続の判断条件。",
+          "needed_evidence": "契約原本・資産・取引・測定定義・処分記録。",
+          "burden": {
+            "additional_variables": [
+              "CONTRACT_EVENT",
+              "FINANCIAL_EVENT",
+              "SERVICE_METRIC",
+              "ENFORCEMENT_EVENT"
+            ],
+            "additional_relations": [
+              "R34",
+              "R35",
+              "R36"
+            ],
+            "unobserved": "実施、会計認識、執行、移行費",
+            "measurement_work": "履歴管理・整合検査、必要な期間/指標に限る。"
+          },
+          "ablation_result": "未実施（T03固定ケースで後から比較する）",
+          "disposition": "候補としてV1に含める。採用根拠と限界は独立の結果記録に置く。",
+          "with": "日付と主体・ステータスを持つ契約・資金・指標・執行の記録。"
+        }
+      ],
+      "record_types": {
+        "contract": {
+          "key": [
+            "event_id"
+          ],
+          "fields": [
+            "announcement_date",
+            "effective_from",
+            "effective_to",
+            "owner",
+            "operator",
+            "authority",
+            "asset_or_right",
+            "scope",
+            "status",
+            "source_claim_id"
+          ],
+          "status": [
+            "announced",
+            "observed",
+            "unknown"
+          ],
+          "rule": "as-of status, never impute effective dates"
+        },
+        "financial_event": {
+          "key": [
+            "event_id"
+          ],
+          "fields": [
+            "event_type",
+            "commitment_amount",
+            "recognized_amount",
+            "actual_payment",
+            "unit",
+            "payer",
+            "recipient",
+            "date",
+            "source_claim_id"
+          ],
+          "event_types": [
+            "sponsorship_commitment",
+            "loan_facility",
+            "equity_or_other_investment",
+            "acquisition",
+            "capex_commitment",
+            "revenue_share",
+            "other"
+          ],
+          "rule": "flows and promises separate; missing != 0"
+        },
+        "service_metric": {
+          "key": [
+            "metric_id",
+            "period",
+            "scope",
+            "rule_version"
+          ],
+          "fields": [
+            "numerator",
+            "denominator",
+            "value",
+            "target",
+            "status",
+            "source_claim_id"
+          ],
+          "rule": "NA not pass or zero; compare only matched definition/scope/period"
+        },
+        "enforcement": {
+          "key": [
+            "event_id"
+          ],
+          "fields": [
+            "rule_version",
+            "period",
+            "actual_metric",
+            "required_metric",
+            "potential_penalty",
+            "enforcement_decision",
+            "amount_assessed",
+            "amount_paid",
+            "source_claim_id"
+          ],
+          "rule": "potential penalties never automatically actual expense"
+        }
+      },
+      "updates": [
+        {
+          "collection": "scope",
+          "id": null,
+          "field": "boundary",
+          "op": "append_text",
+          "value": " 事業・運営会社・資産所有者・契約権者は時点別に区別。同一のサービスが続いても所有者/契約は変わり得る。"
+        },
+        {
+          "collection": "decisions",
+          "id": "Q3",
+          "field": "next_evidence",
+          "op": "append_text",
+          "value": " 契約の分配方式・実支払と違反の潜在額/請求/実費を照合。"
+        },
+        {
+          "collection": "decisions",
+          "id": "Q4",
+          "field": "options",
+          "op": "append_list",
+          "value": [
+            "契約満了に向けた継続・資産移行/新規調達の比較"
+          ]
+        },
+        {
+          "collection": "decisions",
+          "id": "Q4",
+          "field": "criterion",
+          "op": "append_text",
+          "value": " 契約の発効/満了、資産所有、運営権、実資金負担と予定を区別。事業継続に必要な移行費・サービス条件は不明なら保留。"
+        },
+        {
+          "collection": "decisions",
+          "id": "Q5",
+          "field": "criterion",
+          "op": "append_text",
+          "value": " 全体車両数SLA、拠点稼働、地域借返可否、計測定義・執行を区別し、NAを達成やゼロにしない。"
+        }
+      ]
+    },
+    "G4": {
+      "description": "営業費用の認識額と現金運営支出を明示的に分離。旧R19/R20を一般発生主義式へ変更し、限定旧式は既存人工検算として保持。",
+      "variables": [
+        {
+          "id": "ACCRUED_OPEX",
+          "name": "当期認識営業費用（償却を含む）",
+          "level": "Macro",
+          "kind": "accounting_amount",
+          "unit": "currency/period",
+          "time_basis": "認識期間",
+          "spatial_basis": "同一事業・会計主体・通貨・範囲",
+          "status": "Dで一部確認",
+          "evidence_ids": [
+            "D12",
+            "D13",
+            "D14"
+          ],
+          "notes": "費用科目を正負符号と定義で集計。償却を含むので営業利益から償却を重ねて控除しない。実支出ではない。"
+        }
+      ],
+      "relations": [
+        {
+          "id": "R37",
+          "type": "observation",
+          "to": [
+            "OP_RESULT",
+            "CASH_DIFF"
+          ],
+          "explanation": "認識費用と現金運営支出、収益と実入金を同一取引・範囲・期間で照合し、配賦、非現金項目、未収/未払等の差を別にする。",
+          "conditions": "会計と現金を独立入力。科目/分配の認識と支払が不明なら現金を代入しない。残差は報告値と計算値を保存。",
+          "evidence_ids": [
+            "D12",
+            "D13",
+            "D14"
+          ],
+          "falsifier": "費用−償却を実支出に機械代入、利益率から現金や回収を算出、分配を重複控除したら不適合。",
+          "decision_ids": [
+            "Q3",
+            "Q4",
+            "Q6"
+          ],
+          "from": [
+            "ACCRUED_OPEX",
+            "CASH_OPEX",
+            "DEPR",
+            "REVENUE",
+            "CASH_RECEIPTS"
+          ]
+        }
+      ],
+      "equations": [
+        {
+          "id": "accrual_operating_result",
+          "expression": "recognized_revenue - recognized_opex",
+          "parameters": {
+            "recognized_revenue": "currency/period",
+            "recognized_opex": "currency/period"
+          },
+          "output_unit": "currency/period",
+          "applicability": "R19 revised; matching accrual basis/scope; opex includes depreciation once"
+        },
+        {
+          "id": "accrual_incremental_result",
+          "expression": "delta_revenue - delta_recognized_opex",
+          "parameters": {
+            "delta_revenue": "currency/period",
+            "delta_recognized_opex": "currency/period"
+          },
+          "output_unit": "currency/period",
+          "applicability": "R20 revised; alternative vs maintain both accrual consistent; change not causal without comparison"
+        }
+      ],
+      "unknowns": [
+        {
+          "id": "U13",
+          "question": "認識営業費用・分配・配賦と実入出金の整合、限界費用は？",
+          "decision_ids": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4",
+            "Q6"
+          ],
+          "needed_observation": "科目、償却、配賦や非現金項目、支払/入金時刻、実設備支出、分配の認識。",
+          "alternative_explanations": [
+            "発生主義費用と実支払が一致",
+            "支払時期・配賦・非現金で差",
+            "会計境界が変化"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "C11",
+          "component": "発生主義費用と現金の別入力",
+          "decision_ids": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4",
+            "Q6"
+          ],
+          "relation_ids": [
+            "R19",
+            "R20",
+            "R37"
+          ],
+          "without": "V0の限定式は現金運営費=償却以外の認識費用の場合のみ。実GAAP費用を入力すると誤用し得る。",
+          "new_decision_or_boundary": "年次損益の照合と残差、現金不足/回収未知の拒否、追加費用の境界を明確化。",
+          "needed_evidence": "D12/D13、認識額/支出額の取引突合、D14分配分類。",
+          "burden": {
+            "additional_variables": [
+              "ACCRUED_OPEX"
+            ],
+            "additional_relations": [
+              "R19",
+              "R20",
+              "R37"
+            ],
+            "unobserved": "設備支出・実支出・入金・回収、分配認識",
+            "measurement_work": "会計分類と支払照合。実際の費用は未定。"
+          },
+          "ablation_result": "未実施（T03固定ケースで後から比較する）",
+          "disposition": "候補としてV1に含める。採用根拠と限界は独立の結果記録に置く。",
+          "with": "認識営業費用から当期利益、現金入力から投資後現金差。分配認識は別途照合。"
+        }
+      ],
+      "record_types": {
+        "annual_pnl": {
+          "key": [
+            "entity_scope",
+            "period",
+            "currency",
+            "accounting_basis"
+          ],
+          "fields": [
+            "recognized_revenue",
+            "recognized_opex_including_depr",
+            "reported_operating_income",
+            "expense_items",
+            "source_claim_id"
+          ],
+          "rule": "do not force reported/calculated residual to zero; keep GAAP market scope distinct"
+        },
+        "cash_flow": {
+          "key": [
+            "entity_scope",
+            "period",
+            "currency"
+          ],
+          "fields": [
+            "cash_receipts",
+            "cash_opex",
+            "cash_capex",
+            "source_claim_id"
+          ],
+          "rule": "require independently observed cash inputs; never fill from accrual data"
+        }
+      },
+      "updates": [
+        {
+          "collection": "variables",
+          "id": "OP_RESULT",
+          "field": "name",
+          "op": "set",
+          "value": "当期認識営業損益"
+        },
+        {
+          "collection": "variables",
+          "id": "OP_RESULT",
+          "field": "notes",
+          "op": "set",
+          "value": "同一主体・期間の認識収益−償却込み認識営業費用（他費用・税等は境界明示）。報告値と計算値の残差を記録。"
+        },
+        {
+          "collection": "variables",
+          "id": "DELTA_OP",
+          "field": "name",
+          "op": "set",
+          "value": "選択肢間の認識営業損益差"
+        },
+        {
+          "collection": "variables",
+          "id": "DELTA_OP",
+          "field": "notes",
+          "op": "set",
+          "value": "比較案の認識収益差−償却込み認識営業費用差。同じ会計境界・期間。施策の因果効果は別。"
+        },
+        {
+          "collection": "relations",
+          "id": "R19",
+          "field": "from",
+          "op": "set",
+          "value": [
+            "REVENUE",
+            "ACCRUED_OPEX"
+          ]
+        },
+        {
+          "collection": "relations",
+          "id": "R19",
+          "field": "explanation",
+          "op": "set",
+          "value": "営業損益＝当期認識収益−償却込み認識営業費用。報告値と算術値を分け、丸め・会計差を記録する。"
+        },
+        {
+          "collection": "relations",
+          "id": "R19",
+          "field": "conditions",
+          "op": "set",
+          "value": "同一主体・期間・通貨・発生主義範囲。費用は償却を含む。他の営業項目がある場合は定義に含める。現金運営費を代入しない。"
+        },
+        {
+          "collection": "relations",
+          "id": "R19",
+          "field": "falsifier",
+          "op": "set",
+          "value": "費用合計と報告値が不一致なら残差を保存し原因を調査。償却二重控除、認識と現金の混同を拒む。"
+        },
+        {
+          "collection": "relations",
+          "id": "R19",
+          "field": "evidence_ids",
+          "op": "set",
+          "value": [
+            "D12",
+            "D13"
+          ]
+        },
+        {
+          "collection": "relations",
+          "id": "R19",
+          "field": "equation_id",
+          "op": "set",
+          "value": "accrual_operating_result"
+        },
+        {
+          "collection": "relations",
+          "id": "R20",
+          "field": "from",
+          "op": "set",
+          "value": [
+            "REVENUE",
+            "ACCRUED_OPEX"
+          ]
+        },
+        {
+          "collection": "relations",
+          "id": "R20",
+          "field": "explanation",
+          "op": "set",
+          "value": "案と維持の認識収益差−認識営業費用差。収益が増えても費用増で相殺され得る。"
+        },
+        {
+          "collection": "relations",
+          "id": "R20",
+          "field": "conditions",
+          "op": "set",
+          "value": "両案の会計主体・期間・計測境界を一致させる。過去年次差は因果的な介入差ではない。"
+        },
+        {
+          "collection": "relations",
+          "id": "R20",
+          "field": "falsifier",
+          "op": "set",
+          "value": "費用差が欠落又は境界が違う場合は効果未確認。償却を重ねて控除しない。"
+        },
+        {
+          "collection": "relations",
+          "id": "R20",
+          "field": "evidence_ids",
+          "op": "set",
+          "value": [
+            "D12",
+            "D13"
+          ]
+        },
+        {
+          "collection": "relations",
+          "id": "R20",
+          "field": "equation_id",
+          "op": "set",
+          "value": "accrual_incremental_result"
+        },
+        {
+          "collection": "relations",
+          "id": "R28",
+          "field": "explanation",
+          "op": "append_text",
+          "value": " 費用側の発生主義と実支払の対応はR37。"
+        },
+        {
+          "collection": "scope",
+          "id": null,
+          "field": "accounting_scope",
+          "op": "append_text",
+          "value": " V1は認識費用と現金運営支出を独立入力とし、R19/R20は発生主義損益、R22は実入出金による別指標。V0の限定式は原本人工ケース向けの等価条件として保存。"
+        },
+        {
+          "collection": "decisions",
+          "id": "Q3",
+          "field": "criterion",
+          "op": "append_text",
+          "value": " 認識営業費用（償却込み）を使用して損益を照合し、現金を代用しない。分配の費用認識を確認するまで再控除しない。"
+        },
+        {
+          "collection": "decisions",
+          "id": "Q4",
+          "field": "next_evidence",
+          "op": "append_text",
+          "value": " 費用科目・配賦/償却・現金支払・分配認識を照合する。"
+        }
+      ]
+    },
+    "REPAIR": {
+      "description": "V0独立評価の非重大な逆参照欠落とQ2供出側制約を訂正。追加ノードなし。評価を混同しないため別グループ。",
+      "variables": [],
+      "relations": [],
+      "equations": [],
+      "unknowns": [],
+      "cards": [],
+      "record_types": {},
+      "updates": [
+        {
+          "collection": "relations",
+          "id": "R08",
+          "field": "decision_ids",
+          "op": "set",
+          "value": [
+            "Q1",
+            "Q2"
+          ]
+        },
+        {
+          "collection": "relations",
+          "id": "R09",
+          "field": "decision_ids",
+          "op": "set",
+          "value": [
+            "Q1",
+            "Q2"
+          ]
+        },
+        {
+          "collection": "decisions",
+          "id": "Q2",
+          "field": "criterion",
+          "op": "replace_prefix_v0",
+          "value": "故障等の貸出不能による不足と配置偏りを区別。供出側の利用減と受入側の利用増を同時期・全域で比較し、地域別最低サービス・安全・人員・契約上の明示的制約を先に守る。供出側の損失があるだけでは無条件に排除せず、床を割る場合は棄却、床不明なら条件付き保留。他の場所/後続時間、利用者負担、認識収入・追加費用・投資を含む差が許容条件を満たすときだけ候補。供出から受入の途中でも在庫を保存し、実効果は比較観測で確認する。"
+        }
+      ]
+    }
+  }
+}
